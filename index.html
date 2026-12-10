@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sciences CRPE révisions</title>
+<meta name="claude:search" content="Site de révision du CRPE en sciences et technologie : une page d'accueil liste les chapitres classés par domaine du programme, et chaque chapitre ouvre un cours complet. Les cours reviennent aux bases, avec des exemples de la vie courante, des pièges relevés par les jurys, un exercice facile corrigé et une vraie question du concours avec la capture du sujet. Ressemble à un manuel de révision en ligne ou à un cahier de sciences.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, clear, a revision handbook
+   IDEA a school science notebook: chapter tabs by domain, margin notes, boxed definitions
+   PICTURE the chapter map itself on the home page; a working diagram at the top of each course
+   COLOUR white paper, ultramarine for matter and signals, green for the living, coral for the body, ochre for objects; coral accent for traps
+   TYPE Lora (titles, regular weight) + Inter (text)
+   LAYOUT home: band with title and progress, then four domain columns of chapter cards; course: one reading column with diagrams beside text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1324);--paper:light-dark(#f4f6ff,#171c33);--ink:light-dark(#141a2e,#e9ecf8);--mute:light-dark(#4f5672,#a6acc6);--line:light-dark(#d9ddef,#2c3352);--blue:light-dark(#2335c9,#8b98ff);--green:light-dark(#1f7a4d,#6fd3a0);--coral:light-dark(#d9442b,#ff8b73);--ochre:light-dark(#a86a00,#f2b84b);--band:light-dark(#2335c9,#1a2160);--bandink:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+a{color:var(--blue)}
+img{max-width:100%;height:auto;display:block}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;gap:16px;align-items:center;justify-content:space-between}
+.top b{font-family:Lora,serif;font-weight:500;font-size:18px}
+.top a{text-decoration:none;font-weight:600;display:inline-block;padding:11px 0;line-height:22px}
+.top .back{visibility:hidden}
+@media(max-width:600px){.top .long{display:none}.top b{font-size:16px}}
+body.cours .top .back{visibility:visible}
+</style>
+<header class="top">
+  <b>Sciences et techno<span class="long">logie</span> · CRPE</b>
+  <a class="back" href="#" id="back">← <span class="long">Tous les </span>chapitres</a>
+</header>
+
+<!-- ================= ACCUEIL ================= -->
+<main id="accueil">
+<style>
+.hero{background:var(--band);color:var(--bandink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(34px,5vw,52px);margin:0 0 14px}
+.hero p{margin:0;max-width:62ch;opacity:.92}
+.prog{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:18px}
+.prog .n{font-family:Lora,serif;font-size:clamp(40px,6vw,64px);line-height:1}
+.prog .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.2);margin:12px 0 8px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:#fff;border-radius:6px;transition:width .4s}
+.prog small{font-size:14px;opacity:.9}
+.domaines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.dom h2{font-size:21px;margin:0 0 4px;padding-top:12px;border-top:5px solid var(--c)}
+.dom>p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.ch{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;margin-bottom:10px;transition:transform .15s,border-color .15s}
+a.ch:hover,a.ch:focus-visible{border-color:var(--c);transform:translateY(-2px);outline:none}
+.ch h3{font-size:18px;margin:2px 0 6px}
+.ch p{margin:0;font-size:14px;color:var(--mute)}
+.ch .tag{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.ch .tag span{padding:2px 8px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
+.ch .tag .ok{background:var(--c);color:var(--bg);border-color:var(--c);font-weight:600}
+.ch.off{opacity:.62}
+.ch .lu{display:none;color:var(--c);font-weight:700}
+.ch.est-lu .lu{display:inline}
+.methode{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:22px;color:var(--mute);font-size:14.5px}
+@media(max-width:980px){.domaines{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.domaines{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Réviser les sciences et la technologie pour le CRPE</h1>
+      <p>Un cours par chapitre, un exercice facile et une vraie question du concours corrigée.</p>
+    </div>
+    <div class="prog" aria-live="polite">
+      <div class="n"><span id="nLus">0</span> / 3</div>
+      <div class="bar"><i id="barLus" style="width:0%"></i></div>
+      <small>cours lus</small>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="domaines">
+      <div class="dom" style="--c:var(--blue)">
+        <h2>La matière, les mouvements et les signaux</h2>
+        <a class="ch" href="#matiere" data-id="matiere"><h3>1. États de la matière, changements d'état, mélanges</h3><p>Solide, liquide, gaz ; fusion, évaporation ; dissolution ; masse volumique.</p><div class="tag"><span class="ok">Cours en ligne</span><span>14 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
+        <a class="ch" href="#energie" data-id="energie"><h3>2. L'énergie : sources, formes, conversions</h3><p>Renouvelable ou non, chaîne d'énergie, kWh, électricité en France.</p><div class="tag"><span class="ok">Cours en ligne</span><span>11 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
+        <a class="ch" href="#circuits" data-id="circuits"><h3>3. Circuits électriques</h3><p>Boucle fermée, symboles, série et dérivation, conducteurs, sécurité.</p><div class="tag"><span class="ok">Cours en ligne</span><span>3 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
+        <div class="ch off"><h3>4. Chaleur et isolation thermique</h3><p>Conduction, convection, rayonnement, effet de serre.</p><div class="tag"><span>Bientôt</span><span>5 sujets sur 18</span></div></div>
+        <div class="ch off"><h3>5. Atomes, molécules, transformations chimiques</h3><p>Réactifs, produits, équation ajustée, conservation de la masse.</p><div class="tag"><span>Bientôt</span><span>11 sujets sur 18</span></div></div>
+        <div class="ch off"><h3>6. Mouvements et forces</h3><p>Trajectoire, vitesse, poids, poussée d'Archimède.</p><div class="tag"><span>Bientôt</span><span>7 sujets sur 18</span></div></div>
+        <div class="ch off"><h3>7. Lumière et signaux</h3><p>Sources, propagation, ombres, signal et information.</p><div class="tag"><span>Bientôt</span><span>2 sujets sur 18</span></div></div>
+        <div class="ch off"><h3>8. La Terre dans le système solaire</h3><p>Rotation, révolution, saisons, phases de la Lune.</p><div class="tag"><span>Bientôt</span><span>3 sujets sur 18</span></div></div>
+      </div>
+      <div class="dom" style="--c:var(--green)">
+        <h2>Les êtres vivants dans leur environnement</h2>
+        <div class="ch off"><h3>9. Classer le vivant, biodiversité, évolution</h3><p>Groupes emboîtés, attributs, unité et diversité.</p><div class="tag"><span>Bientôt</span></div></div>
+        <div class="ch off"><h3>10. Reproduction et développement</h3><p>Plantes à fleurs, animaux, cycles de vie.</p><div class="tag"><span>Bientôt</span></div></div>
+        <div class="ch off"><h3>11. Les écosystèmes</h3><p>Réseaux alimentaires, milieux, impact humain.</p><div class="tag"><span>Bientôt</span></div></div>
+        <div class="ch off"><h3>12. La Terre, une planète active</h3><p>Volcans, séismes, paysages.</p><div class="tag"><span>Bientôt</span></div></div>
+      </div>
+      <div class="dom" style="--c:var(--coral)">
+        <h2>Le corps humain et la santé</h2>
+        <div class="ch off"><h3>13. Alimentation et digestion</h3><p>Groupes d'aliments, trajet des aliments, besoins.</p><div class="tag"><span>Bientôt</span></div></div>
+        <div class="ch off"><h3>14. Respiration, circulation, mouvement</h3><p>Échanges gazeux, cœur, muscles et articulations.</p><div class="tag"><span>Bientôt</span></div></div>
+      </div>
+      <div class="dom" style="--c:var(--ochre)">
+        <h2>Les objets techniques au cœur de la société</h2>
+        <div class="ch off"><h3>15. Besoins, fonctions et solutions techniques</h3><p>Analyse d'un objet, matériaux, cycle de vie.</p><div class="tag"><span>Bientôt</span><span>13 sujets sur 18</span></div></div>
+        <div class="ch off"><h3>16. Mécanismes et transmission du mouvement</h3><p>Engrenages, poulies, leviers.</p><div class="tag"><span>Bientôt</span><span>3 sujets sur 18</span></div></div>
+        <div class="ch off"><h3>17. Chaîne d'information et programmation</h3><p>Capteurs, actionneurs, algorithmes, Scratch.</p><div class="tag"><span>Bientôt</span><span>15 sujets sur 18</span></div></div>
+        <div class="ch off"><h3>18. Démarches scientifique et technologique</h3><p>Problème, hypothèse, protocole, témoin, conclusion.</p><div class="tag"><span>Bientôt</span><span>tous les sujets</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= STYLES COMMUNS DES COURS ================= -->
+<style>
+.cours-page{display:none}
+.cours-page.on{display:block}
+#accueil.off{display:none}
+.chead{background:var(--paper);border-bottom:1px solid var(--line)}
+.chead .wrap{max-width:692px;margin:0 auto}
+.cbody{max-width:820px;margin:0 auto}
+.chead .dom-l{color:var(--c);font-weight:600;font-size:14px}
+.chead h1{font-size:clamp(32px,4.6vw,48px);margin:8px 0 12px}
+.meta{color:var(--mute);font-size:14.5px;margin:0}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;margin-top:14px}
+.toc a{flex:none;font-size:14px;text-decoration:none;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.toc a:hover{border-color:var(--c)}
+.cbody{padding:8px max(5vw,16px) 64px}
+.cbody h2{font-size:clamp(26px,3.4vw,32px);margin:44px 0 12px;color:var(--c)}
+.cbody h3{font-size:21px;margin:26px 0 8px}
+.cbody p,.cbody li{max-width:70ch}
+.box{border-radius:12px;padding:14px 18px;margin:16px 0;border:1px solid var(--line);background:var(--paper)}
+.box>b:first-child{display:block;font-family:Lora,serif;font-weight:500;font-size:18px;margin-bottom:4px}
+.def{border-left:5px solid var(--c)}
+.vie{border-left:5px solid var(--green)}
+.piege{border-left:5px solid var(--coral)}
+.base{border-left:5px solid var(--green)}.base>b:first-child{color:var(--green)}.retenir{border-left:5px solid var(--c);background:var(--bg)}
+.jury{border-left:5px solid var(--ochre)}
+.box ul,.box ol{margin:6px 0;padding-left:22px}
+.tb{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig{margin:18px 0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
+.fig{overflow-x:auto}
+.fig svg{width:100%;height:auto;display:block}
+@media(max-width:600px){.fig svg{min-width:560px}}
+.fig figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+svg text{font-family:Inter,sans-serif;fill:var(--ink)}
+.exo{border:2px solid var(--c);border-radius:14px;padding:16px 18px;margin:22px 0}
+.exo>h3{margin-top:0}
+.crpe{border:2px solid var(--coral);border-radius:14px;padding:16px 18px;margin:22px 0}
+.crpe>h3{margin-top:0;color:var(--coral)}
+.crpe .src{font-size:14px;color:var(--mute)}
+.crpe img{border:1px solid var(--line);border-radius:8px;margin:12px 0;background:#fff}
+.q{font-style:italic}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--c)}
+summary:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radius:6px}
+details .rep{padding:4px 0 6px}
+.faq details{border:1px solid var(--line);border-radius:10px;padding:2px 14px;margin:8px 0}
+.docs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.docs a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid var(--c);color:var(--c);background:var(--bg)}.docs a:first-child{background:var(--c);color:var(--bg)}.docs small{font-weight:400;opacity:.8}
+.afaire{border-radius:12px;padding:14px 18px;margin:20px 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--coral)}.afaire>b{display:block;font-family:Lora,serif;font-weight:500;font-size:18px;margin-bottom:6px}.afaire ul{margin:0;padding-left:18px}.afaire li{margin:8px 0}.afaire .ref{display:block;font-weight:600;font-size:14.5px;color:var(--coral)}.afaire a{white-space:nowrap;font-weight:600}
+.afaire details{border:0;margin:4px 0 0;padding:0}.afaire summary{cursor:pointer;font-weight:600;color:var(--blue);font-size:15px;min-height:32px;display:flex;align-items:center;gap:6px}.afaire summary span{font-weight:400;color:var(--mute)}
+.nw{white-space:nowrap}
+.lire{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:40px 0 0;padding:16px 18px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
+.lire button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--c);background:var(--bg);color:var(--c);cursor:pointer}
+.lire button[aria-pressed=true]{background:var(--c);color:var(--bg)}
+.sources{font-size:14px;color:var(--mute)}
+.sources li{margin-bottom:4px}
+.suite{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+.suite a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 6px}}
+</style>
+
+<!-- ================= COURS 1 : MATIÈRE ================= -->
+<article class="cours-page" id="p-matiere" style="--c:var(--blue)">
+  <div class="chead band"><div class="wrap">
+    <h1>États de la matière, changements d'état, mélanges</h1>
+    <nav class="toc" aria-label="Sections du cours">
+      <a href="#m-jury">Le jury</a><a href="#m-etats">Les trois états</a><a href="#m-chg">Changements d'état</a><a href="#m-mel">Mélanges</a><a href="#m-mes">Mesurer</a><a href="#m-mv">Masse volumique</a><a href="#m-classe">Côté classe</a><a href="#m-exo">Exercice</a>
+    </nav>
+    <div class="docs"><a href="pdf/recap_matiere.pdf" target="_blank" rel="noopener">Fiche récap <small>PDF, 1 page</small></a><a href="pdf/annales_matiere.pdf" target="_blank" rel="noopener">Annales corrigées <small>PDF, 47 pages</small></a></div>
+  </div></div>
+  <div class="cbody">
+    <h2 id="m-jury">Ce que le jury attend</h2>
+    <div class="box jury"><b>Les erreurs relevées par le jury</b>
+      <ul>
+        <li>Écrire « lourd » ou « léger » au lieu de parler de <strong>masse volumique</strong>.</li>
+        <li>Confondre <strong>filtration</strong> et <strong>distillation</strong>.</li>
+        <li>Confondre <strong>masse</strong> et <strong>poids</strong>, oublier les unités.</li>
+      </ul>
+    </div>
+
+    <h2 id="m-etats">Les trois états</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      La <strong>matière</strong>, c'est tout ce qui a une masse et occupe de la place : l'eau, le bois, mais aussi l'air. Elle existe sous trois états. Pour les reconnaître, on se pose deux questions : a-t-elle une forme à elle ? un volume à elle ?
+    </div>
+    <div class="tb"><table>
+      <thead><tr><th>État</th><th>Forme propre</th><th>Volume propre</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Solide</strong></td><td>oui</td><td>oui</td><td>glace, sable (chaque grain garde sa forme)</td></tr>
+        <tr><td><strong>Liquide</strong></td><td>non (prend la forme du récipient)</td><td>oui</td><td>eau ; surface plane et horizontale au repos</td></tr>
+        <tr><td><strong>Gaz</strong></td><td>non</td><td>non (occupe tout l'espace)</td><td>air, vapeur d'eau ; il se comprime</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box piege"><b>Deux pièges</b>
+      <ul>
+        <li>Un verre « vide » est <strong>plein d'air</strong> : l'air est de la matière (1 L d'air ≈ 1,2 g).</li>
+        <li>Un nuage n'est pas de la vapeur : la vapeur d'eau est un gaz <strong>invisible</strong>. Le nuage, la buée, le « panache » d'une casserole sont de minuscules <strong>gouttelettes</strong> (liquide).</li>
+      </ul>
+    </div>
+    <h3>L'air est de la matière</h3>
+    <ul>
+      <li><strong>Il occupe de la place</strong> : un verre retourné, mouchoir au fond, enfoncé dans l'eau : le mouchoir reste sec.</li>
+      <li><strong>Il se comprime</strong> : dans une seringue bouchée, le piston s'enfonce puis revient. Avec de l'eau, il ne bouge pas.</li>
+    </ul>
+
+    <div class="afaire"><b>À vous : 2 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2023, groupement 3 · questions 9 et 10</span> Le volcan : les états de la matière au volcan, dans le lac et dans le nuage. <a href="pdf/annales_matiere.pdf#page=9" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=33" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(1 autre)</span></summary><ul><li><span class="ref">CRPE 2022, groupement 3 · questions 12 à 15</span> L'air est de la matière : activités de cycle 2, atmosphère de Mars. <a href="pdf/annales_matiere.pdf#page=7" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=40" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="m-chg">Les changements d'état</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      On <strong>chauffe</strong> : la matière va vers le gaz (solide → liquide → gaz). On <strong>refroidit</strong> : elle va vers le solide.
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Schéma des changements d'état entre solide, liquide et gaz">
+        <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker></defs>
+        <g style="color:var(--blue)">
+          <rect x="30" y="200" width="140" height="66" rx="12" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+          <rect x="250" y="30" width="140" height="66" rx="12" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+          <rect x="470" y="200" width="140" height="66" rx="12" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+          <text x="100" y="240" text-anchor="middle" font-size="18" font-weight="600">Solide</text>
+          <text x="320" y="70" text-anchor="middle" font-size="18" font-weight="600">Liquide</text>
+          <text x="540" y="240" text-anchor="middle" font-size="18" font-weight="600">Gaz</text>
+          <path d="M120,196 L250,92" stroke="currentColor" stroke-width="2.5" fill="none" marker-end="url(#fl)"/>
+          <path d="M262,104 L140,202" stroke="currentColor" stroke-width="2.5" fill="none" marker-end="url(#fl)" opacity=".55"/>
+          <path d="M390,92 L520,196" stroke="currentColor" stroke-width="2.5" fill="none" marker-end="url(#fl)"/>
+          <path d="M500,202 L378,104" stroke="currentColor" stroke-width="2.5" fill="none" marker-end="url(#fl)" opacity=".55"/>
+          <path d="M175,250 L465,250" stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#fl)" stroke-dasharray="5 5"/>
+        </g>
+        <text x="150" y="128" text-anchor="end" font-size="15">fusion</text>
+        <text x="214" y="176" font-size="15" opacity=".8">solidification</text>
+        <text x="472" y="128" font-size="15">vaporisation</text>
+        <text x="426" y="176" text-anchor="end" font-size="15" opacity=".8">liquéfaction</text>
+        <text x="320" y="284" text-anchor="middle" font-size="14" opacity=".8">sublimation (rare à l'école)</text>
+      </svg>
+      <figcaption>En gras, les changements qui demandent de la chaleur ; en clair, ceux qui en libèrent.</figcaption>
+    </figure>
+    <div class="box def"><b>Les mots exacts</b>
+      <ul>
+        <li><strong>Fusion</strong> : solide → liquide. <strong>Solidification</strong> : liquide → solide.</li>
+        <li><strong>Vaporisation</strong> : liquide → gaz. Lente, à la surface, à toute température : <strong>évaporation</strong>. Rapide, avec des bulles : <strong>ébullition</strong>.</li>
+        <li><strong>Liquéfaction</strong> : gaz → liquide. L'usage scolaire dit souvent « condensation ».</li>
+      </ul>
+    </div>
+    <div class="box retenir"><b>À retenir</b>
+      <ul>
+        <li>La <strong>masse se conserve</strong> : 100 g de glace donnent 100 g d'eau.</li>
+        <li>Le <strong>volume change</strong> : l'eau gonfle d'environ 9 % en gelant (la glace flotte, la bouteille éclate au congélateur).</li>
+        <li><strong>Corps pur</strong> : la température reste fixe pendant le changement d'état, c'est le <strong>palier</strong> (eau pure : 0 °C et 100 °C). Un mélange (eau salée) n'a pas de palier net.</li>
+      </ul>
+    </div>
+    <h3>Lire une courbe de température</h3>
+    <p>On refroidit de l'eau pure : la température descend (<strong>liquide</strong>), reste <strong>plate à 0 °C</strong> (palier : <strong>liquide + solide</strong>), puis redescend (<strong>solide</strong>). Avec de l'eau salée, pas de palier : c'est un mélange.</p>
+    <p><strong>Cycle de l'eau</strong> : l'eau des océans s'<strong>évapore</strong>, se <strong>liquéfie</strong> en gouttelettes dans les nuages, tombe en pluie ou en neige (<strong>solidification</strong>), puis la neige <strong>fond</strong>.</p>
+
+    <div class="afaire"><b>À vous : 5 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2025, groupement 3 · questions 11 à 13</span> Le beurre des crêpes : nommer la fusion et la faire observer en CM2. <a href="pdf/annales_matiere.pdf#page=19" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=33" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(4 autres)</span></summary><ul><li><span class="ref">CRPE 2026, groupement 3 · questions 1 à 3</span> La banquise : courbes de solidification de l'eau pure et de l'eau salée. <a href="pdf/annales_matiere.pdf#page=25" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=33" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 1 · questions 1 à 3</span> Le cycle de l'eau : tous les changements d'état, obstacle de la vapeur. <a href="pdf/annales_matiere.pdf#page=21" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=34" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 2 · questions 10 et 13</span> La distillation : compléter le schéma des changements d'état, « fondre » ou « dissoudre ». <a href="pdf/annales_matiere.pdf#page=17" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=34" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 1 · questions 13 à 15</span> Dessaler l'eau de mer : analyser le dessin d'un élève de CE2. <a href="pdf/annales_matiere.pdf#page=16" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=33" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="m-mel">Corps purs et mélanges</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Un <strong>corps pur</strong> ne contient qu'une seule substance (l'eau distillée). Un <strong>mélange</strong> en contient plusieurs : l'eau du robinet, l'eau de mer et l'air sont des mélanges.
+    </div>
+    <div class="tb"><table>
+      <thead><tr><th>Mélange</th><th>À l'œil nu</th><th>Exemple</th><th>Pour séparer</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hétérogène</strong></td><td>on voit au moins deux constituants</td><td>eau et sable, eau et huile</td><td><strong>décantation</strong> (laisser reposer), <strong>filtration</strong>, tamisage</td></tr>
+        <tr><td><strong>Homogène</strong></td><td>on ne voit qu'une seule phase</td><td>eau salée, sirop</td><td><strong>évaporation</strong> (le sel reste) ou <strong>distillation</strong> (on récupère l'eau)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box def"><b>Petites définitions</b>
+      <ul>
+        <li><strong>Dissolution</strong> : le sel (le <strong>soluté</strong>) se mélange à l'eau (le <strong>solvant</strong>) ; on obtient une <strong>solution</strong>. La masse se conserve : 100 g d'eau + 10 g de sel = 110 g.</li>
+        <li><strong>Solubilité</strong> : la quantité maximale qu'on peut dissoudre (environ 360 g de sel par litre). Au-delà, la solution est <strong>saturée</strong>.</li>
+        <li><strong>Miscible</strong> : se dit de deux liquides qui se mélangent (eau et sirop). Eau et huile ne sont pas miscibles : deux couches.</li>
+      </ul>
+    </div>
+    <div class="box piege"><b>Deux pièges</b>
+      <ul>
+        <li>Le sucre ne <em>fond</em> pas dans l'eau, il <strong>se dissout</strong>. Fondre, c'est la fusion, sous l'effet de la chaleur.</li>
+        <li>La <strong>filtration ne dessale pas</strong> l'eau : le sel dissous traverse le filtre. Il faut une <strong>distillation</strong> : on chauffe, l'eau s'évapore, le sel reste ; la vapeur refroidie redevient de l'eau.</li>
+      </ul>
+    </div>
+    <h3>Les techniques de séparation</h3>
+    <div class="tb"><table>
+      <thead><tr><th>Technique</th><th>Le principe en une phrase</th><th>Ce qu'elle sépare</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Tri à la main</strong></td><td>on retire les gros morceaux</td><td>feuilles, cailloux</td></tr>
+        <tr><td><strong>Tamisage</strong></td><td>les grains plus petits que les trous passent</td><td>sable et graviers</td></tr>
+        <tr><td><strong>Décantation</strong></td><td>on laisse reposer : ce qui est plus lourd tombe au fond</td><td>eau boueuse, eau et huile</td></tr>
+        <tr><td><strong>Filtration</strong></td><td>le filtre retient les particules (le <strong>résidu</strong>), le liquide passe (le <strong>filtrat</strong>)</td><td>eau et sable, eau trouble</td></tr>
+        <tr><td><strong>Évaporation</strong></td><td>l'eau part, le solide dissous reste</td><td>récupérer le sel</td></tr>
+        <tr><td><strong>Distillation</strong></td><td>on évapore puis on liquéfie la vapeur</td><td>récupérer l'eau pure</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box def"><b>Transformation physique ou chimique ?</b>
+      <ul>
+        <li><strong>Physique</strong> : les substances restent les mêmes, seul leur état ou leur mélange change (glace qui fond, sel qui se dissout).</li>
+        <li><strong>Chimique</strong> : de <strong>nouvelles substances</strong> apparaissent (vinaigre + bicarbonate : un gaz se forme ; fer qui rouille ; bois qui brûle).</li>
+      </ul>
+    </div>
+
+    <div class="afaire"><b>À vous : 7 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2022, groupement 1 · questions 3 et 4</span> L'eau de la mer Morte : dissolution, soluté, solvant, mélange. <a href="pdf/annales_matiere.pdf#page=2" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=34" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(6 autres)</span></summary><ul><li><span class="ref">CRPE 2022, groupement 2 · questions 9, 10, 11, 12 et 14</span> Nettoyer l'eau de mer : filtration, mélanges, transformation chimique ou physique. <a href="pdf/annales_matiere.pdf#page=5" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=35" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2024, groupement 3 · questions 6 à 8</span> La boisson sucrée : conservation de la masse, dissolution et dilution. <a href="pdf/annales_matiere.pdf#page=15" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=42" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2024, groupement 2 · questions 13 à 16</span> Les sodas : solubilité, erreurs d'élève, séparer le sel et le poivre. <a href="pdf/annales_matiere.pdf#page=12" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=36" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 2 · questions 11 et 12</span> Le distillateur solaire : rédiger le protocole, compétences du programme. <a href="pdf/annales_matiere.pdf#page=18" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=43" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 1 · question 4</span> L'eau boueuse du ruissellement : protocole pour tester le type de sol. <a href="pdf/annales_matiere.pdf#page=22" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=43" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 1 · questions 11, 12, 13, 16, 17 et 18</span> Rendre l'eau limpide : mélange hétérogène, méthodes de séparation, propositions d'élèves. <a href="pdf/annales_matiere.pdf#page=23" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=35" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="m-mes">Mesurer une masse et un volume</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      La <strong>masse</strong> (g, kg) se mesure avec une <strong>balance</strong> ; le <strong>volume</strong> (mL, L, cm³) avec un récipient gradué. 1 L de plumes et 1 L d'eau n'ont pas la même masse.
+    </div>
+    <ul>
+      <li><strong>Tare</strong> : on pose le récipient vide et on remet la balance à zéro.</li>
+      <li><strong>Balance Roberval</strong> : objet d'un côté, masses marquées de l'autre, jusqu'à l'équilibre.</li>
+      <li><strong>Volume d'un solide</strong> : on le plonge dans une éprouvette ; son volume est la montée de l'eau.</li>
+    </ul>
+    <div class="box retenir"><b>Conversions utiles</b>
+      <span class="nw">1 L = 10 dL = 100 cL = 1 000 mL</span> &nbsp;·&nbsp; <span class="nw">1 mL = 1 cm³</span> &nbsp;·&nbsp; <span class="nw">1 L = 1 dm³</span> &nbsp;·&nbsp; <span class="nw">1 m³ = 1 000 L</span> &nbsp;·&nbsp; <span class="nw">1 kg = 1 000 g</span>
+    </div>
+
+    <h2 id="m-mv">Masse volumique</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      À volume égal, tous les matériaux n'ont pas la même masse : 1 L d'eau pèse 1 kg, 1 L d'huile 0,92 kg, 1 L de fer 7,9 kg.
+    </div>
+    <div class="box def"><b>Définition</b>
+      La <strong>masse volumique</strong>, c'est la masse d'un volume donné de matériau : <strong>ρ = m / V</strong>. Unités : g/cm³ = g/mL = kg/L. Pour l'eau : 1 g/mL = 1 000 kg/m³.
+    </div>
+    <p>Un objet plein <strong>flotte</strong> si sa masse volumique est <strong>plus petite</strong> que celle du liquide, il <strong>coule</strong> si elle est plus grande. Ce n'est pas sa masse qui compte : une bûche flotte, un clou coule.</p>
+    <div class="tb"><table>
+      <thead><tr><th>Matériau</th><th>ρ (g/cm³)</th><th>Dans l'eau</th></tr></thead>
+      <tbody>
+        <tr><td>Liège</td><td class="n">0,24</td><td>flotte</td></tr>
+        <tr><td>Huile, glace</td><td class="n">0,92</td><td>flotte</td></tr>
+        <tr><td>Eau douce</td><td class="n">1,00</td><td>référence</td></tr>
+        <tr><td>Eau de mer</td><td class="n">1,03</td><td>—</td></tr>
+        <tr><td>Fer</td><td class="n">7,9</td><td>coule</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box piege"><b>Piège : masse ou poids ?</b>
+      La <strong>masse</strong> (kg) est la quantité de matière, la même partout. Le <strong>poids</strong> (newtons, N) est la force d'attraction de la Terre : <strong>P = m × g</strong>, avec g ≈ 9,8 N/kg. Sur la Lune, la masse ne change pas, le poids est six fois plus petit.
+    </div>
+    <h3>Pourquoi un objet flotte : deux forces</h3>
+    <p>Un objet dans l'eau subit deux forces verticales : son <strong>poids</strong>, vers le bas, et la <strong>poussée d'Archimède</strong>, vers le haut (l'eau le soutient). S'il flotte ou reste immobile entre deux eaux, les deux forces sont <strong>égales</strong> : on les dessine par deux flèches de même longueur, de sens opposés. S'il coule, le poids l'emporte.</p>
+
+    <div class="afaire"><b>À vous : 7 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2022, groupement 1 · questions 1, 2, 5, 6, 7, 8, 9, 10 et 11</span> Les plastiques dans l'océan : masse de sel, flottaison, courants, continents de plastique. <a href="pdf/annales_matiere.pdf#page=2" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=37" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(6 autres)</span></summary><ul><li><span class="ref">CRPE 2022, groupement 2 · question 13</span> Le pétrole flotte sur l'eau de mer. <a href="pdf/annales_matiere.pdf#page=6" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=36" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2023, groupement 1 · questions 14 à 16</span> Le piège à moustiques : masse volumique d'une huile. <a href="pdf/annales_matiere.pdf#page=8" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=38" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2024, groupement 1 · question 24</span> Le fauteuil d'escrime : volume d'aluminium de l'armature. <a href="pdf/annales_matiere.pdf#page=10" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=39" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2024, groupement 2 · questions 10, 11, 12 et 17</span> Le sel et le sucre : même volume, masses différentes ; le sucre des sodas. <a href="pdf/annales_matiere.pdf#page=11" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=39" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 3 · questions 14 à 16</span> Les crêpes et l'œuf : mesurer 5 dL de lait, forces sur un œuf qui flotte. <a href="pdf/annales_matiere.pdf#page=19" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=44" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 1 · questions 14 et 15</span> Le bac de décantation : ce qui flotte, relation ρ = m/V. <a href="pdf/annales_matiere.pdf#page=24" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=37" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="m-classe">Côté classe</h2>
+    <div class="box vie"><b>Les idées des élèves à connaître</b>
+      <ul>
+        <li>« Le sel <strong>disparaît</strong> dans l'eau. » → Il se dissout : on le pèse avant et après, on le récupère par évaporation.</li>
+        <li>« Le sucre <strong>fond</strong>. » → Confusion fusion et dissolution.</li>
+        <li>« Ce qui est lourd coule. » → C'est la masse volumique qui compte, pas la masse.</li>
+      </ul>
+    </div>
+    <div class="box def"><b>La démarche d'investigation, en cinq étapes</b>
+      <ol>
+        <li><strong>Une question</strong> : « Tous les plastiques flottent-ils ? »</li>
+        <li><strong>Des hypothèses</strong> des élèves.</li>
+        <li><strong>Une expérience</strong> : <strong>un seul changement à la fois</strong>, plusieurs essais.</li>
+        <li><strong>Les résultats</strong>, en tableau ou en schéma.</li>
+        <li><strong>La conclusion</strong> : hypothèse validée ou non.</li>
+      </ol>
+      Sécurité : on ne <strong>goûte jamais</strong> en classe ; on évapore au soleil ou sur un radiateur plutôt qu'avec une flamme.
+    </div>
+
+    <h2 id="m-exo">Exercice facile</h2>
+    <div class="exo">
+      <h3>Vrai ou faux ? Justifiez.</h3>
+      <ol>
+        <li>« Quand le glaçon fond, sa masse diminue. »</li>
+        <li>« Le sel disparaît quand on le met dans l'eau. »</li>
+        <li>« On peut séparer l'eau et le sable par filtration. »</li>
+        <li>Un cube de 10 cm³ a une masse de 79 g. Calculez sa masse volumique. Flotte-t-il dans l'eau ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="rep">
+        <ol>
+          <li><strong>Faux.</strong> La masse se conserve lors d'un changement d'état.</li>
+          <li><strong>Faux.</strong> Il se dissout : on ne le voit plus, mais il est là (la masse se conserve, on le récupère par évaporation).</li>
+          <li><strong>Vrai.</strong> Le mélange est hétérogène : le filtre retient le sable.</li>
+          <li>ρ = 79 ÷ 10 = <strong>7,9 g/cm³</strong> (du fer), plus que 1 g/cm³ : il <strong>coule</strong>.</li>
+        </ol>
+      </div></details>
+    </div>
+
+    <div class="lire"><button type="button" data-lire="matiere" aria-pressed="false">Marquer ce cours comme lu</button></div>
+    <div class="suite"><a href="#">← Tous les chapitres</a><a href="#energie">Chapitre 2 : l'énergie →</a></div>
+  </div>
+</article>
+
+<!-- ================= COURS 2 : ÉNERGIE ================= -->
+<article class="cours-page" id="p-energie" style="--c:var(--blue)">
+  <div class="chead band"><div class="wrap">
+    <h1>L'énergie : sources, formes, conversions</h1>
+    <nav class="toc" aria-label="Sections du cours">
+      <a href="#e-jury">Le jury</a><a href="#e-quoi">L'énergie, c'est quoi ?</a><a href="#e-sources">Sources</a><a href="#e-formes">Formes</a><a href="#e-chaine">Chaîne d'énergie</a><a href="#e-calc">Puissance</a><a href="#e-dd">Développement durable</a><a href="#e-france">En France</a><a href="#e-classe">Côté classe</a><a href="#e-exo">Exercice</a>
+    </nav>
+    <div class="docs"><a href="pdf/recap_energie.pdf" target="_blank" rel="noopener">Fiche récap <small>PDF, 1 page</small></a><a href="pdf/annales_energie.pdf" target="_blank" rel="noopener">Annales corrigées <small>PDF, 25 pages</small></a></div>
+  </div></div>
+  <div class="cbody">
+    <h2 id="e-jury">Ce que le jury attend</h2>
+    <div class="box jury"><b>Les erreurs relevées par le jury</b>
+      <ul>
+        <li>Confondre <strong>source</strong> et <strong>forme</strong> : le Soleil est une source, l'énergie lumineuse une forme.</li>
+        <li>Écrire que l'énergie « disparaît » : elle se conserve, une partie devient de la chaleur inutile.</li>
+        <li>Oublier les unités (J, kWh, W).</li>
+      </ul>
+    </div>
+
+    <h2 id="e-quoi">L'énergie, c'est quoi ?</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Sans énergie, rien ne bouge, rien ne chauffe, rien ne s'éclaire. L'énergie, c'est ce qu'il faut fournir pour produire un changement. Votre corps en est l'exemple : vous mangez (énergie chimique), vous courez (mouvement), vous avez chaud (chaleur).
+    </div>
+    <div class="box def"><b>Petites définitions</b>
+      <ul>
+        <li><strong>Source</strong> : ce qu'on trouve dans la nature et dont on tire l'énergie (Soleil, vent, pétrole).</li>
+        <li><strong>Forme</strong> : la façon dont l'énergie se présente (électrique, lumineuse, thermique…).</li>
+        <li><strong>Conversion</strong> : l'énergie change de forme dans un appareil, le <strong>convertisseur</strong> (la lampe convertit l'électrique en lumineuse).</li>
+        <li><strong>Transfert</strong> : l'énergie passe d'un objet à un autre (la pile envoie de l'énergie électrique à la lampe).</li>
+      </ul>
+    </div>
+    <div class="box retenir"><b>À retenir</b>
+      L'énergie ne se crée pas et ne disparaît pas : elle <strong>se conserve</strong> et <strong>se convertit</strong>. Unité : le <strong>joule (J)</strong> ; pour l'électricité, le <strong>kilowattheure</strong> : 1 kWh = 3,6 millions de joules.
+    </div>
+
+    <h2 id="e-sources">Les sources d'énergie</h2>
+    <div class="tb"><table>
+      <thead><tr><th>Renouvelables</th><th>Non renouvelables</th></tr></thead>
+      <tbody>
+        <tr><td>Se reconstituent rapidement : Soleil, vent, eau en mouvement, biomasse (bois), géothermie.</td><td>Stocks limités : pétrole, gaz, charbon (fossiles, rejettent du CO<sub>2</sub>), uranium.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box piege"><b>Deux pièges</b>
+      <ul>
+        <li><strong>L'électricité n'est pas une source</strong> : on la <em>produit</em> dans une centrale, à partir d'une source.</li>
+        <li>Le nucléaire n'est <strong>pas renouvelable</strong>, mais il est <strong>bas carbone</strong> (très peu de CO<sub>2</sub>).</li>
+      </ul>
+    </div>
+
+    <div class="afaire"><b>À vous : 4 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2026, groupement 3 · question 19</span> La station Tara Polar : trois sources d'énergie non carbonées. <a href="pdf/annales_energie.pdf#page=18" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=22" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(3 autres)</span></summary><ul><li><span class="ref">CRPE 2022, groupement 2 · question 15</span> Le Manta : procédés de production d'électricité, sources et formes. <a href="pdf/annales_energie.pdf#page=3" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=22" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 1 · question 4</span> Le Polar POD et l'objectif de développement durable n° 7. <a href="pdf/annales_energie.pdf#page=11" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=24" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 2 · questions 23 et 24</span> Le lampadaire autonome : intérêts et solution solaire. <a href="pdf/annales_energie.pdf#page=15" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=24" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="e-formes">Les formes d'énergie</h2>
+    <div class="tb"><table>
+      <thead><tr><th>Forme</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cinétique</strong> (mouvement)</td><td>vent, eau qui coule, vélo qui roule</td></tr>
+        <tr><td><strong>Potentielle</strong> (position)</td><td>eau retenue en haut d'un barrage</td></tr>
+        <tr><td><strong>Chimique</strong></td><td>aliments, piles, carburant, bois</td></tr>
+        <tr><td><strong>Électrique</strong></td><td>courant dans les fils</td></tr>
+        <tr><td><strong>Lumineuse</strong></td><td>lumière du Soleil, d'une lampe</td></tr>
+        <tr><td><strong>Thermique</strong></td><td>chaleur d'un radiateur, d'un moteur</td></tr>
+        <tr><td><strong>Nucléaire</strong></td><td>noyaux d'uranium</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Stocker l'énergie</h3>
+    <p>Le Soleil et le vent ne sont pas toujours là : on <strong>stocke</strong> l'énergie. Une <strong>batterie</strong> la garde sous forme <strong>chimique</strong> ; un <strong>barrage</strong>, sous forme <strong>potentielle</strong> (l'eau en hauteur).</p>
+
+    <div class="afaire"><b>À vous : 2 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2026, groupement 2 · question 22</span> Le lampadaire : énergie reçue, utile et dissipée. <a href="pdf/annales_energie.pdf#page=15" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=22" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(1 autre)</span></summary><ul><li><span class="ref">CRPE 2022, groupement 2 · question 16</span> Écrire un texte pour les élèves : conversion et stockage. <a href="pdf/annales_energie.pdf#page=4" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=25" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="e-chaine">La chaîne d'énergie</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Une chaîne d'énergie raconte le trajet de l'énergie : d'où elle part, quels appareils la transforment, sous quelle forme elle circule. Sur chaque flèche, on écrit une <strong>forme</strong> d'énergie ; dans chaque case, un <strong>objet</strong>.
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 660 230" role="img" aria-label="Chaîne d'énergie d'une lampe de poche : pile, énergie électrique, lampe, énergie lumineuse et énergie thermique perdue">
+        <defs><marker id="fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--blue)"/></marker><marker id="fl3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--coral)"/></marker></defs>
+        <g style="color:var(--blue)">
+          <rect x="16" y="56" width="140" height="70" rx="12" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+          <rect x="300" y="56" width="140" height="70" rx="35" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+          <path d="M158,91 L296,91" stroke="currentColor" stroke-width="3" marker-end="url(#fl2)"/>
+          <path d="M442,91 L600,91" stroke="currentColor" stroke-width="3" marker-end="url(#fl2)"/>
+        </g>
+        <path d="M370,128 L370,186" stroke="var(--coral)" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#fl3)"/>
+        <text x="86" y="88" text-anchor="middle" font-size="16" font-weight="600">Pile</text>
+        <text x="86" y="108" text-anchor="middle" font-size="13">réservoir</text>
+        <text x="370" y="88" text-anchor="middle" font-size="16" font-weight="600">Lampe</text>
+        <text x="370" y="108" text-anchor="middle" font-size="13">convertisseur</text>
+        <text x="227" y="78" text-anchor="middle" font-size="14">énergie électrique</text>
+        <text x="521" y="78" text-anchor="middle" font-size="14">énergie lumineuse</text>
+        <text x="380" y="214" font-size="14" style="fill:var(--coral)">énergie thermique (pertes)</text>
+        <text x="86" y="150" text-anchor="middle" font-size="13">énergie chimique stockée</text>
+      </svg>
+      <figcaption>Chaîne d'énergie d'une lampe de poche. La flèche en pointillés représente la chaleur perdue.</figcaption>
+    </figure>
+    <div class="box def"><b>Les quatre fonctions (sujets de technologie)</b>
+      <ul>
+        <li><strong>Alimenter</strong> : fournir l'énergie (batterie, pile).</li>
+        <li><strong>Distribuer</strong> : laisser passer l'énergie ou non, sur ordre (relais, carte de puissance, interrupteur).</li>
+        <li><strong>Convertir</strong> : changer sa forme (moteur, pompe).</li>
+        <li><strong>Transmettre</strong> : amener le mouvement jusqu'à l'objet (poulie, engrenages, axe, tuyaux).</li>
+      </ul>
+    </div>
+    <h3>Méthode pour compléter une chaîne</h3>
+    <ol>
+      <li>Repérer le <strong>réservoir</strong> de départ (batterie, Soleil, carburant).</li>
+      <li>Suivre l'énergie d'objet en objet jusqu'à l'effet voulu (éclairer, faire tourner).</li>
+      <li>Sur chaque flèche, écrire la <strong>forme</strong> d'énergie qui passe.</li>
+      <li>Ajouter la flèche des <strong>pertes</strong> : presque toujours de l'énergie thermique.</li>
+    </ol>
+    <div class="box def"><b>Énergie utile, énergie perdue</b>
+      Un lampadaire <strong>reçoit</strong> de l'énergie électrique ; l'énergie <strong>utile</strong> est la lumière ; le reste est <strong>dissipé</strong> en chaleur. Le <strong>rendement</strong> = énergie utile ÷ énergie reçue, toujours inférieur à 100 %. Une lampe à DEL chauffe peu : son rendement est bien meilleur que celui d'une ampoule à filament.
+    </div>
+
+    <div class="afaire"><b>À vous : 7 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2024, groupement 1 · question 16</span> L'escrime : les énergies dans la chaîne du voyant lumineux. <a href="pdf/annales_energie.pdf#page=8" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=22" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(6 autres)</span></summary><ul><li><span class="ref">CRPE 2025, groupement 1 · question 5</span> Le Polar POD : compléter le schéma de la circulation d'énergie. <a href="pdf/annales_energie.pdf#page=11" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=23" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2023, groupement 2 · questions 14 et 24</span> Le piège photographique : servomoteur et énergies sur les flèches. <a href="pdf/annales_energie.pdf#page=6" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=23" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2024, groupement 2 · question 19</span> L'arrosage automatique : alimenter, distribuer, convertir, transmettre. <a href="pdf/annales_energie.pdf#page=10" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=23" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 3 · question 23</span> La porte du poulailler : batterie, moteur, poulie. <a href="pdf/annales_energie.pdf#page=14" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=23" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2022, groupement 1 · questions 19 et 20</span> Le bateau à hélice : fonctions, expérience sur le nombre de pales. <a href="pdf/annales_energie.pdf#page=2" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=23" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 3 · question 20</span> La propulsion du navire : moteur, réducteur, axe, hélice. <a href="pdf/annales_energie.pdf#page=18" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=24" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="e-calc">Énergie et puissance</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      La <strong>puissance</strong> dit à quelle vitesse un appareil consomme l'énergie ; l'<strong>énergie</strong> est la quantité totale consommée. Une bouilloire puissante chauffe vite, mais si elle tourne peu de temps, elle consomme peu.
+    </div>
+    <div class="box def"><b>La formule</b>
+      <strong>E = P × t</strong>. P en kilowatts (kW), t en heures (h) : E en kilowattheures (kWh).<br>
+      Exemple : radiateur de 2 000 W pendant 3 h : E = 2 kW × 3 h = <strong>6 kWh</strong>.
+    </div>
+    <div class="box piege"><b>Piège : les unités</b>
+      <ul>
+        <li>Convertir avant de calculer : 1 500 W = 1,5 kW ; 30 min = 0,5 h ; 1 kWh = 1 000 Wh.</li>
+        <li>Le kWh est une <strong>énergie</strong>, le kW une <strong>puissance</strong> : ne pas les mélanger.</li>
+        <li>Écrire l'unité dans le résultat, sans quoi la réponse est incomplète.</li>
+      </ul>
+    </div>
+
+    <div class="afaire"><b>À vous : 1 sujet du CRPE à traiter</b><ul><li><span class="ref">CRPE 2025, groupement 2 · question 14</span> Le dessalement : énergie pour 3 tonnes d'eau douce. <a href="pdf/annales_energie.pdf#page=12" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=24" target="_blank" rel="noopener">Corrigé</a></li></ul></div>
+
+    <h2 id="e-dd">Énergie et développement durable</h2>
+    <p>Plusieurs sujets demandent de relier un dispositif aux <strong>objectifs de développement durable</strong> (ODD) de l'ONU :</p>
+    <ul>
+      <li><strong>ODD 7, énergie propre et abordable</strong> : utiliser des sources renouvelables (panneaux solaires, éoliennes), stocker l'énergie pour qu'elle soit disponible en continu.</li>
+      <li><strong>ODD 12, consommation responsable</strong> : consommer moins (DEL, détecteur de présence, éteindre quand ce n'est pas utile), réutiliser le matériel.</li>
+      <li><strong>ODD 13, climat</strong> : limiter les énergies fossiles, qui rejettent du CO<sub>2</sub>.</li>
+    </ul>
+
+    <h2 id="e-france">L'électricité en France</h2>
+    <p>En 2025 (bilan RTE), la production est surtout <strong>nucléaire (68 %)</strong>, puis hydraulique (11 %), éolienne (9 %) et solaire (6 %) ; les fossiles ne font que 3 %. Dans presque toutes les centrales, quelque chose fait tourner un <strong>alternateur</strong> (vapeur, eau, vent) ; seuls les panneaux solaires convertissent directement la lumière en électricité.</p>
+
+    <h2 id="e-classe">Côté classe</h2>
+    <div class="box vie"><b>Les idées des élèves à connaître</b>
+      <ul>
+        <li>« L'énergie <strong>s'use</strong> » ou « disparaît » : elle se transforme, souvent en chaleur.</li>
+        <li>« L'électricité vient de la prise » : la prise n'est qu'un bout du réseau, l'électricité est produite dans une centrale.</li>
+      </ul>
+    </div>
+    <p>Pour une expérience (par exemple, le nombre de pales d'une hélice et la vitesse d'un bateau), on ne fait varier <strong>qu'un seul paramètre</strong> : même bateau, même moteur, des piles également chargées, la même distance, et plusieurs essais.</p>
+
+    <h2 id="e-exo">Exercice facile</h2>
+    <div class="exo">
+      <h3>Source, forme ou convertisseur ?</h3>
+      <ol>
+        <li>Classez : le vent, une éolienne, l'énergie électrique, le pétrole, un moteur, l'énergie lumineuse.</li>
+        <li>Faites la chaîne d'énergie d'un ventilateur branché sur une prise.</li>
+        <li>Une console de 150 W fonctionne 4 heures. Quelle énergie consomme-t-elle ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="rep">
+        <ol>
+          <li><strong>Sources</strong> : vent, pétrole. <strong>Formes</strong> : électrique, lumineuse. <strong>Convertisseurs</strong> : éolienne, moteur.</li>
+          <li>Réseau → <em>énergie électrique</em> → moteur → <em>énergie cinétique</em> (les pales tournent) ; pertes en <em>énergie thermique</em>.</li>
+          <li>E = 0,15 kW × 4 h = <strong>0,6 kWh</strong>.</li>
+        </ol>
+      </div></details>
+    </div>
+
+    <div class="lire"><button type="button" data-lire="energie" aria-pressed="false">Marquer ce cours comme lu</button></div>
+    <div class="suite"><a href="#matiere">← Chapitre 1 : la matière</a><a href="#circuits">Chapitre 3 : les circuits électriques →</a></div>
+  </div>
+</article>
+
+<!-- ================= COURS 3 : CIRCUITS ================= -->
+<article class="cours-page" id="p-circuits" style="--c:var(--blue)">
+  <div class="chead band"><div class="wrap">
+    <h1>Circuits électriques</h1>
+    <nav class="toc" aria-label="Sections du cours">
+      <a href="#c-jury">Le jury</a><a href="#c-boucle">La boucle</a><a href="#c-symb">Symboles</a><a href="#c-cond">Conducteurs</a><a href="#c-serie">Série, dérivation</a><a href="#c-lois">Tension, intensité</a><a href="#c-cc">Court-circuit</a><a href="#c-classe">Côté classe</a><a href="#c-exo">Exercice</a>
+    </nav>
+    <div class="docs"><a href="pdf/recap_circuits.pdf" target="_blank" rel="noopener">Fiche récap <small>PDF, 1 page</small></a><a href="pdf/annales_circuits.pdf" target="_blank" rel="noopener">Annales corrigées <small>PDF, 10 pages</small></a></div>
+  </div></div>
+  <div class="cbody">
+    <h2 id="c-jury">Ce que le jury attend</h2>
+    <div class="box jury"><b>Ce qu'on vous demande</b>
+      Lire un schéma, dire si la boucle est fermée, nommer les dipôles avec leurs symboles, choisir entre série et dérivation. Le vocabulaire doit être exact : générateur, récepteur, dipôle, borne, circuit ouvert ou fermé.
+    </div>
+
+    <h2 id="c-boucle">Le circuit fermé</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Le courant ne circule que si le chemin forme une <strong>boucle complète</strong>, sans interruption, comme un circuit de petit train : il part d'une borne de la pile et doit revenir à l'autre.
+    </div>
+    <div class="box def"><b>Petites définitions</b>
+      <ul>
+        <li><strong>Générateur</strong> : fournit l'énergie électrique (pile, batterie).</li>
+        <li><strong>Récepteur</strong> : utilise cette énergie (lampe, moteur, DEL).</li>
+        <li><strong>Dipôle</strong> : tout composant à deux bornes.</li>
+        <li><strong>Circuit fermé</strong> : la boucle est complète, le courant passe. <strong>Circuit ouvert</strong> : la boucle est coupée.</li>
+      </ul>
+    </div>
+    <div class="box retenir"><b>Les trois conditions pour qu'une lampe brille</b>
+      <ol>
+        <li>Il y a un <strong>générateur</strong>.</li>
+        <li>Chaque borne de la lampe est reliée à une <strong>borne différente</strong> du générateur.</li>
+        <li>La boucle est <strong>fermée</strong> : interrupteur fermé, aucun fil débranché, aucun isolant sur le trajet.</li>
+      </ol>
+    </div>
+    <h3>Méthode : lire un schéma</h3>
+    <ol>
+      <li>Poser le doigt sur une borne du générateur.</li>
+      <li>Suivre les fils, dipôle après dipôle, en notant les interrupteurs ouverts.</li>
+      <li>Si le doigt revient à l'autre borne sans être arrêté, la boucle est fermée : le courant passe.</li>
+    </ol>
+
+    <div class="afaire"><b>À vous : 1 sujet du CRPE à traiter</b><ul><li><span class="ref">CRPE 2024, groupement 1 · questions 18 et 19</span> L'escrime : le contact du fleuret, pourquoi la lampe ne brille pas. <a href="pdf/annales_circuits.pdf#page=2" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_circuits.pdf#page=9" target="_blank" rel="noopener">Corrigé</a></li></ul></div>
+
+    <h2 id="c-symb">Les symboles normalisés</h2>
+    <figure class="fig">
+      <svg viewBox="0 0 700 170" role="img" aria-label="Symboles normalisés : générateur, pile, lampe, interrupteur ouvert, interrupteur fermé, moteur, DEL">
+        <g stroke="var(--ink)" stroke-width="2.2" fill="none">
+          <path d="M10,60H30M70,60H90"/><circle cx="50" cy="60" r="20"/>
+          <path d="M110,60H140M150,60H180"/><path d="M140,40V80" stroke-width="3"/><path d="M150,50V70" stroke-width="5"/>
+          <path d="M200,60H220M260,60H280"/><circle cx="240" cy="60" r="20"/><path d="M226,46L254,74M254,46L226,74"/>
+          <path d="M300,60H325L352,44M352,60H375"/>
+          <path d="M395,60H470"/><circle cx="420" cy="60" r="2.5" fill="var(--ink)"/><circle cx="447" cy="60" r="2.5" fill="var(--ink)"/>
+          <path d="M490,60H510M550,60H570"/><circle cx="530" cy="60" r="20"/>
+          <path d="M590,60H615M645,60H670"/><path d="M615,44L645,60L615,76Z"/><path d="M645,44V76"/><path d="M628,38L640,26M636,40L648,28" stroke-width="1.8"/>
+        </g>
+        <text x="50" y="66" text-anchor="middle" font-size="15" font-weight="600">G</text>
+        <text x="530" y="66" text-anchor="middle" font-size="15" font-weight="600">M</text>
+        <text x="132" y="36" text-anchor="middle" font-size="13">−</text><text x="160" y="36" text-anchor="middle" font-size="13">+</text>
+        <g font-size="13.5" text-anchor="middle">
+          <text x="50" y="118">Générateur</text><text x="145" y="118">Pile</text><text x="240" y="118">Lampe</text><text x="338" y="118">Interrupteur</text><text x="338" y="136">ouvert</text><text x="432" y="118">Interrupteur</text><text x="432" y="136">fermé</text><text x="530" y="118">Moteur</text><text x="630" y="118">DEL</text>
+        </g>
+      </svg>
+      <figcaption>Dans le symbole de la pile, le grand trait est la borne +. Dans un schéma, les fils sont des traits droits tracés à la règle.</figcaption>
+    </figure>
+    <p>Un <strong>schéma</strong> n'est pas un dessin : symboles normalisés, fils droits tracés à la règle.</p>
+    <div class="box piege"><b>Piège : la DEL a un sens</b>
+      Une <strong>DEL</strong> ne s'allume que dans un sens (patte longue du côté +). À l'envers, elle reste éteinte sans être cassée. Une lampe, elle, s'allume dans les deux sens.
+    </div>
+
+    <div class="afaire"><b>À vous : 1 sujet du CRPE à traiter</b><ul><li><span class="ref">CRPE 2024, groupement 1 · question 17</span> L'escrime : recopier et nommer les symboles du document 14. <a href="pdf/annales_circuits.pdf#page=2" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_circuits.pdf#page=9" target="_blank" rel="noopener">Corrigé</a></li></ul></div>
+
+    <h2 id="c-cond">Conducteurs et isolants</h2>
+    <div class="box def"><b>Définitions</b>
+      <ul>
+        <li><strong>Conducteur</strong> : laisse passer le courant. Les <strong>métaux</strong> (cuivre, fer, aluminium), la mine de crayon, l'eau salée, le corps humain.</li>
+        <li><strong>Isolant</strong> : ne le laisse pas passer. Plastique, bois sec, verre, caoutchouc, papier, air.</li>
+      </ul>
+    </div>
+    <p>Pour tester un objet, on le place <strong>dans la boucle</strong> à la place d'un fil : si la lampe s'allume, il est conducteur. Un câble électrique, c'est les deux : du cuivre pour conduire, du plastique pour protéger.</p>
+
+    <div class="afaire"><b>À vous : 1 sujet du CRPE à traiter</b><ul><li><span class="ref">CRPE 2024, groupement 1 · questions 20 à 23</span> Le plastron conducteur : trace écrite, problématique, démarche, programme. <a href="pdf/annales_circuits.pdf#page=4" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_circuits.pdf#page=10" target="_blank" rel="noopener">Corrigé</a></li></ul></div>
+
+    <h2 id="c-serie">En série ou en dérivation</h2>
+    <figure class="fig">
+      <svg viewBox="0 0 680 200" role="img" aria-label="À gauche, deux lampes en série sur une seule boucle. À droite, deux lampes en dérivation sur deux boucles.">
+        <g stroke="var(--ink)" stroke-width="2.2" fill="none">
+          <path d="M40,40H120M160,40H220M260,40H300V160H40V112M40,88V40"/>
+          <path d="M28,88H52" stroke-width="3"/><path d="M33,112H47" stroke-width="5"/>
+          <circle cx="140" cy="40" r="18"/><path d="M127,27L153,53M153,27L127,53"/>
+          <circle cx="240" cy="40" r="18"/><path d="M227,27L253,53M253,27L227,53"/>
+          <path d="M400,40H640V82M640,118V160H400V112M400,88V40"/><path d="M520,40V82M520,118V160"/>
+          <path d="M388,88H412" stroke-width="3"/><path d="M393,112H407" stroke-width="5"/>
+          <circle cx="520" cy="100" r="18"/><path d="M507,87L533,113M533,87L507,113"/>
+          <circle cx="640" cy="100" r="18"/><path d="M627,87L653,113M653,87L627,113"/>
+        </g>
+        <text x="170" y="192" text-anchor="middle" font-size="15" font-weight="600">En série : une seule boucle</text>
+        <text x="520" y="192" text-anchor="middle" font-size="15" font-weight="600">En dérivation : deux boucles</text>
+      </svg>
+    </figure>
+    <div class="tb"><table>
+      <thead><tr><th></th><th>En série</th><th>En dérivation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Le circuit</strong></td><td>une seule boucle</td><td>une boucle par récepteur</td></tr>
+        <tr><td><strong>Une lampe grille</strong></td><td>tout s'éteint</td><td>les autres restent allumées</td></tr>
+        <tr><td><strong>Deux lampes</strong></td><td>brillent moins qu'une seule</td><td>brillent comme une seule</td></tr>
+        <tr><td><strong>Des piles</strong></td><td>tensions additionnées : 3 × 1,5 V = 4,5 V</td><td>même tension, durent plus longtemps</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box retenir"><b>Exemple du concours : obtenir la bonne tension</b>
+      Une carte demande entre 7 V et 12 V ; on dispose de cellules solaires de 3 V. En série, les tensions s'additionnent : <strong>3 cellules × 3 V = 9 V</strong>. Inconvénient : une seule boucle, donc une cellule en panne arrête tout. Pour plus de sûreté, on place plusieurs groupes de trois cellules <strong>en dérivation</strong>.
+    </div>
+
+    <div class="afaire"><b>À vous : 1 sujet du CRPE à traiter</b><ul><li><span class="ref">CRPE 2023, groupement 2 · questions 22 et 23</span> Le piège photographique : associer des cellules solaires en série. <a href="pdf/annales_circuits.pdf#page=6" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_circuits.pdf#page=9" target="_blank" rel="noopener">Corrigé</a></li></ul></div>
+
+    <h2 id="c-lois">Tension et intensité</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      La <strong>tension</strong>, c'est la « poussée » que donne la pile au courant. L'<strong>intensité</strong>, c'est la quantité de courant qui passe dans le fil.
+    </div>
+    <div class="box def"><b>Les grandeurs</b>
+      <ul>
+        <li><strong>Tension U</strong>, en <strong>volts (V)</strong>, mesurée par un voltmètre <strong>en dérivation</strong>. Pile plate : 4,5 V ; prise : 230 V.</li>
+        <li><strong>Intensité I</strong>, en <strong>ampères (A)</strong>, mesurée par un ampèremètre <strong>en série</strong>.</li>
+      </ul>
+    </div>
+    <div class="box retenir"><b>Les lois (cycle 4)</b>
+      <ul>
+        <li><strong>En série</strong> : même intensité partout ; les tensions s'additionnent.</li>
+        <li><strong>En dérivation</strong> : même tension sur chaque branche ; les intensités s'additionnent.</li>
+        <li><strong>Puissance</strong> : P = U × I (6 V × 0,5 A = 3 W). <strong>Loi d'Ohm</strong> : U = R × I.</li>
+      </ul>
+    </div>
+
+    <h2 id="c-cc">Le court-circuit et la sécurité</h2>
+    <div class="box def"><b>Définition</b>
+      Un <strong>court-circuit</strong> est un raccourci : un fil relie directement deux points du circuit, et le courant passe par ce fil au lieu du récepteur. Relier les deux bornes d'une pile par un fil : le courant devient très fort, le fil chauffe, la pile s'abîme.
+    </div>
+    <div class="box piege"><b>Sécurité, ce que le jury veut lire</b>
+      <ul>
+        <li>En classe : des <strong>piles</strong> (4,5 V), <strong>jamais le secteur</strong> (230 V), qui peut tuer.</li>
+        <li>Ne jamais relier directement les deux bornes d'une pile.</li>
+        <li>Circuit ouvert : aucun courant. Court-circuit : trop de courant.</li>
+      </ul>
+    </div>
+
+    <h2 id="c-classe">Côté classe</h2>
+    <div class="box vie"><b>Les idées des élèves</b>
+      « Un seul fil suffit » ; « le courant s'use dans la lampe » ; « deux courants se rencontrent dans la lampe ». On les fait dessiner, puis on les met à l'épreuve par des montages.
+    </div>
+    <div class="box def"><b>Une séance type (cycle 2 ou 3)</b>
+      <ol>
+        <li><strong>Problème</strong> : « Comment allumer la lampe avec une pile et des fils ? » ou « Quels objets laissent passer le courant ? »</li>
+        <li><strong>Hypothèses</strong> : « Je pense que l'aluminium laisse passer le courant. »</li>
+        <li><strong>Expérience</strong> : l'objet est placé dans la boucle à la place d'un fil.</li>
+        <li><strong>Conclusion</strong> : « La lampe s'allume : l'aluminium est conducteur. »</li>
+      </ol>
+    </div>
+    <p>Exemple de <strong>trace écrite</strong> (CE2) : « Pour qu'une lampe s'allume, il faut une pile et des fils qui forment une boucle sans interruption : le circuit est fermé. Si la boucle est coupée, le circuit est ouvert et la lampe reste éteinte. »</p>
+
+    <h2 id="c-exo">Exercice facile</h2>
+    <div class="exo">
+      <h3>Que se passe-t-il ?</h3>
+      <ol>
+        <li>Deux lampes L1 et L2 sont en série avec une pile. L1 grille. Que devient L2 ?</li>
+        <li>Même question si L1 et L2 sont en dérivation.</li>
+        <li>Deux lampes sont en série. On relie les deux bornes de L1 par un fil. Que deviennent L1 et L2 ?</li>
+        <li>Un élève place une gomme, puis un trombone, à la place d'un fil. Qu'observe-t-il ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="rep">
+        <ol>
+          <li>L2 <strong>s'éteint</strong> : la seule boucle est ouverte.</li>
+          <li>L2 <strong>reste allumée</strong> : sa boucle est intacte.</li>
+          <li>L1 <strong>s'éteint</strong> (court-circuitée) ; L2 <strong>brille plus fort</strong> : elle reçoit toute la tension.</li>
+          <li>Gomme (isolant) : lampe éteinte. Trombone (métal, conducteur) : lampe allumée.</li>
+        </ol>
+      </div></details>
+    </div>
+
+    <div class="lire"><button type="button" data-lire="circuits" aria-pressed="false">Marquer ce cours comme lu</button></div>
+    <div class="suite"><a href="#energie">← Chapitre 2 : l'énergie</a><a href="#">Tous les chapitres →</a></div>
+  </div>
+</article>
+
+
+<script>
+{
+  const pages = ['matiere','energie','circuits'];
+  const accueil = document.getElementById('accueil');
+  const KEY = 'crpe-sciences-lus';
+  let lus = {};
+  try { lus = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { lus = {}; }
+
+  function majLus() {
+    const n = pages.filter(p => lus[p]).length;
+    document.getElementById('nLus').textContent = n;
+    document.getElementById('barLus').style.width = (n / pages.length * 100) + '%';
+    document.querySelectorAll('a.ch[data-id]').forEach(a => a.classList.toggle('est-lu', !!lus[a.dataset.id]));
+    document.querySelectorAll('[data-lire]').forEach(b => {
+      const on = !!lus[b.dataset.lire];
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? '✓ Cours lu' : 'Marquer ce cours comme lu';
+    });
+  }
+
+  function route() {
+    const h = location.hash.slice(1);
+    let page = pages.includes(h) ? h : null;
+    if (!page && h) {
+      const el = document.getElementById(h);
+      const art = el && el.closest('.cours-page');
+      if (art) page = art.id.slice(2);
+    }
+    accueil.classList.toggle('off', !!page);
+    document.body.classList.toggle('cours', !!page);
+    pages.forEach(p => document.getElementById('p-' + p).classList.toggle('on', p === page));
+    if (page && pages.includes(h)) window.scrollTo(0, 0);
+    if (!page && !h) window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-lire]');
+    if (!b) return;
+    lus[b.dataset.lire] = !lus[b.dataset.lire];
+    try { localStorage.setItem(KEY, JSON.stringify(lus)); } catch (err) {}
+    majLus();
+  });
+  function versAccueil(e) { e.preventDefault(); if (location.hash) { location.hash = ''; } else { route(); } }
+  document.getElementById('back').addEventListener('click', versAccueil);
+  document.querySelectorAll('.suite a[href="#"]').forEach(a => a.addEventListener('click', versAccueil));
+  window.addEventListener('hashchange', route);
+  majLus();
+  route();
+}
+</script>
+</body>
+</html>
