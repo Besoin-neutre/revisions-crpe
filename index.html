@@ -76,7 +76,7 @@ a.ch:hover,a.ch:focus-visible{border-color:var(--c);transform:translateY(-2px);o
   <div class="wrap">
     <div>
       <h1>Réviser les sciences et la technologie pour le CRPE</h1>
-      <p>Un cours par chapitre, un exercice facile et une vraie question du concours corrigée.</p>
+      <p>Un cours par chapitre, une fiche récap à imprimer et toutes les questions du concours de 2022 à 2026, corrigées.</p>
     </div>
     <div class="prog" aria-live="polite">
       <div class="n"><span id="nLus">0</span> / 4</div>
@@ -216,17 +216,95 @@ details .rep{padding:4px 0 6px}
 .suite{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
 .suite a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 6px}}
+
+/* ===== mise en page large (ordinateur) ===== */
+:root{--wide:1320px}
+body{font-size:17px;line-height:1.65}
+.wrap{max-width:var(--wide)}
+.band{padding:clamp(28px,4vw,52px) max(4vw,20px)}
+.wrap{padding:0}
+.top{padding:10px max(4vw,20px,calc((100vw - var(--wide))/2))}
+.top b{font-size:19px}
+/* accueil */
+.hero{background:var(--band)}
+.hero h1{font-size:clamp(34px,4vw,50px);max-width:24ch;margin-bottom:10px}
+.hero .wrap{align-items:center}
+.prog{background:none;border:0;border-left:1px solid rgba(255,255,255,.35);border-radius:0;padding:4px 0 4px 28px;max-width:320px;justify-self:end;width:100%}
+.prog .n{font-size:clamp(36px,4vw,48px)}
+.domaines{gap:28px}
+.dom h2{font-size:21px;padding-top:14px;border-top-width:4px;margin-bottom:14px;min-height:calc(2.2em + 18px)}
+.ch{background:color-mix(in srgb,var(--c) 6%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 28%,var(--line));border-left:4px solid var(--c);border-radius:8px;padding:14px 16px 12px;margin-bottom:12px}
+a.ch:hover,a.ch:focus-visible{background:color-mix(in srgb,var(--c) 12%,var(--bg));transform:none}
+a.ch:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.ch h3{font-size:18.5px;line-height:1.2}
+.ch.off{opacity:1;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--line);padding:12px 16px 10px}
+.ch.off h3{color:var(--mute)}
+.ch.off p{opacity:.85}
+.ch .tag span{background:transparent}
+.ch.off .tag span{border:0;padding:0;color:var(--mute)}
+.ch.off .tag span+span::before{content:'· '}
+/* cours : en-tête et grille */
+.chead{background:var(--paper);border-bottom:1px solid var(--line);padding:clamp(28px,4vw,48px) 0 clamp(22px,3vw,34px)}
+.cgrid{max-width:calc(var(--wide) + 2*max(4vw,20px));margin:0 auto;padding:0 max(4vw,20px);display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(32px,4vw,64px)}
+.ctitle h1{font-size:clamp(34px,4.2vw,52px);margin:6px 0 0;max-width:30ch}
+.chead .dom-l{margin:0;color:var(--c);font-weight:600;font-size:15px}
+.chead .dom-l span{color:var(--mute);font-weight:400;margin-left:10px}
+.side{padding-top:34px}
+.side-in{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;padding-bottom:16px}
+.side-t{margin:0 0 8px;font-family:Lora,serif;font-size:17px;color:var(--ink)}
+.toc[data-toc]{display:flex;flex-direction:column;gap:0;overflow:visible;padding:0;margin:0 0 22px;border-left:2px solid var(--line)}
+.toc[data-toc] a{border:0;border-radius:0;background:none;padding:7px 0 7px 14px;margin-left:-2px;border-left:2px solid transparent;font-size:15px;line-height:1.35;color:var(--mute)}
+.toc[data-toc] a:hover{color:var(--ink);border-left-color:var(--line)}
+.toc[data-toc] a.actif{color:var(--c);border-left-color:var(--c);font-weight:600}
+.side .docs{flex-direction:column;gap:8px;margin:0}
+.side .docs a{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:46px;padding:7px 14px;font-size:15px;line-height:1.25;border-width:1.5px}
+.side .docs small{font-size:12.5px}
+.cbody{max-width:none;margin:0;padding:12px 0 80px}
+.cbody>h2:first-child{margin-top:28px}
+.cbody h2{font-size:clamp(27px,2.6vw,34px);margin:56px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+.cbody>h2:first-child{border-top:0;padding-top:0}
+.cbody h3{font-size:22px;margin:30px 0 8px}
+.cbody p,.cbody li{max-width:74ch}
+.box p,.box li,.afaire li,.duo li,.modele li{max-width:none}
+/* encadrés plus légers */
+.box{border:0;border-left:4px solid var(--c);border-radius:0 10px 10px 0;background:var(--paper);padding:16px 22px;margin:20px 0}
+.box>b:first-child{font-size:18.5px;margin-bottom:6px}
+.def{border-left-color:var(--c)}.vie{border-left-color:var(--green)}.piege{border-left-color:var(--coral)}
+.base{border-left-color:var(--green);background:color-mix(in srgb,var(--green) 7%,var(--bg))}
+.retenir{border-left-color:var(--c);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.jury{border-left-color:var(--ochre);background:color-mix(in srgb,var(--ochre) 7%,var(--bg))}
+.piege{background:color-mix(in srgb,var(--coral) 6%,var(--bg))}
+.afaire{border:0;border-left:4px solid var(--coral);border-radius:0 10px 10px 0;box-shadow:inset 0 0 0 1px var(--line);background:var(--bg);padding:16px 22px}
+.exo{border:1.5px solid var(--c);border-radius:12px;padding:20px 24px;margin:28px 0}
+.tb{margin:18px 0;border:1px solid var(--line);border-radius:10px}
+.tb table{font-size:15.5px}
+.tb th,.tb td{padding:10px 14px}
+.tb tr:last-child td{border-bottom:0}
+.fig{background:var(--bg);border-radius:10px;padding:16px}
+.usts{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.ust{border-radius:10px}
+.suite{margin-top:24px}
+@media(max-width:1020px){
+  .cgrid{grid-template-columns:minmax(0,1fr);gap:0}
+  .cgrid>div:first-child:empty{display:none}
+  .side{padding-top:18px}
+  .side-in{position:static;max-height:none;overflow:visible;padding-bottom:0}
+  .side-t{display:none}
+  .toc[data-toc]{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;border-left:0;gap:8px;margin-bottom:14px;padding-bottom:4px}
+  .toc[data-toc] a{flex:none;border:1px solid var(--line);border-radius:20px;padding:6px 12px;margin:0;font-size:14px;color:var(--ink)}
+  .toc[data-toc] a.actif{border-color:var(--c)}
+  .side .docs{flex-direction:row;flex-wrap:wrap}
+  .chead .dom-l span{display:block;margin:2px 0 0}
+}
 </style>
 
 <!-- ================= COURS 1 : MATIÈRE ================= -->
 <article class="cours-page" id="p-matiere" style="--c:var(--blue)">
-  <div class="chead band"><div class="wrap">
-    <h1>États de la matière, changements d'état, mélanges</h1>
-    <nav class="toc" aria-label="Sections du cours">
+  <header class="chead"><div class="cgrid"><div></div><div class="ctitle"><p class="dom-l">Chapitre 1 <span>La matière, les mouvements et les signaux</span></p><h1>États de la matière, changements d'état, mélanges</h1></div></div></header>
+  <div class="cgrid">
+    <aside class="side"><div class="side-in"><p class="side-t">Dans ce cours</p><nav class="toc" data-toc aria-label="Sections du cours">
       <a href="#m-jury">Le jury</a><a href="#m-etats">Les trois états</a><a href="#m-chg">Changements d'état</a><a href="#m-mel">Mélanges</a><a href="#m-mes">Mesurer</a><a href="#m-mv">Masse volumique</a><a href="#m-classe">Côté classe</a><a href="#m-exo">Exercice</a>
-    </nav>
-    <div class="docs"><a href="pdf/recap_matiere.pdf" target="_blank" rel="noopener">Fiche récap <small>PDF, 1 page</small></a><a href="pdf/annales_matiere.pdf" target="_blank" rel="noopener">Annales corrigées <small>PDF, 47 pages</small></a></div>
-  </div></div>
+    </nav><div class="docs"><a href="pdf/recap_matiere.pdf" target="_blank" rel="noopener">Fiche récap <small>PDF, 1 page</small></a><a href="pdf/annales_matiere.pdf" target="_blank" rel="noopener">Annales corrigées <small>PDF, 47 pages</small></a></div></div></aside>
   <div class="cbody">
     <h2 id="m-jury">Ce que le jury attend</h2>
     <div class="box jury"><b>Les erreurs relevées par le jury</b>
@@ -436,17 +514,16 @@ details .rep{padding:4px 0 6px}
     <div class="lire"><button type="button" data-lire="matiere" aria-pressed="false">Marquer ce cours comme lu</button></div>
     <div class="suite"><a href="#">← Tous les chapitres</a><a href="#energie">Chapitre 2 : l'énergie →</a></div>
   </div>
+  </div>
 </article>
 
 <!-- ================= COURS 2 : ÉNERGIE ================= -->
 <article class="cours-page" id="p-energie" style="--c:var(--blue)">
-  <div class="chead band"><div class="wrap">
-    <h1>L'énergie : sources, formes, conversions</h1>
-    <nav class="toc" aria-label="Sections du cours">
+  <header class="chead"><div class="cgrid"><div></div><div class="ctitle"><p class="dom-l">Chapitre 2 <span>La matière, les mouvements et les signaux</span></p><h1>L'énergie : sources, formes, conversions</h1></div></div></header>
+  <div class="cgrid">
+    <aside class="side"><div class="side-in"><p class="side-t">Dans ce cours</p><nav class="toc" data-toc aria-label="Sections du cours">
       <a href="#e-jury">Le jury</a><a href="#e-quoi">L'énergie, c'est quoi ?</a><a href="#e-sources">Sources</a><a href="#e-formes">Formes</a><a href="#e-chaine">Chaîne d'énergie</a><a href="#e-calc">Puissance</a><a href="#e-dd">Développement durable</a><a href="#e-france">En France</a><a href="#e-classe">Côté classe</a><a href="#e-exo">Exercice</a>
-    </nav>
-    <div class="docs"><a href="pdf/recap_energie.pdf" target="_blank" rel="noopener">Fiche récap <small>PDF, 1 page</small></a><a href="pdf/annales_energie.pdf" target="_blank" rel="noopener">Annales corrigées <small>PDF, 25 pages</small></a></div>
-  </div></div>
+    </nav><div class="docs"><a href="pdf/recap_energie.pdf" target="_blank" rel="noopener">Fiche récap <small>PDF, 1 page</small></a><a href="pdf/annales_energie.pdf" target="_blank" rel="noopener">Annales corrigées <small>PDF, 25 pages</small></a></div></div></aside>
   <div class="cbody">
     <h2 id="e-jury">Ce que le jury attend</h2>
     <div class="box jury"><b>Les erreurs relevées par le jury</b>
@@ -611,17 +688,16 @@ details .rep{padding:4px 0 6px}
     <div class="lire"><button type="button" data-lire="energie" aria-pressed="false">Marquer ce cours comme lu</button></div>
     <div class="suite"><a href="#matiere">← Chapitre 1 : la matière</a><a href="#circuits">Chapitre 3 : les circuits électriques →</a></div>
   </div>
+  </div>
 </article>
 
 <!-- ================= COURS 3 : CIRCUITS ================= -->
 <article class="cours-page" id="p-circuits" style="--c:var(--blue)">
-  <div class="chead band"><div class="wrap">
-    <h1>Circuits électriques</h1>
-    <nav class="toc" aria-label="Sections du cours">
+  <header class="chead"><div class="cgrid"><div></div><div class="ctitle"><p class="dom-l">Chapitre 3 <span>La matière, les mouvements et les signaux</span></p><h1>Circuits électriques</h1></div></div></header>
+  <div class="cgrid">
+    <aside class="side"><div class="side-in"><p class="side-t">Dans ce cours</p><nav class="toc" data-toc aria-label="Sections du cours">
       <a href="#c-jury">Le jury</a><a href="#c-boucle">La boucle</a><a href="#c-symb">Symboles</a><a href="#c-cond">Conducteurs</a><a href="#c-serie">Série, dérivation</a><a href="#c-lois">Tension, intensité</a><a href="#c-cc">Court-circuit</a><a href="#c-classe">Côté classe</a><a href="#c-exo">Exercice</a>
-    </nav>
-    <div class="docs"><a href="pdf/recap_circuits.pdf" target="_blank" rel="noopener">Fiche récap <small>PDF, 1 page</small></a><a href="pdf/annales_circuits.pdf" target="_blank" rel="noopener">Annales corrigées <small>PDF, 10 pages</small></a></div>
-  </div></div>
+    </nav><div class="docs"><a href="pdf/recap_circuits.pdf" target="_blank" rel="noopener">Fiche récap <small>PDF, 1 page</small></a><a href="pdf/annales_circuits.pdf" target="_blank" rel="noopener">Annales corrigées <small>PDF, 10 pages</small></a></div></div></aside>
   <div class="cbody">
     <h2 id="c-jury">Ce que le jury attend</h2>
     <div class="box jury"><b>Ce qu'on vous demande</b>
@@ -793,16 +869,16 @@ details .rep{padding:4px 0 6px}
     <div class="lire"><button type="button" data-lire="circuits" aria-pressed="false">Marquer ce cours comme lu</button></div>
     <div class="suite"><a href="#energie">← Chapitre 2 : l'énergie</a><a href="#protocoles">Chapitre 18 : protocoles →</a></div>
   </div>
+  </div>
 </article>
 
 
 <article class="cours-page" id="p-protocoles" style="--c:var(--ochre)">
-  <div class="chead band"><div class="wrap">
-    <h1>Démarche et protocoles expérimentaux</h1>
-    <nav class="toc" aria-label="Sections du cours">
+  <header class="chead"><div class="cgrid"><div></div><div class="ctitle"><p class="dom-l">Chapitre 18 <span>Démarches scientifique et technologique</span></p><h1>Démarche et protocoles expérimentaux</h1></div></div></header>
+  <div class="cgrid">
+    <aside class="side"><div class="side-in"><p class="side-t">Dans ce cours</p><nav class="toc" data-toc aria-label="Sections du cours">
       <a href="#p-jury">Le jury</a><a href="#p-demarche">La démarche</a><a href="#p-rediger">Rédiger un protocole</a><a href="#p-variable">Un seul paramètre</a><a href="#p-ust">Les ustensiles</a><a href="#p-mesure">Bien mesurer</a><a href="#p-secu">Sécurité</a><a href="#p-classe">Côté classe</a><a href="#p-exo">Exercice</a>
-    </nav>
-  </div></div>
+    </nav></div></aside>
   <div class="cbody">
 
     <h2 id="p-jury">Ce que le jury attend</h2>
@@ -1039,6 +1115,7 @@ details .rep{padding:4px 0 6px}
     <div class="lire"><button type="button" data-lire="protocoles" aria-pressed="false">Marquer ce cours comme lu</button></div>
     <div class="suite"><a href="#circuits">← Chapitre 3 : circuits électriques</a><a href="#">Tous les chapitres →</a></div>
   </div>
+  </div>
 </article>
 
 <script>
@@ -1086,6 +1163,16 @@ details .rep{padding:4px 0 6px}
   function versAccueil(e) { e.preventDefault(); if (location.hash) { location.hash = ''; } else { route(); } }
   document.getElementById('back').addEventListener('click', versAccueil);
   document.querySelectorAll('.suite a[href="#"]').forEach(a => a.addEventListener('click', versAccueil));
+
+  // sommaire latéral : section en cours de lecture
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const art = en.target.closest('.cours-page');
+      art.querySelectorAll('[data-toc] a').forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + en.target.id));
+    });
+  }, { rootMargin: '-90px 0px -65% 0px' });
+  document.querySelectorAll('.cours-page .cbody h2[id]').forEach(h => obs.observe(h));
   window.addEventListener('hashchange', route);
   majLus();
   route();
