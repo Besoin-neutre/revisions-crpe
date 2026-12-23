@@ -79,7 +79,7 @@ a.ch:hover,a.ch:focus-visible{border-color:var(--c);transform:translateY(-2px);o
       <p>Un cours par chapitre, un exercice facile et une vraie question du concours corrigée.</p>
     </div>
     <div class="prog" aria-live="polite">
-      <div class="n"><span id="nLus">0</span> / 3</div>
+      <div class="n"><span id="nLus">0</span> / 4</div>
       <div class="bar"><i id="barLus" style="width:0%"></i></div>
       <small>cours lus</small>
     </div>
@@ -117,7 +117,7 @@ a.ch:hover,a.ch:focus-visible{border-color:var(--c);transform:translateY(-2px);o
         <div class="ch off"><h3>15. Besoins, fonctions et solutions techniques</h3><p>Analyse d'un objet, matériaux, cycle de vie.</p><div class="tag"><span>Bientôt</span><span>13 sujets sur 18</span></div></div>
         <div class="ch off"><h3>16. Mécanismes et transmission du mouvement</h3><p>Engrenages, poulies, leviers.</p><div class="tag"><span>Bientôt</span><span>3 sujets sur 18</span></div></div>
         <div class="ch off"><h3>17. Chaîne d'information et programmation</h3><p>Capteurs, actionneurs, algorithmes, Scratch.</p><div class="tag"><span>Bientôt</span><span>15 sujets sur 18</span></div></div>
-        <div class="ch off"><h3>18. Démarches scientifique et technologique</h3><p>Problème, hypothèse, protocole, témoin, conclusion.</p><div class="tag"><span>Bientôt</span><span>tous les sujets</span></div></div>
+        <a class="ch" href="#protocoles" data-id="protocoles"><h3>18. Démarche et protocoles expérimentaux</h3><p>Problème, hypothèse, protocole, témoin, ustensiles, mesures, sécurité.</p><div class="tag"><span class="ok">Cours en ligne</span><span>au moins 9 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
       </div>
     </div>
   </div>
@@ -177,6 +177,37 @@ details .rep{padding:4px 0 6px}
 .afaire{border-radius:12px;padding:14px 18px;margin:20px 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--coral)}.afaire>b{display:block;font-family:Lora,serif;font-weight:500;font-size:18px;margin-bottom:6px}.afaire ul{margin:0;padding-left:18px}.afaire li{margin:8px 0}.afaire .ref{display:block;font-weight:600;font-size:14.5px;color:var(--coral)}.afaire a{white-space:nowrap;font-weight:600}
 .afaire details{border:0;margin:4px 0 0;padding:0}.afaire summary{cursor:pointer;font-weight:600;color:var(--blue);font-size:15px;min-height:32px;display:flex;align-items:center;gap:6px}.afaire summary span{font-weight:400;color:var(--mute)}
 .nw{white-space:nowrap}
+.chaine{list-style:none;counter-reset:e;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:0;margin:18px 0}
+.chaine li{counter-increment:e;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:10px 12px;position:relative}
+.chaine li b{display:block;font-family:Lora,serif;font-weight:500;font-size:17px}
+.chaine li b::before{content:counter(e) ". ";color:var(--c)}
+.chaine li span{font-size:14px;color:var(--mute)}
+.modele{border:1px solid var(--line);border-radius:12px;padding:6px 18px;margin:16px 0}
+.modele .mq{margin:10px 0}.modele .mq>b:first-child{display:block;color:var(--c);font-weight:600}
+.modele ol{margin:6px 0 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+.duo>div{border-radius:12px;padding:12px 16px;border:1px solid var(--line)}
+.duo>div>b{display:block;font-family:Lora,serif;font-weight:500;font-size:17px;margin-bottom:4px}
+.duo .mal{border-left:5px solid var(--coral)}.duo .mal>b{color:var(--coral)}
+.duo .bien{border-left:5px solid var(--green)}.duo .bien>b{color:var(--green)}
+.duo ul{margin:6px 0 0;padding-left:18px}
+.usts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:18px 0}
+.ust{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.ust svg{width:110px;height:110px;align-self:center;display:block}
+.ust figcaption{display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+.ust figcaption b{font-family:Lora,serif;font-weight:500;font-size:17px}
+.ust figcaption em{font-style:normal;color:var(--mute);font-size:14px;border-top:1px dashed var(--line);padding-top:5px}
+.ust .o{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.ust .r{stroke-width:5}.ust .h{stroke-width:9;stroke:var(--ochre)}.ust .h2{stroke-width:3}
+.ust .g{fill:none;stroke:var(--ink);stroke-width:1.4}
+.ust .l{fill:color-mix(in srgb,var(--blue) 22%,transparent)}
+.ust .l2{fill:color-mix(in srgb,var(--green) 35%,transparent);stroke:var(--ink);stroke-width:1.6}
+.ust .p{fill:color-mix(in srgb,var(--ochre) 25%,transparent)}
+.ust .a{fill:var(--coral)}
+.ust .f{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.ust .t{fill:var(--ink);font:600 10px Inter,system-ui,sans-serif}.ust .t.s{font-size:8px}
+.cite{border-left:3px solid var(--line);padding-left:12px;font-style:italic}
 .lire{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:40px 0 0;padding:16px 18px;border-radius:12px;background:var(--paper);border:1px solid var(--line)}
 .lire button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--c);background:var(--bg);color:var(--c);cursor:pointer}
 .lire button[aria-pressed=true]{background:var(--c);color:var(--bg)}
@@ -760,14 +791,259 @@ details .rep{padding:4px 0 6px}
     </div>
 
     <div class="lire"><button type="button" data-lire="circuits" aria-pressed="false">Marquer ce cours comme lu</button></div>
-    <div class="suite"><a href="#energie">← Chapitre 2 : l'énergie</a><a href="#">Tous les chapitres →</a></div>
+    <div class="suite"><a href="#energie">← Chapitre 2 : l'énergie</a><a href="#protocoles">Chapitre 18 : protocoles →</a></div>
   </div>
 </article>
 
 
+<article class="cours-page" id="p-protocoles" style="--c:var(--ochre)">
+  <div class="chead band"><div class="wrap">
+    <h1>Démarche et protocoles expérimentaux</h1>
+    <nav class="toc" aria-label="Sections du cours">
+      <a href="#p-jury">Le jury</a><a href="#p-demarche">La démarche</a><a href="#p-rediger">Rédiger un protocole</a><a href="#p-variable">Un seul paramètre</a><a href="#p-ust">Les ustensiles</a><a href="#p-mesure">Bien mesurer</a><a href="#p-secu">Sécurité</a><a href="#p-classe">Côté classe</a><a href="#p-exo">Exercice</a>
+    </nav>
+  </div></div>
+  <div class="cbody">
+
+    <h2 id="p-jury">Ce que le jury attend</h2>
+    <div class="box jury"><b>Ce que disent les rapports de jury</b>
+      <ul>
+        <li>Un protocole doit préciser <strong>le matériel, les étapes, les paramètres contrôlés et les résultats attendus</strong> (rapport de jury, académie de Nice, 2026).</li>
+        <li>Les défauts relevés : matériel imprécis, étapes mal rédigées, variables mal maîtrisées, expérience impossible à reproduire, et surtout des protocoles qui <strong>ne permettent pas de vérifier l'hypothèse</strong> (Nice, 2026).</li>
+        <li>Des réponses « trop souvent incomplètes et parfois scientifiquement peu rigoureuses » pour un protocole de CM1 (académie de Dijon, 2026).</li>
+        <li>Les étapes de la démarche sont souvent confondues : il faut savoir les nommer et les enchaîner (Nice, 2026).</li>
+        <li>Conseil : utiliser des <strong>listes, des tableaux et des schémas</strong> quand ils rendent la réponse plus claire (Nice, 2026).</li>
+      </ul>
+    </div>
+    <p>C'est l'une des questions les plus fréquentes : au moins une question de protocole ou de démarche dans 9 des 15 sujets de 2022 à 2026.</p>
+
+    <h2 id="p-demarche">La démarche scientifique</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Un <strong>protocole</strong>, c'est une recette d'expérience assez précise pour que n'importe qui puisse la refaire et obtenir le même résultat. Il sert à une chose : <strong>tester une hypothèse</strong>.
+    </div>
+    <ol class="chaine">
+<li><b>Situation de départ</b><span>un constat, une observation qui intrigue</span></li>
+<li><b>Problème</b><span>la question scientifique</span></li>
+<li><b>Hypothèses</b><span>les réponses possibles des élèves</span></li>
+<li><b>Protocole</b><span>l'expérience qui teste une hypothèse</span></li>
+<li><b>Résultats</b><span>ce qu'on observe, ce qu'on mesure</span></li>
+<li><b>Conclusion</b><span>l'hypothèse est validée ou non</span></li>
+</ol>
+    <div class="box def"><b>Petites définitions</b>
+      <ul>
+        <li><strong>Problème</strong> : une question à laquelle on peut répondre par l'expérience. « Les graines ont-elles besoin d'eau pour germer ? »</li>
+        <li><strong>Hypothèse</strong> : une réponse possible, qu'on peut tester. « Je pense que sans eau, les graines ne germent pas. »</li>
+        <li><strong>Résultat</strong> : ce qu'on observe ou mesure, sans l'interpréter. « Au bout de 5 jours, 9 graines sur 10 ont germé dans le pot arrosé, 0 dans l'autre. »</li>
+        <li><strong>Conclusion</strong> : on revient à l'hypothèse. « Notre hypothèse est validée : les graines ont besoin d'eau pour germer. »</li>
+      </ul>
+    </div>
+    <div class="box piege"><b>Deux confusions fréquentes</b>
+      <ul>
+        <li>Le <strong>problème</strong> est une question ; l'<strong>hypothèse</strong> est une affirmation qu'on va tester.</li>
+        <li>Le <strong>résultat</strong> décrit ce qu'on voit ; la <strong>conclusion</strong> répond au problème.</li>
+      </ul>
+    </div>
+
+    <div class="afaire"><b>À vous : 4 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2026, groupement 1 · question 2</span> Citer les trois éléments qui manquent à une séquence pour travailler la démarche scientifique. <a href="pdf/annales_matiere.pdf#page=22" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=45" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(3 autres)</span></summary><ul><li><span class="ref">CRPE 2024, groupement 1 · question 21</span> Formuler une problématique à partir d'une situation d'escrime. <a href="pdf/annales_circuits.pdf#page=4" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_circuits.pdf#page=10" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2024, groupement 1 · question 22</span> Repérer les étapes de la démarche dans une production d'élève. <a href="pdf/annales_circuits.pdf#page=5" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_circuits.pdf#page=10" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2023, groupement 1 · question 16</span> Formuler une hypothèse testable sur l'huile et les larves de moustique. <a href="pdf/annales_matiere.pdf#page=8" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=39" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="p-rediger">Rédiger un protocole</h2>
+    <p>Pour le jury, un protocole complet contient ces cinq éléments. Mettez-les dans cet ordre, avec des titres.</p>
+    <div class="tb"><table>
+      <thead><tr><th>Élément</th><th>Ce qu'il faut écrire</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Matériel</strong></td><td>Une liste, avec les <strong>quantités</strong> : « 2 verres identiques, 200 mL d'eau, 2 morceaux de sucre ».</td></tr>
+        <tr><td><strong>2. Étapes</strong></td><td>Numérotées, une action par étape, avec un verbe à l'infinitif : verser, peser, mesurer, agiter, observer, noter.</td></tr>
+        <tr><td><strong>3. Ce qu'on teste et ce qu'on garde identique</strong></td><td>Le seul paramètre qui change, et tous ceux qui restent les mêmes.</td></tr>
+        <tr><td><strong>4. Mesures et observations</strong></td><td>Ce qu'on regarde, avec quel instrument, quand, et combien de fois.</td></tr>
+        <tr><td><strong>5. Résultats attendus</strong></td><td>Ce qu'on devrait observer si l'hypothèse est juste, et ce qu'on en conclura.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box retenir"><b>Le test de la recette</b>
+      Relisez votre protocole en vous demandant : « Un collègue qui ne connaît pas le sujet pourrait-il le refaire sans me poser de question ? » Si non, il manque une quantité, une durée ou un instrument.
+    </div>
+
+    <h3>Un exemple complet</h3>
+    <div class="modele">
+      <p class="mq"><b>Problème</b> Le sucre se dissout-il plus vite dans l'eau chaude que dans l'eau froide ?</p>
+      <p class="mq"><b>Hypothèse</b> Le sucre se dissout plus vite dans l'eau chaude.</p>
+      <p class="mq"><b>Matériel</b> 2 verres transparents identiques, une éprouvette graduée, 200 mL d'eau du robinet (100 mL froide, 100 mL chaude, pas bouillante), 2 morceaux de sucre identiques, un thermomètre, un chronomètre.</p>
+      <div class="mq"><b>Étapes</b><ol>
+        <li>Mesurer 100 mL d'eau froide avec l'éprouvette et la verser dans le verre A.</li>
+        <li>Mesurer 100 mL d'eau chaude et la verser dans le verre B.</li>
+        <li>Relever la température de chaque verre avec le thermomètre.</li>
+        <li>Mettre un morceau de sucre dans chaque verre en même temps, et lancer le chronomètre.</li>
+        <li>Ne pas agiter. Noter le temps quand on ne voit plus le sucre.</li>
+        <li>Refaire l'expérience trois fois et faire la moyenne.</li>
+      </ol></div>
+      <p class="mq"><b>On teste</b> la température de l'eau. <b>On garde identiques</b> : le volume d'eau, le sucre, les verres, l'absence d'agitation. Le verre A sert de <strong>témoin</strong>.</p>
+      <p class="mq"><b>Résultats attendus</b> Si le sucre disparaît plus vite dans le verre B, l'hypothèse est validée.</p>
+    </div>
+    <figure class="fig"><svg viewBox="0 0 700 260" role="img" aria-label="Schéma légendé : deux verres, eau froide et eau chaude, un morceau de sucre dans chacun">
+<style>.s .o{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}.s .t{fill:var(--ink);font:14px Inter,system-ui,sans-serif}.s .tt{fill:var(--ink);font:600 16px Inter,system-ui,sans-serif}.s .w1{fill:color-mix(in srgb,var(--blue) 18%,transparent)}.s .w2{fill:color-mix(in srgb,var(--coral) 22%,transparent)}.s .k{fill:var(--paper);stroke:var(--ink);stroke-width:1.8}.s .ld{stroke:var(--mute);stroke-width:1.3}</style>
+<g class="s">
+<text class="tt" x="350" y="26" text-anchor="middle">Le sucre se dissout-il plus vite dans l'eau chaude ?</text>
+<path class="w1" d="M200 110H300V206Q300 212 294 212H206Q200 212 200 206Z"/><path class="o" d="M196 70Q200 70 200 76V206Q200 212 206 212H294Q300 212 300 206V72"/>
+<rect class="k" x="240" y="190" width="20" height="20"/>
+<path class="w2" d="M400 110H500V206Q500 212 494 212H406Q400 212 400 206Z"/><path class="o" d="M396 70Q400 70 400 76V206Q400 212 406 212H494Q500 212 500 206V72"/>
+<rect class="k" x="440" y="190" width="20" height="20"/>
+<path class="ld" d="M200 120H176"/><text class="t" x="170" y="116" text-anchor="end">100 mL d'eau</text><text class="t" x="170" y="134" text-anchor="end">à 20 °C (témoin)</text>
+<path class="ld" d="M240 200H176"/><text class="t" x="170" y="205" text-anchor="end">1 morceau de sucre</text>
+<path class="ld" d="M500 120H524"/><text class="t" x="530" y="116">100 mL d'eau</text><text class="t" x="530" y="134">à 50 °C</text>
+<path class="ld" d="M460 200H524"/><text class="t" x="530" y="205">1 morceau de sucre</text>
+<text class="t" x="250" y="240" text-anchor="middle">Verre A</text><text class="t" x="450" y="240" text-anchor="middle">Verre B</text>
+</g></svg><figcaption>Un schéma d'expérience : un titre, le dispositif vu de face, des légendes tracées à la règle et écrites à l'horizontale, les quantités indiquées. Seule la température change.</figcaption></figure>
+
+    <div class="afaire"><b>À vous : 4 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2026, groupement 1 · question 4</span> Protocole pour CM1 : le type de sol change-t-il la transparence de l'eau de ruissellement ? <a href="pdf/annales_matiere.pdf#page=22" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=43" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(3 autres)</span></summary><ul><li><span class="ref">CRPE 2022, groupement 1 · question 2</span> Matériel et étapes pour fabriquer 50 mL d'eau aussi salée que la mer Morte. <a href="pdf/annales_matiere.pdf#page=2" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=41" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 2 · question 11</span> Rédiger les étapes d'une distillation solaire et légender le schéma. <a href="pdf/annales_matiere.pdf#page=18" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=43" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2024, groupement 2 · question 16</span> Démarche pour séparer du sel et du poivre mélangés. <a href="pdf/annales_matiere.pdf#page=13" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=42" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="p-variable">Un seul paramètre à la fois</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Si on change deux choses en même temps, on ne sait pas laquelle a provoqué le résultat. Pour une expérience juste, on ne change <strong>qu'une seule chose</strong>.
+    </div>
+    <div class="box def"><b>Petites définitions</b>
+      <ul>
+        <li><strong>Paramètre testé</strong> (ou variable) : ce qu'on fait varier exprès (la température de l'eau, la présence d'eau, le type de sol).</li>
+        <li><strong>Paramètres contrôlés</strong> : tout ce qu'on garde identique (mêmes quantités, même récipient, même durée, même lieu).</li>
+        <li><strong>Témoin</strong> : l'essai où on ne change rien, qui sert de point de comparaison. Sans témoin, on ne peut pas conclure.</li>
+        <li><strong>Reproductibilité</strong> : refaire l'expérience plusieurs fois (ou dans plusieurs groupes) donne le même résultat. Un seul essai ne prouve rien : une graine peut ne pas germer par hasard.</li>
+      </ul>
+    </div>
+    <h3>Un protocole raté, puis corrigé</h3>
+    <p>Problème : le type de sol change-t-il la transparence de l'eau qui ruisselle ? (sujet 2026, groupement 1)</p>
+    <div class="duo">
+      <div class="mal"><b>À éviter</b>
+        « On met de la terre dans une bouteille, on verse de l'eau et on regarde si l'eau est sale. »
+        <ul><li>un seul sol : rien à comparer ;</li><li>aucune quantité ;</li><li>pas de pente, donc pas de ruissellement ;</li><li>pas de résultat attendu.</li></ul>
+      </div>
+      <div class="bien"><b>Mieux</b>
+        Trois bouteilles coupées en long, inclinées de la même façon : terre nue, terre couverte de gazon, gravier. Même quantité de sol. On verse 500 mL d'eau claire avec un arrosoir, à la même hauteur, et on recueille l'eau dans trois gobelets transparents. On compare leur couleur. Résultat attendu : l'eau est plus boueuse avec la terre nue.
+      </div>
+    </div>
+
+    <div class="afaire"><b>À vous : 4 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2022, groupement 1 · question 20</span> Expérience sur le nombre de pales d'une hélice : deux points de vigilance. <a href="pdf/annales_energie.pdf#page=2" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_energie.pdf#page=25" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(3 autres)</span></summary><ul><li><span class="ref">CRPE 2022, groupement 1 · question 7</span> Que faire en classe pour conclure quand les résultats des groupes divergent ? <a href="pdf/annales_matiere.pdf#page=3" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=41" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2022, groupement 2 · question 12</span> Expérience montrant que la filtration ne retient pas ce qui est dissous, en sécurité. <a href="pdf/annales_matiere.pdf#page=6" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=42" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2022, groupement 1 · question 10</span> Expérience de CM2 pour distinguer l'eau douce de l'eau salée. <a href="pdf/annales_matiere.pdf#page=4" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=41" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="p-ust">Les ustensiles à connaître</h2>
+    <p>À l'écrit, nommez le matériel avec le mot exact : « une éprouvette graduée », pas « un verre gradué ». En classe, on remplace souvent la verrerie par du plastique ou des objets du quotidien (gobelets, bouteilles coupées, verre doseur de cuisine).</p>
+    <div class="usts"><figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Bécher"><path class="l" d="M34 60H86V96Q86 102 80 102H40Q34 102 34 96Z"/>
+<path class="o" d="M26 22Q32 22 34 28V96Q34 102 40 102H80Q86 102 86 96V24"/><path class="g" d="M86 88.0h-10 M86 75.0h-6 M86 62.0h-10 M86 49.0h-6 M86 36.0h-10"/></svg>
+<figcaption><b>Bécher</b><span>Contenir, mélanger ou chauffer un liquide.</span><em>Ses graduations sont <strong>approximatives</strong> : ce n'est pas un instrument de mesure (le sujet 2024, groupement 2, joue sur ce point).</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Éprouvette graduée"><path class="l" d="M50 50Q60 57 70 50V100H50Z"/>
+<path class="o" d="M46 10H74M50 10V100M70 10V100"/><path class="o" d="M36 108L46 100H74L84 108Z"/><path class="g" d="M50 96.0h8 M50 88.0h4 M50 80.0h8 M50 72.0h4 M50 64.0h8 M50 56.0h4 M50 48.0h8 M50 40.0h4 M50 32.0h8 M50 24.0h4"/></svg>
+<figcaption><b>Éprouvette graduée</b><span>Mesurer <strong>précisément</strong> un volume de liquide.</span><em>Lire en bas du <strong>ménisque</strong> (la surface courbe), l'œil à sa hauteur.</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Erlenmeyer"><path class="l" d="M38 72H82L94 97Q96 102 90 102H30Q24 102 26 97Z"/>
+<path class="o" d="M48 14H72M52 14V42L26 97Q24 102 30 102H90Q96 102 94 97L68 42V14"/></svg>
+<figcaption><b>Erlenmeyer</b><span>Agiter un mélange sans le renverser, grâce à son col étroit.</span><em>Ses graduations sont approximatives, comme celles du bécher.</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Tube à essai et porte-tubes"><path class="l" d="M52 66V92A8 8 0 0 0 68 92V66Z"/>
+<path class="o" d="M47 12H73M52 12V92A8 8 0 0 0 68 92V12"/><path class="o" d="M30 80H90M34 80V108M86 80V108"/></svg>
+<figcaption><b>Tube à essai et porte-tubes</b><span>Faire une petite expérience et comparer plusieurs échantillons côte à côte.</span><em>Le remplir au plus au tiers s'il faut l'agiter ou le chauffer.</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Entonnoir et papier filtre"><path class="p" d="M33 27H87L60 60Z"/>
+<path class="o" d="M22 22H98L66 62V104H54V62Z"/><path class="g" d="M33 27L60 60L87 27"/></svg>
+<figcaption><b>Entonnoir et papier filtre</b><span>Filtrer : le filtre plié en cône retient le <strong>résidu</strong>, le <strong>filtrat</strong> coule.</span><em>La filtration ne retient pas ce qui est <strong>dissous</strong> (le sel passe).</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Coupelle d'évaporation"><ellipse class="l" cx="60" cy="62" rx="34" ry="5"/>
+<path class="o" d="M16 58Q60 104 104 58"/><ellipse class="o" cx="60" cy="58" rx="44" ry="8"/>
+<path class="a" d="M48 70h4v4h-4zM58 73h5v4h-5zM68 69h4v4h-4zM54 77h4v3h-4zM64 78h4v3h-4z"/></svg>
+<figcaption><b>Coupelle d'évaporation</b><span>Faire évaporer un liquide pour récupérer le solide dissous.</span><em>En classe, on évapore au soleil ou sur un radiateur, sans flamme.</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Pipette compte-gouttes"><path class="a" d="M53 40Q47 14 60 12Q73 14 67 40Z"/>
+<path class="o" d="M54 40H66V84L61 100H59L54 84Z"/><path class="l" d="M60 106q-5 7 0 9q5-2 0-9z"/></svg>
+<figcaption><b>Pipette compte-gouttes</b><span>Prélever un liquide et l'ajouter goutte à goutte.</span><em>Une pipette par liquide, pour ne pas mélanger.</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Agitateur et spatule"><path class="o r" d="M24 104L82 18"/>
+<path class="o" d="M52 108L96 46"/><ellipse class="f" cx="99" cy="40" rx="6" ry="10" transform="rotate(35 99 40)"/></svg>
+<figcaption><b>Agitateur et spatule</b><span>Agitateur : mélanger. Spatule : prélever une poudre sans la toucher.</span><em>Agiter de la même façon dans tous les essais (même nombre de tours).</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Thermomètre"><path class="o" d="M54 92V14A6 6 0 0 1 66 14V92"/><circle class="o" cx="60" cy="100" r="10"/>
+<rect class="a" x="57.5" y="44" width="5" height="54"/><circle class="a" cx="60" cy="100" r="6"/><path class="g" d="M66 86.0h8 M66 80.0h4 M66 74.0h8 M66 68.0h4 M66 62.0h8 M66 56.0h4 M66 50.0h8 M66 44.0h4 M66 38.0h8 M66 32.0h4 M66 26.0h8 M66 20.0h4"/></svg>
+<figcaption><b>Thermomètre</b><span>Mesurer une température, en degrés Celsius (°C).</span><em>Plonger le bulbe sans toucher le fond ni la paroi ; attendre que la valeur se stabilise.</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Balance électronique"><rect class="o" x="14" y="70" width="92" height="32" rx="6"/>
+<rect class="o" x="24" y="56" width="72" height="8" rx="3"/><path class="o" d="M56 64v6M64 64v6"/>
+<rect class="f" x="26" y="78" width="46" height="16" rx="2"/><text class="t" x="49" y="90" text-anchor="middle">0,0 g</text>
+<circle class="o" cx="90" cy="86" r="6"/><text class="t s" x="90" y="89" text-anchor="middle">T</text></svg>
+<figcaption><b>Balance électronique</b><span>Mesurer une masse, en grammes (g).</span><em>Poser le récipient vide, puis appuyer sur <strong>« tare »</strong> : l'affichage revient à zéro.</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Balance Roberval"><path class="o" d="M32 106H88M60 106V62M20 62H100M60 62V46"/>
+<path class="o" d="M20 62V50M100 62V50M6 50H34M86 50H114"/>
+<rect class="l2" x="12" y="36" width="16" height="14" rx="2"/>
+<rect class="a" x="89" y="38" width="9" height="12" rx="1"/><circle class="a" cx="93.5" cy="35" r="3"/>
+<rect class="a" x="101" y="42" width="7" height="8" rx="1"/><circle class="a" cx="104.5" cy="39.5" r="2.2"/></svg>
+<figcaption><b>Balance Roberval</b><span>Comparer deux masses, ou mesurer une masse avec des <strong>masses marquées</strong>.</span><em>On lit le résultat à l'<strong>équilibre</strong>. Elle sert aussi à partager en deux parts égales.</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Chronomètre"><circle class="o" cx="60" cy="68" r="34"/><path class="o" d="M52 24H68M60 24V34M88 38l7-7"/>
+<path class="g" d="M60 38v6M60 92v6M30 68h6M84 68h6"/><path class="o h2" d="M60 68L76 48"/><circle class="a" cx="60" cy="68" r="3.5"/></svg>
+<figcaption><b>Chronomètre</b><span>Mesurer une durée.</span><em>Démarrer et arrêter au signal exact, et répéter la mesure.</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Loupe et loupe binoculaire"><circle class="l" cx="50" cy="50" r="23"/><circle class="o" cx="50" cy="50" r="27"/>
+<path class="o h" d="M70 70L102 102"/></svg>
+<figcaption><b>Loupe et loupe binoculaire</b><span>Observer des détails : cristaux, graines, petites bêtes.</span><em>La loupe binoculaire grossit davantage et se règle avec la molette.</em></figcaption></figure>
+<figure class="ust"><svg viewBox="0 0 120 120" role="img" aria-label="Lunettes de protection"><path class="l" d="M18 52Q18 40 32 40H88Q102 40 102 52V64Q102 76 88 76Q76 76 70 67Q60 58 50 67Q44 76 32 76Q18 76 18 64Z"/>
+<path class="o" d="M18 52Q18 40 32 40H88Q102 40 102 52V64Q102 76 88 76Q76 76 70 67Q60 58 50 67Q44 76 32 76Q18 76 18 64Z"/>
+<path class="o" d="M18 54H6M102 54H114"/></svg>
+<figcaption><b>Lunettes de protection</b><span>Protéger les yeux des projections.</span><em>Obligatoires dès qu'on chauffe ou qu'on manipule un liquide qui pique (vinaigre).</em></figcaption></figure></div>
+
+    <h2 id="p-mesure">Bien mesurer</h2>
+    <div class="box retenir"><b>Cinq règles</b>
+      <ul>
+        <li><strong>Volume</strong> : à l'éprouvette graduée, en bas du ménisque, l'œil à la hauteur du liquide.</li>
+        <li><strong>Masse</strong> : à la balance, après avoir fait la tare du récipient.</li>
+        <li><strong>Température</strong> : bulbe dans le liquide, sans toucher la paroi ; attendre que la valeur ne bouge plus.</li>
+        <li><strong>Répéter</strong> chaque mesure au moins trois fois et faire la moyenne.</li>
+        <li><strong>Noter les résultats dans un tableau</strong>, avec les unités dans l'en-tête des colonnes.</li>
+      </ul>
+    </div>
+    <div class="box piege"><b>Piège : masse et volume</b>
+      Une balance mesure une masse (g), une éprouvette un volume (mL). « 5 dL de lait » n'est pas « 500 g » : il faut peser.
+    </div>
+    <h3>Faire un schéma d'expérience</h3>
+    <ul>
+      <li>Un <strong>titre</strong> qui dit ce que montre l'expérience.</li>
+      <li>Le dispositif <strong>vu de face</strong>, au crayon, avec les symboles ou contours simples (pas de dessin artistique).</li>
+      <li>Des <strong>légendes</strong> reliées par un trait tracé à la règle, écrites à l'horizontale, sans se croiser.</li>
+      <li>Les <strong>quantités</strong> écrites sur le schéma, et le témoin repéré.</li>
+    </ul>
+
+    <div class="afaire"><b>À vous : 3 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2025, groupement 3 · question 14</span> Mesurer la masse de 5 dL de lait avec une balance Roberval. <a href="pdf/annales_matiere.pdf#page=19" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=44" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(2 autres)</span></summary><ul><li><span class="ref">CRPE 2025, groupement 3 · question 12</span> Expérience pour observer la fusion en CM2 (objectif et protocole). <a href="pdf/annales_matiere.pdf#page=19" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=43" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2024, groupement 3 · questions 6 et 8</span> Organiser la classe et le matériel ; repérer les erreurs de manipulation possibles. <a href="pdf/annales_matiere.pdf#page=15" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_matiere.pdf#page=42" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="p-secu">La sécurité en classe</h2>
+    <div class="box piege"><b>Ce que le jury veut lire</b>
+      <ul>
+        <li>On ne <strong>goûte jamais</strong> en sciences : pour reconnaître l'eau salée, on la fait évaporer.</li>
+        <li><strong>Pas de flamme</strong> pour les élèves : l'enseignant chauffe (bouilloire), ou on utilise le soleil, un radiateur, l'eau chaude du robinet.</li>
+        <li><strong>Lunettes</strong> dès qu'il y a un risque de projection.</li>
+        <li>Électricité : des <strong>piles</strong>, jamais le secteur (230 V).</li>
+        <li>Du matériel en plastique plutôt qu'en verre ; se laver les mains après avoir manipulé de la terre ou des êtres vivants ; penser aux allergies (graines d'arachide, par exemple).</li>
+      </ul>
+    </div>
+
+    <h2 id="p-classe">Côté classe</h2>
+    <div class="box vie"><b>Adapter le protocole à l'âge des élèves</b>
+      <ul>
+        <li><strong>Cycle 1 et cycle 2</strong> : le protocole se dit à l'oral, se dessine, ou s'écrit en dictée à l'adulte. L'enseignant guide davantage.</li>
+        <li><strong>Cycle 3</strong> : les élèves proposent et écrivent leur protocole, avec un vocabulaire précis ; la classe le discute avant de le réaliser.</li>
+      </ul>
+    </div>
+    <ul>
+      <li><strong>Travail en groupes</strong> avec des rôles : celui qui manipule, celui qui note, le gardien du temps, le porte-parole.</li>
+      <li><strong>Carnet d'expériences</strong> : chaque élève y garde ses hypothèses, ses schémas et ses résultats.</li>
+      <li><strong>Mise en commun</strong> : on compare les résultats des groupes ; s'ils divergent, on cherche pourquoi et on refait l'essai.</li>
+      <li>Une hypothèse fausse n'est pas un échec : la tester fait avancer toute la classe.</li>
+    </ul>
+
+    <h2 id="p-exo">Exercice facile</h2>
+    <div class="exo">
+      <h3>Trouvez les quatre défauts de ce protocole d'élève</h3>
+      <p>Problème : les graines ont-elles besoin d'eau pour germer ?</p>
+      <p class="cite">« Je mets des graines dans un pot avec de la terre et je l'arrose. Je mets un autre pot sans eau dans le placard. On regarde. »</p>
+      <details><summary>Voir la correction</summary><div class="rep">
+        <ol>
+          <li><strong>Deux paramètres changent</strong> : l'eau et la lumière (placard). On ne saura pas lequel compte. Il faut placer les deux pots au même endroit.</li>
+          <li><strong>Aucune quantité</strong> : combien de graines, quelle quantité de terre, combien d'eau et à quelle fréquence ?</li>
+          <li><strong>Pas de durée ni de mesure</strong> : regarder quand, pendant combien de jours, et quoi noter (nombre de graines germées) ?</li>
+          <li><strong>Un seul essai</strong> : il faut plusieurs graines par pot (par exemple 10) et annoncer le résultat attendu.</li>
+        </ol>
+      </div></details>
+    </div>
+
+    <div class="lire"><button type="button" data-lire="protocoles" aria-pressed="false">Marquer ce cours comme lu</button></div>
+    <div class="suite"><a href="#circuits">← Chapitre 3 : circuits électriques</a><a href="#">Tous les chapitres →</a></div>
+  </div>
+</article>
+
 <script>
 {
-  const pages = ['matiere','energie','circuits'];
+  const pages = ['matiere','energie','circuits','protocoles'];
   const accueil = document.getElementById('accueil');
   const KEY = 'crpe-sciences-lus';
   let lus = {};
