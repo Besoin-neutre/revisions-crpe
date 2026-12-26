@@ -79,7 +79,7 @@ a.ch:hover,a.ch:focus-visible{border-color:var(--c);transform:translateY(-2px);o
       <p>Un cours par chapitre, une fiche récap à imprimer et toutes les questions du concours de 2022 à 2026, corrigées.</p>
     </div>
     <div class="prog" aria-live="polite">
-      <div class="n"><span id="nLus">0</span> / 4</div>
+      <div class="n"><span id="nLus">0</span> / 5</div>
       <div class="bar"><i id="barLus" style="width:0%"></i></div>
       <small>cours lus</small>
     </div>
@@ -94,7 +94,7 @@ a.ch:hover,a.ch:focus-visible{border-color:var(--c);transform:translateY(-2px);o
         <a class="ch" href="#matiere" data-id="matiere"><h3>1. États de la matière, changements d'état, mélanges</h3><p>Solide, liquide, gaz ; fusion, évaporation ; dissolution ; masse volumique.</p><div class="tag"><span class="ok">Cours en ligne</span><span>14 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
         <a class="ch" href="#energie" data-id="energie"><h3>2. L'énergie : sources, formes, conversions</h3><p>Renouvelable ou non, chaîne d'énergie, kWh, électricité en France.</p><div class="tag"><span class="ok">Cours en ligne</span><span>11 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
         <a class="ch" href="#circuits" data-id="circuits"><h3>3. Circuits électriques</h3><p>Boucle fermée, symboles, série et dérivation, conducteurs, sécurité.</p><div class="tag"><span class="ok">Cours en ligne</span><span>3 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
-        <div class="ch off"><h3>4. Chaleur et isolation thermique</h3><p>Conduction, convection, rayonnement, effet de serre.</p><div class="tag"><span>Bientôt</span><span>5 sujets sur 18</span></div></div>
+        <a class="ch" href="#chaleur" data-id="chaleur"><h3>4. Chaleur et isolation thermique</h3><p>Conduction, convection, rayonnement, isolants, effet de serre.</p><div class="tag"><span class="ok">Cours en ligne</span><span>au moins 4 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
         <div class="ch off"><h3>5. Atomes, molécules, transformations chimiques</h3><p>Réactifs, produits, équation ajustée, conservation de la masse.</p><div class="tag"><span>Bientôt</span><span>11 sujets sur 18</span></div></div>
         <div class="ch off"><h3>6. Mouvements et forces</h3><p>Trajectoire, vitesse, poids, poussée d'Archimède.</p><div class="tag"><span>Bientôt</span><span>7 sujets sur 18</span></div></div>
         <div class="ch off"><h3>7. Lumière et signaux</h3><p>Sources, propagation, ombres, signal et information.</p><div class="tag"><span>Bientôt</span><span>2 sujets sur 18</span></div></div>
@@ -867,12 +867,159 @@ a.ch:focus-visible{outline:2px solid var(--c);outline-offset:2px}
     </div>
 
     <div class="lire"><button type="button" data-lire="circuits" aria-pressed="false">Marquer ce cours comme lu</button></div>
-    <div class="suite"><a href="#energie">← Chapitre 2 : l'énergie</a><a href="#protocoles">Chapitre 18 : protocoles →</a></div>
+    <div class="suite"><a href="#energie">← Chapitre 2 : l'énergie</a><a href="#chaleur">Chapitre 4 : chaleur →</a></div>
   </div>
   </div>
 </article>
 
 
+<article class="cours-page" id="p-chaleur" style="--c:var(--blue)">
+  <header class="chead"><div class="cgrid"><div></div><div class="ctitle"><p class="dom-l">Chapitre 4 <span>La matière, les mouvements et les signaux</span></p><h1>Chaleur et isolation thermique</h1></div></div></header>
+  <div class="cgrid">
+    <aside class="side"><div class="side-in"><p class="side-t">Dans ce cours</p><nav class="toc" data-toc aria-label="Sections du cours">
+      <a href="#h-jury">Le concours</a><a href="#h-bases">Chaleur et température</a><a href="#h-modes">Les trois modes</a><a href="#h-iso">Conducteurs et isolants</a><a href="#h-maison">Isoler une maison</a><a href="#h-serre">L'effet de serre</a><a href="#h-classe">Côté classe</a><a href="#h-exo">Exercice</a>
+    </nav><div class="docs"><a href="pdf/recap_chaleur.pdf" target="_blank" rel="noopener">Fiche récap <small>PDF, 1 page</small></a><a href="pdf/annales_chaleur.pdf" target="_blank" rel="noopener">Annales corrigées <small>PDF, 13 pages</small></a></div></div></aside>
+  <div class="cbody">
+
+    <h2 id="h-jury">Ce que le concours attend</h2>
+    <div class="box jury"><b>Les erreurs qui coûtent des points</b>
+      <ul>
+        <li>Confondre <strong>chaleur</strong> et <strong>température</strong>.</li>
+        <li>Écrire que « le froid entre » ou que « le pull chauffe ».</li>
+        <li>Présenter l'effet de serre comme une pollution : il est naturel, c'est son <strong>renforcement</strong> qui pose problème.</li>
+      </ul>
+    </div>
+
+    <h2 id="h-bases">Chaleur et température</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Un objet chaud posé à côté d'un objet froid : le chaud refroidit, le froid se réchauffe, jusqu'à ce qu'ils aient la même température. Ce qui est passé de l'un à l'autre, c'est de la chaleur.
+    </div>
+    <div class="box def"><b>Petites définitions</b>
+      <ul>
+        <li><strong>Température</strong> : dit si un objet est plus ou moins chaud. Elle se mesure au <strong>thermomètre</strong>, en <strong>degrés Celsius (°C)</strong>.</li>
+        <li><strong>Chaleur</strong> (ou transfert thermique) : de l'<strong>énergie qui passe</strong> d'un objet à un autre parce que leurs températures sont différentes. Elle se mesure en <strong>joules</strong>.</li>
+        <li><strong>Équilibre thermique</strong> : le moment où les deux objets ont la même température ; le transfert s'arrête.</li>
+      </ul>
+    </div>
+    <div class="box retenir"><b>Trois idées à savoir par cœur</b>
+      <ol>
+        <li>La chaleur va <strong>toujours du plus chaud vers le plus froid</strong>.</li>
+        <li>Elle s'arrête quand les températures sont égales.</li>
+        <li><strong>Le froid ne se déplace pas</strong>. Porte du réfrigérateur ouverte : c'est la chaleur de la cuisine qui entre.</li>
+      </ol>
+    </div>
+    <div class="box piege"><b>Piège : la sensation de froid</b>
+      Le carrelage paraît plus froid que le tapis, alors qu'ils sont à la même température. Le carrelage conduit mieux la chaleur : il en retire plus vite à votre pied. La peau ne mesure pas une température ; d'où le thermomètre en classe.
+    </div>
+
+    <div class="afaire"><b>À vous : 1 sujet du CRPE à traiter</b><ul><li><span class="ref">CRPE 2025, groupement 1 · question 14</span> Le bloc de froid : quelle représentation erronée peut-il donner aux élèves ? <a href="pdf/annales_chaleur.pdf#page=5" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chaleur.pdf#page=7" target="_blank" rel="noopener">Corrigé</a></li></ul></div>
+
+    <h2 id="h-modes">Les trois modes de transfert</h2>
+    <figure class="fig"><svg viewBox="0 0 640 250" role="img" aria-label="Une casserole sur le feu montre les trois modes de transfert : conduction dans le manche, convection dans l'eau, rayonnement vers la main">
+<style>.cm .o{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}.cm .t{font:600 15px Inter,system-ui,sans-serif}.cm .s{font:13.5px Inter,system-ui,sans-serif;fill:var(--mute)}.cm .w{fill:color-mix(in srgb,var(--blue) 14%,transparent)}.cm .fl{fill:color-mix(in srgb,var(--ochre) 55%,transparent)}</style>
+<defs><marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--coral)"/></marker>
+<marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker>
+<marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ochre)"/></marker></defs>
+<g class="cm">
+<path class="fl" d="M150 215l14-38l14 38zM190 215l16-46l16 46zM234 215l14-38l14 38z"/>
+<path class="w" d="M122 92H298V168Q298 174 292 174H128Q122 174 122 168Z"/>
+<path class="o" d="M120 60V170Q120 176 126 176H294Q300 176 300 170V60"/>
+<rect class="o" x="300" y="66" width="140" height="14" rx="4"/>
+<path d="M175 150C140 130 150 100 190 104C215 107 214 130 210 140" fill="none" stroke="var(--blue)" stroke-width="2.6" marker-end="url(#ah2)"/>
+<path d="M245 150C280 130 270 100 230 104C205 107 206 130 210 140" fill="none" stroke="var(--blue)" stroke-width="2.6" marker-end="url(#ah2)"/>
+<path d="M312 52H430" stroke="var(--coral)" stroke-width="3" marker-end="url(#ah1)"/>
+<path d="M290 200q10-8 20 0t20 0t20 0t20 0t20 0" fill="none" stroke="var(--ochre)" stroke-width="2.6" marker-end="url(#ah3)"/>
+<text class="t" x="370" y="36" text-anchor="middle" fill="var(--coral)">Conduction</text><text class="s" x="452" y="78">le manche chauffe</text>
+<text class="t" x="60" y="110" text-anchor="middle" fill="var(--blue)">Convection</text><text class="s" x="60" y="130" text-anchor="middle">l'eau tourne</text>
+<text class="t" x="410" y="196" fill="var(--ochre)">Rayonnement</text><text class="s" x="410" y="216">la main près du feu</text>
+</g></svg><figcaption>La casserole sur le feu montre les trois modes de transfert thermique.</figcaption></figure>
+    <div class="tb"><table>
+      <thead><tr><th>Mode</th><th>Comment</th><th>Exemples</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Conduction</strong></td><td>par <strong>contact</strong>, de proche en proche, sans que la matière bouge (surtout les solides)</td><td>cuillère dans la soupe, pied sur le carrelage</td></tr>
+        <tr><td><strong>Convection</strong></td><td>un <strong>fluide</strong> (liquide ou gaz) chauffé se déplace : le chaud monte, le froid descend</td><td>radiateur qui chauffe la pièce, eau des pâtes</td></tr>
+        <tr><td><strong>Rayonnement</strong></td><td>par la lumière, souvent invisible (<strong>infrarouge</strong>) ; passe <strong>même dans le vide</strong></td><td>Soleil, feu de cheminée</td></tr>
+      </tbody>
+    </table></div>
+    <h3>La couleur et l'albédo</h3>
+    <p>Une surface <strong>sombre absorbe</strong> le rayonnement et chauffe ; une surface <strong>claire le renvoie</strong>. Le sujet 2026 (groupement 3) le montre : au soleil pendant une heure, l'eau d'un récipient noir passe de 22 °C à 29 °C, celle d'un récipient blanc de 22 °C à 23 °C. C'est l'<strong>effet d'albédo</strong> : quand la banquise blanche fond, l'océan sombre qui la remplace chauffe et fait fondre encore plus de glace.</p>
+
+    <div class="afaire"><b>À vous : 4 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2026, groupement 3 · question 7</span> Récipient noir ou blanc au soleil : lequel chauffe le plus vite ? <a href="pdf/annales_chaleur.pdf#page=10" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chaleur.pdf#page=13" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(3 autres)</span></summary><ul><li><span class="ref">CRPE 2026, groupement 3 · question 6</span> Décrire le protocole de l'expérience sur la couleur des surfaces. <a href="pdf/annales_chaleur.pdf#page=10" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chaleur.pdf#page=13" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 3 · question 8</span> Proposer une trace écrite sur l'effet d'albédo. <a href="pdf/annales_chaleur.pdf#page=11" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chaleur.pdf#page=13" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 3 · question 5</span> Citer une compétence de fin de cours moyen ciblée par cette séance. <a href="pdf/annales_chaleur.pdf#page=10" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chaleur.pdf#page=13" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="h-iso">Conducteurs et isolants</h2>
+    <div class="box def"><b>Définitions</b>
+      <ul>
+        <li><strong>Conducteur thermique</strong> : laisse passer facilement la chaleur. Les <strong>métaux</strong> (cuivre, aluminium, acier).</li>
+        <li><strong>Isolant thermique</strong> : la laisse passer difficilement. Bois, plastique, laine, liège, polystyrène, plumes, et surtout l'<strong>air immobile</strong>.</li>
+      </ul>
+    </div>
+    <p>Presque tous les isolants (laine, plumes, polystyrène, double vitrage) emprisonnent de <strong>petites poches d'air</strong> qui ne peuvent pas bouger. Un pull mouillé ne protège plus : l'eau a remplacé l'air.</p>
+    <div class="box piege"><b>Piège : « le pull chauffe »</b>
+      Le pull ne produit aucune chaleur : il <strong>ralentit</strong> la perte de chaleur du corps. Un isolant freine le transfert <strong>dans les deux sens</strong> : un glaçon emballé dans de la laine fond moins vite.
+    </div>
+
+    <h2 id="h-maison">Isoler une maison</h2>
+    <p>Le chauffage représente environ <strong>les deux tiers</strong> de l'énergie d'un logement. Dans une maison non isolée, le <strong>toit</strong> laisse partir 25 à 30 % de la chaleur (l'air chaud monte), les murs 20 à 25 %, l'air renouvelé et les fuites 20 à 25 %, les fenêtres 10 à 15 %. On isole donc le toit en priorité.</p>
+    <div class="box retenir"><b>Comparer deux isolants</b>
+      <strong>R = e / λ</strong> : la résistance thermique R augmente avec l'épaisseur e (en mètres) et quand la conductivité λ diminue. <strong>Plus R est grand, mieux on isole.</strong> Exemple : 10 cm de laine de verre (λ = 0,04) donnent R = 0,10 ÷ 0,04 = 2,5.
+    </div>
+
+    <h2 id="h-serre">L'effet de serre</h2>
+    <figure class="fig"><svg viewBox="0 0 640 240" role="img" aria-label="Schéma de l'effet de serre : la lumière du Soleil chauffe le sol, le sol émet de l'infrarouge, les gaz à effet de serre en renvoient une partie vers le sol">
+<style>.cs .t{font:14px Inter,system-ui,sans-serif;fill:var(--ink)}.cs .b{font:600 14px Inter,system-ui,sans-serif}</style>
+<defs><marker id="as1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ochre)"/></marker>
+<marker id="as2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--coral)"/></marker></defs>
+<g class="cs">
+<rect x="0" y="196" width="640" height="26" fill="color-mix(in srgb,var(--green) 30%,transparent)"/><text class="t" x="600" y="214" text-anchor="end">sol et océans</text>
+<rect x="0" y="78" width="640" height="34" fill="color-mix(in srgb,var(--blue) 10%,transparent)"/><text class="t" x="630" y="100" text-anchor="end">gaz à effet de serre</text>
+<circle cx="40" cy="36" r="22" fill="var(--ochre)"/>
+<path d="M58 56L130 192" stroke="var(--ochre)" stroke-width="3" marker-end="url(#as1)"/><text class="b" x="74" y="30" fill="var(--ochre)">1. la lumière traverse et chauffe le sol</text>
+<path d="M250 192L310 116" stroke="var(--coral)" stroke-width="3" marker-end="url(#as2)"/><text class="b" x="268" y="150" text-anchor="end" fill="var(--coral)">2. le sol émet</text><text class="b" x="268" y="168" text-anchor="end" fill="var(--coral)">de l'infrarouge</text>
+<path d="M362 112L460 190" stroke="var(--coral)" stroke-width="3" marker-end="url(#as2)"/><text class="b" x="474" y="150" fill="var(--coral)">3. une partie est</text><text class="b" x="474" y="168" fill="var(--coral)">renvoyée vers le sol</text>
+<path d="M330 78L368 22" stroke="var(--coral)" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#as2)"/><text class="t" x="378" y="30">le reste part dans l'espace</text>
+</g></svg><figcaption>Sans ces gaz, la température moyenne serait d'environ −18 °C ; avec eux, elle est de +15 °C.</figcaption></figure>
+    <div class="box def"><b>Ce qu'il faut savoir écrire</b>
+      <ul>
+        <li>La lumière du Soleil traverse l'atmosphère et <strong>chauffe le sol</strong>, qui émet un rayonnement <strong>infrarouge</strong>.</li>
+        <li>Les <strong>gaz à effet de serre</strong> en absorbent une partie et la renvoient vers le sol : <strong>vapeur d'eau</strong>, <strong>dioxyde de carbone</strong> (CO₂), <strong>méthane</strong> (CH₄), protoxyde d'azote (N₂O).</li>
+        <li>Phénomène <strong>naturel et vital</strong> : +15 °C en moyenne au lieu de −18 °C. Les activités humaines (charbon, pétrole, gaz, élevage) le <strong>renforcent</strong> : c'est le réchauffement climatique.</li>
+      </ul>
+    </div>
+
+    <div class="afaire"><b>À vous : 4 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2025, groupement 1 · questions 21 et 22</span> Identifier et définir l'effet de serre, citer deux gaz. <a href="pdf/annales_chaleur.pdf#page=6" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chaleur.pdf#page=7" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(3 autres)</span></summary><ul><li><span class="ref">CRPE 2025, groupement 2 · question 15</span> Nommer les gaz responsables du réchauffement et en citer deux autres que le CO₂. <a href="pdf/annales_chaleur.pdf#page=8" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chaleur.pdf#page=9" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2022, groupement 3 · question 20</span> Décrire le phénomène d'effet de serre à partir de deux documents. <a href="pdf/annales_chaleur.pdf#page=2" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chaleur.pdf#page=4" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2022, groupement 3 · question 21</span> Choisir un objectif de développement durable et deux solutions locales au réchauffement. <a href="pdf/annales_chaleur.pdf#page=3" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chaleur.pdf#page=4" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="h-classe">Côté classe</h2>
+    <p>Problème classique au cycle 3 : « Quel matériau garde le plus longtemps l'eau chaude (ou un glaçon) ? »</p>
+    <ul>
+      <li><strong>Une seule variable</strong>, le matériau ; même récipient, même volume d'eau, même température de départ, même endroit.</li>
+      <li>Un <strong>témoin</strong> sans isolant ; la température relevée toutes les 5 minutes, dans un tableau puis un graphique.</li>
+      <li>De l'eau chaude du robinet, jamais bouillante. On part des idées des élèves (« la laine chauffe ») et on les teste.</li>
+    </ul>
+
+    <h2 id="h-exo">Exercice facile</h2>
+    <div class="exo">
+      <h3>Vrai ou faux ? Justifiez.</h3>
+      <ol>
+        <li>« On ferme la fenêtre pour que le froid ne rentre pas. »</li>
+        <li>« Le manche d'une casserole doit être un bon conducteur thermique. »</li>
+        <li>« Au soleil, une voiture noire chauffe plus qu'une voiture blanche. »</li>
+        <li>« Sans effet de serre, la Terre serait plus agréable à vivre. »</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="rep">
+        <ol>
+          <li><strong>Faux.</strong> Le froid ne se déplace pas : on ferme pour que la <strong>chaleur ne sorte pas</strong>.</li>
+          <li><strong>Faux.</strong> Il faut un <strong>isolant</strong> (bois, plastique) pour ne pas se brûler ; le fond, lui, est un conducteur.</li>
+          <li><strong>Vrai.</strong> Une surface sombre absorbe davantage le rayonnement du Soleil.</li>
+          <li><strong>Faux.</strong> Sans effet de serre, la température moyenne serait d'environ −18 °C.</li>
+        </ol>
+      </div></details>
+    </div>
+
+    <div class="lire"><button type="button" data-lire="chaleur" aria-pressed="false">Marquer ce cours comme lu</button></div>
+    <div class="suite"><a href="#circuits">← Chapitre 3 : circuits électriques</a><a href="#protocoles">Chapitre 18 : protocoles →</a></div>
+  </div>
+  </div>
+</article>
 <article class="cours-page" id="p-protocoles" style="--c:var(--ochre)">
   <header class="chead"><div class="cgrid"><div></div><div class="ctitle"><p class="dom-l">Chapitre 18 <span>Démarches scientifique et technologique</span></p><h1>Démarche et protocoles expérimentaux</h1></div></div></header>
   <div class="cgrid">
@@ -1039,14 +1186,14 @@ a.ch:focus-visible{outline:2px solid var(--c);outline-offset:2px}
     </div>
 
     <div class="lire"><button type="button" data-lire="protocoles" aria-pressed="false">Marquer ce cours comme lu</button></div>
-    <div class="suite"><a href="#circuits">← Chapitre 3 : circuits électriques</a><a href="#">Tous les chapitres →</a></div>
+    <div class="suite"><a href="#chaleur">← Chapitre 4 : chaleur</a><a href="#">Tous les chapitres →</a></div>
   </div>
   </div>
 </article>
 
 <script>
 {
-  const pages = ['matiere','energie','circuits','protocoles'];
+  const pages = ['matiere','energie','circuits','chaleur','protocoles'];
   const accueil = document.getElementById('accueil');
   const KEY = 'crpe-sciences-lus';
   let lus = {};
