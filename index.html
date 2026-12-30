@@ -217,6 +217,26 @@ details .rep{padding:4px 0 6px}
 .suite a{font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 6px}}
 
+.quiz{margin:18px 0 8px}
+.cbody .qz,.cbody .qz-q,.cbody .qz-exp{max-width:none}
+.qz-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.qz{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--bg)}
+.qz-q{margin:0 0 10px;font-weight:600;max-width:none}
+.qz-n{color:var(--c)}
+.qz-opts{display:flex;flex-wrap:wrap;gap:8px}
+.qz-opts button{font:inherit;font-size:15.5px;min-height:40px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.qz-opts button:hover:not(:disabled){border-color:var(--c)}
+.qz-opts button:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.qz-opts button:disabled{cursor:default}
+.qz-opts button.juste{border-color:var(--green);background:color-mix(in srgb,var(--green) 14%,var(--bg));font-weight:600}
+.qz-opts button.faux{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,var(--bg));text-decoration:line-through}
+.qz-exp{margin:10px 0 0;padding-left:12px;border-left:3px solid var(--green);font-size:15.5px;max-width:none}
+.qz.rate .qz-exp{border-left-color:var(--coral)}
+.qz-exp b{color:var(--green)}.qz.rate .qz-exp b{color:var(--coral)}
+.qz-bilan{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px;padding:14px 18px;border-radius:10px;border:1.5px solid var(--c)}
+.qz-score{font-family:Lora,serif;font-size:26px;color:var(--c)}
+.qz-msg{flex:1;min-width:200px}
+.qz-reset{font:inherit;font-weight:600;min-height:40px;padding:0 16px;border-radius:8px;border:1.5px solid var(--c);background:var(--bg);color:var(--c);cursor:pointer}
 /* ===== mise en page large (ordinateur) ===== */
 :root{--wide:1320px}
 body{font-size:17px;line-height:1.65}
@@ -877,7 +897,7 @@ a.ch:focus-visible{outline:2px solid var(--c);outline-offset:2px}
   <header class="chead"><div class="cgrid"><div></div><div class="ctitle"><p class="dom-l">Chapitre 4 <span>La matière, les mouvements et les signaux</span></p><h1>Chaleur et isolation thermique</h1></div></div></header>
   <div class="cgrid">
     <aside class="side"><div class="side-in"><p class="side-t">Dans ce cours</p><nav class="toc" data-toc aria-label="Sections du cours">
-      <a href="#h-jury">Le concours</a><a href="#h-bases">Chaleur et température</a><a href="#h-modes">Les trois modes</a><a href="#h-iso">Conducteurs et isolants</a><a href="#h-maison">Isoler une maison</a><a href="#h-serre">L'effet de serre</a><a href="#h-classe">Côté classe</a><a href="#h-exo">Exercice</a>
+      <a href="#h-jury">Le concours</a><a href="#h-bases">Chaleur et température</a><a href="#h-modes">Les trois modes</a><a href="#h-iso">Conducteurs et isolants</a><a href="#h-maison">Isoler une maison</a><a href="#h-serre">L'effet de serre</a><a href="#h-classe">Côté classe</a><a href="#h-exo">Exercice</a><a href="#h-quiz">Quiz</a>
     </nav><div class="docs"><a href="pdf/recap_chaleur.pdf" target="_blank" rel="noopener">Fiche récap <small>PDF, 1 page</small></a><a href="pdf/annales_chaleur.pdf" target="_blank" rel="noopener">Annales corrigées <small>PDF, 13 pages</small></a></div></div></aside>
   <div class="cbody">
 
@@ -1013,6 +1033,13 @@ a.ch:focus-visible{outline:2px solid var(--c);outline-offset:2px}
           <li><strong>Faux.</strong> Sans effet de serre, la température moyenne serait d'environ −18 °C.</li>
         </ol>
       </div></details>
+    </div>
+
+        <h2 id="h-quiz">Quiz : avez-vous compris ?</h2>
+    <p>Cliquez sur une réponse : la correction s'affiche aussitôt. Les six premières questions demandent de reconnaître le mode de transfert dans un exemple.</p>
+    <div class="quiz" data-quiz>
+      <ol class="qz-list"><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">1.</span> Une cuillère en métal plongée dans une soupe chaude devient brûlante jusqu&#x27;au bout du manche. Quel mode de transfert ?</p><div class="qz-opts"><button type="button" data-i="0">Conduction</button><button type="button" data-i="1">Convection</button><button type="button" data-i="2">Rayonnement</button></div><p class="qz-exp" hidden></p><template>Conduction : la chaleur passe de proche en proche dans le métal, par contact, sans que la matière se déplace.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">2.</span> L&#x27;air chauffé par un radiateur monte vers le plafond, l&#x27;air froid redescend, et toute la pièce se réchauffe. Quel mode de transfert ?</p><div class="qz-opts"><button type="button" data-i="0">Conduction</button><button type="button" data-i="1">Convection</button><button type="button" data-i="2">Rayonnement</button></div><p class="qz-exp" hidden></p><template>Convection : c&#x27;est l&#x27;air lui-même, un fluide, qui se déplace et transporte la chaleur. Le chaud monte, le froid descend.</template></li><li class="qz" data-ok="2"><p class="qz-q"><span class="qz-n">3.</span> À deux mètres d&#x27;un feu de cheminée, vous sentez la chaleur sur votre visage. Quel mode de transfert ?</p><div class="qz-opts"><button type="button" data-i="0">Conduction</button><button type="button" data-i="1">Convection</button><button type="button" data-i="2">Rayonnement</button></div><p class="qz-exp" hidden></p><template>Rayonnement : le feu émet un rayonnement infrarouge, invisible, qui chauffe votre peau sans contact.</template></li><li class="qz" data-ok="2"><p class="qz-q"><span class="qz-n">4.</span> La chaleur du Soleil arrive jusqu&#x27;à la Terre en traversant l&#x27;espace. Quel mode de transfert ?</p><div class="qz-opts"><button type="button" data-i="0">Conduction</button><button type="button" data-i="1">Convection</button><button type="button" data-i="2">Rayonnement</button></div><p class="qz-exp" hidden></p><template>Rayonnement : entre le Soleil et la Terre, il y a du vide. Sans matière, ni la conduction ni la convection ne sont possibles ; seul le rayonnement passe.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">5.</span> Dans une casserole posée sur le feu, l&#x27;eau du fond monte, celle du dessus redescend. Quel mode de transfert ?</p><div class="qz-opts"><button type="button" data-i="0">Conduction</button><button type="button" data-i="1">Convection</button><button type="button" data-i="2">Rayonnement</button></div><p class="qz-exp" hidden></p><template>Convection : l&#x27;eau chauffée au fond devient plus légère et monte, l&#x27;eau plus froide descend la remplacer.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">6.</span> Vous marchez pieds nus sur une plage au soleil : le sable vous brûle la plante des pieds. Quel mode de transfert entre le sable et vos pieds ?</p><div class="qz-opts"><button type="button" data-i="0">Conduction</button><button type="button" data-i="1">Convection</button><button type="button" data-i="2">Rayonnement</button></div><p class="qz-exp" hidden></p><template>Conduction, par contact entre le sable et la peau. Le sable, lui, a été chauffé par le rayonnement du Soleil : un même exemple peut faire intervenir deux modes.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">7.</span> En hiver, une rampe d&#x27;escalier en métal paraît plus froide qu&#x27;une rampe en bois, à la même température. Pourquoi ?</p><div class="qz-opts"><button type="button" data-i="0">Le métal est plus froid que le bois</button><button type="button" data-i="1">Le métal conduit mieux la chaleur : il en retire plus vite à la main</button><button type="button" data-i="2">Le bois produit de la chaleur</button></div><p class="qz-exp" hidden></p><template>Les deux rampes sont à la même température. Le métal est un bon conducteur : il prend plus vite la chaleur de la main, et c&#x27;est cette perte rapide que l&#x27;on ressent comme du froid.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">8.</span> Pourquoi une doudoune garde-t-elle chaud ?</p><div class="qz-opts"><button type="button" data-i="0">Elle produit de la chaleur</button><button type="button" data-i="1">Elle emprisonne de l&#x27;air immobile, un très bon isolant</button><button type="button" data-i="2">Elle attire la chaleur du Soleil</button></div><p class="qz-exp" hidden></p><template>La doudoune ne produit rien : ses plumes emprisonnent de l&#x27;air qui ne peut pas bouger, ce qui freine la perte de chaleur du corps.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">9.</span> Une bouteille isotherme a une double paroi avec du vide entre les deux. Quels modes de transfert ce vide empêche-t-il ?</p><div class="qz-opts"><button type="button" data-i="0">La conduction et la convection</button><button type="button" data-i="1">Seulement le rayonnement</button><button type="button" data-i="2">Les trois modes</button></div><p class="qz-exp" hidden></p><template>Sans matière, pas de conduction ni de convection. Le rayonnement, lui, traverse le vide : c&#x27;est pour le limiter que les parois sont argentées, comme des miroirs.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">10.</span> Vous tenez un glaçon dans la main. Que se passe-t-il ?</p><div class="qz-opts"><button type="button" data-i="0">Le froid passe du glaçon à la main</button><button type="button" data-i="1">La chaleur passe de la main au glaçon</button><button type="button" data-i="2">Rien, tant que le glaçon n&#x27;a pas fondu</button></div><p class="qz-exp" hidden></p><template>Le froid ne se déplace pas : la chaleur va toujours du plus chaud (la main) vers le plus froid (le glaçon). La main refroidit, le glaçon reçoit de la chaleur et fond.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">11.</span> Au soleil, en été, deux voitures identiques sont garées côte à côte : une noire et une blanche. Laquelle chauffe le plus vite ?</p><div class="qz-opts"><button type="button" data-i="0">La noire</button><button type="button" data-i="1">La blanche</button><button type="button" data-i="2">Les deux pareil</button></div><p class="qz-exp" hidden></p><template>Une surface sombre absorbe davantage le rayonnement du Soleil ; une surface claire en renvoie la plus grande partie. C&#x27;est la même idée que l&#x27;expérience sur l&#x27;albédo (sujet 2026, groupement 3).</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">12.</span> Pourquoi isole-t-on d&#x27;abord le toit d&#x27;une maison ?</p><div class="qz-opts"><button type="button" data-i="0">Parce que l&#x27;air chaud monte et que c&#x27;est par là que part le plus de chaleur</button><button type="button" data-i="1">Parce que le toit reçoit la pluie</button><button type="button" data-i="2">Parce que le toit est en métal</button></div><p class="qz-exp" hidden></p><template>L&#x27;air chaud monte (convection) : dans une maison non isolée, 25 à 30 % de la chaleur part par le toit, plus que par les murs ou les fenêtres.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">13.</span> Le manche d&#x27;une poêle est souvent en bois ou en plastique. Pourquoi ?</p><div class="qz-opts"><button type="button" data-i="0">Ce sont des isolants thermiques</button><button type="button" data-i="1">Ce sont des conducteurs thermiques</button><button type="button" data-i="2">Ils sont plus légers que le métal</button></div><p class="qz-exp" hidden></p><template>Un isolant laisse mal passer la chaleur : le manche reste froid et on ne se brûle pas. Le fond de la poêle, lui, est en métal, un conducteur, pour chauffer les aliments.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">14.</span> Dans l&#x27;effet de serre, quel rayonnement les gaz à effet de serre absorbent-ils surtout ?</p><div class="qz-opts"><button type="button" data-i="0">La lumière visible du Soleil</button><button type="button" data-i="1">L&#x27;infrarouge émis par le sol chauffé</button><button type="button" data-i="2">Les ondes radio</button></div><p class="qz-exp" hidden></p><template>La lumière du Soleil traverse l&#x27;atmosphère et chauffe le sol ; le sol émet alors de l&#x27;infrarouge, que les gaz à effet de serre absorbent en partie et renvoient vers le sol.</template></li></ol>
+      <div class="qz-bilan" aria-live="polite"><span class="qz-score">0 / 14</span><span class="qz-msg">Répondez aux 14 questions.</span><button type="button" class="qz-reset">Recommencer</button></div>
     </div>
 
     <div class="lire"><button type="button" data-lire="chaleur" aria-pressed="false">Marquer ce cours comme lu</button></div>
@@ -1246,6 +1273,49 @@ a.ch:focus-visible{outline:2px solid var(--c);outline-offset:2px}
     });
   }, { rootMargin: '-90px 0px -65% 0px' });
   document.querySelectorAll('.cours-page .cbody h2[id]').forEach(h => obs.observe(h));
+
+  // quiz : correction immédiate et score
+  document.querySelectorAll('[data-quiz]').forEach(qz => {
+    const items = [...qz.querySelectorAll('.qz')];
+    const score = qz.querySelector('.qz-score'), msg = qz.querySelector('.qz-msg');
+    const total = items.length;
+    function bilan() {
+      const faits = items.filter(li => li.dataset.fait).length;
+      const bons = items.filter(li => li.dataset.fait === 'ok').length;
+      score.textContent = bons + ' / ' + total;
+      if (faits < total) { msg.textContent = (total - faits) + ' question' + (total - faits > 1 ? 's' : '') + ' restante' + (total - faits > 1 ? 's' : '') + '.'; return; }
+      msg.textContent = bons === total ? 'Parfait : le cours est acquis.' :
+        bons >= total * 0.7 ? 'Bien : relisez les corrections des questions ratées.' :
+        'Relisez la partie « Les trois modes de transfert », puis recommencez.';
+    }
+    items.forEach(li => {
+      const ok = +li.dataset.ok, exp = li.querySelector('.qz-exp'), txt = li.querySelector('template').innerHTML;
+      li.querySelectorAll('.qz-opts button').forEach(b => b.addEventListener('click', () => {
+        if (li.dataset.fait) return;
+        const juste = +b.dataset.i === ok;
+        li.dataset.fait = juste ? 'ok' : 'non';
+        li.classList.toggle('rate', !juste);
+        li.querySelectorAll('.qz-opts button').forEach(x => {
+          x.disabled = true;
+          if (+x.dataset.i === ok) x.classList.add('juste');
+          else if (x === b) x.classList.add('faux');
+        });
+        exp.innerHTML = '<b>' + (juste ? 'Juste.' : 'Pas tout à fait.') + '</b> ' + txt;
+        exp.hidden = false;
+        bilan();
+      }));
+    });
+    qz.querySelector('.qz-reset').addEventListener('click', () => {
+      items.forEach(li => {
+        delete li.dataset.fait; li.classList.remove('rate');
+        li.querySelector('.qz-exp').hidden = true;
+        li.querySelectorAll('.qz-opts button').forEach(x => { x.disabled = false; x.classList.remove('juste', 'faux'); });
+      });
+      bilan();
+      items[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    bilan();
+  });
   window.addEventListener('hashchange', route);
   majLus();
   route();
