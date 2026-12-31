@@ -317,6 +317,11 @@ a.ch:focus-visible{outline:2px solid var(--c);outline-offset:2px}
   .chead .dom-l span{display:block;margin:2px 0 0}
 }
 
+.nuc{display:inline-flex;align-items:center;font-family:Lora,Georgia,serif;font-size:1.2em;white-space:nowrap;vertical-align:middle}
+.nuc-az{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.66em;line-height:1.05;margin-right:1px;font-family:Inter,system-ui,sans-serif}
+.nuc-c{font-size:.62em;margin-left:1px;align-self:flex-start;font-family:Inter,system-ui,sans-serif;line-height:1}
+h3 .nuc{font-size:1em}
+.fig svg text{font-variant-numeric:lining-nums}
 /* ===== bouton retour et lecteur de PDF ===== */
 .top .gauche{display:flex;align-items:center;gap:14px;min-width:0}
 .retour{font:inherit;font-weight:600;font-size:15px;min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--blue);background:var(--bg);color:var(--blue);cursor:pointer;display:none;align-items:center;gap:6px;white-space:nowrap}
@@ -1121,8 +1126,40 @@ body.lecture .top .back{visibility:visible}
         <li><strong>Nombre de masse A</strong> : protons + neutrons. Neutrons = A − Z.</li>
         <li><strong>Ion</strong> : un atome qui a <strong>gagné</strong> des électrons (ion négatif, O²⁻) ou en a <strong>perdu</strong> (ion positif, Na⁺). Le noyau ne change pas.</li>
       </ul>
-      Exemple du sujet 2025 : l'oxygène (A = 16, Z = 8) a 8 protons, 8 électrons et 8 neutrons ; l'ion O²⁻ a 10 électrons.
     </div>
+
+    <h3 id="x-notation">L'écriture <span class="nuc"><span class="nuc-az"><span>A</span><span>Z</span></span>X</span></h3>
+    <p>Cette écriture est tombée au concours (sujet 2025, groupement 1). Elle donne en une seule fois toute la composition d'un atome.</p>
+    <figure class="fig"><svg viewBox="0 0 700 200" role="img" aria-label="L'écriture A Z X : A en haut à gauche, nombre de masse ; Z en bas à gauche, numéro atomique ; X, le symbole de l'élément">
+<g font-family="Lora,Georgia,serif" fill="var(--ink)"><text x="372" y="140" font-size="112">O</text>
+<text x="362" y="72" font-size="44" text-anchor="end" fill="var(--coral)">16</text>
+<text x="362" y="142" font-size="44" text-anchor="end" fill="var(--blue)">8</text></g>
+<g stroke-width="2" fill="none"><path d="M196 58H306" stroke="var(--coral)"/><path d="M196 128H328" stroke="var(--blue)"/><path d="M462 98H500" stroke="var(--ink)"/></g>
+<g font-family="Inter,system-ui,sans-serif" font-size="15">
+<text x="10" y="44" fill="var(--coral)" font-weight="600">A = 16</text><text x="10" y="64" fill="var(--ink)">nombre de masse :</text><text x="10" y="82" fill="var(--ink)">protons + neutrons</text>
+<text x="10" y="116" fill="var(--blue)" font-weight="600">Z = 8</text><text x="10" y="136" fill="var(--ink)">numéro atomique :</text><text x="10" y="154" fill="var(--ink)">nombre de protons</text>
+<text x="510" y="86" fill="var(--ink)" font-weight="600">X = O</text><text x="510" y="106" fill="var(--ink)">symbole de l'élément</text><text x="510" y="124" fill="var(--ink)">(ici l'oxygène)</text>
+</g></svg><figcaption>A en haut, Z en bas, toujours à gauche du symbole. Le plus grand nombre est en haut.</figcaption></figure>
+    <div class="box retenir"><b>Lire l'écriture en trois calculs</b>
+      <ol>
+        <li><strong>Protons</strong> = Z.</li>
+        <li><strong>Électrons</strong> = Z, car l'atome est neutre.</li>
+        <li><strong>Neutrons</strong> = A − Z.</li>
+      </ol>
+      Exemple : <span class="nuc"><span class="nuc-az"><span>16</span><span>8</span></span>O</span> a 8 protons, 8 électrons et 16 − 8 = 8 neutrons.
+    </div>
+    <div class="tb"><table>
+      <thead><tr><th>Élément</th><th>Écriture</th><th>Protons</th><th>Électrons</th><th>Neutrons</th></tr></thead>
+      <tbody><tr><td>Hydrogène</td><td><span class="nuc"><span class="nuc-az"><span>1</span><span>1</span></span>H</span></td><td class="n">1</td><td class="n">1</td><td class="n">1 − 1 = 0</td></tr><tr><td>Carbone</td><td><span class="nuc"><span class="nuc-az"><span>12</span><span>6</span></span>C</span></td><td class="n">6</td><td class="n">6</td><td class="n">12 − 6 = 6</td></tr><tr><td>Azote</td><td><span class="nuc"><span class="nuc-az"><span>14</span><span>7</span></span>N</span></td><td class="n">7</td><td class="n">7</td><td class="n">14 − 7 = 7</td></tr><tr><td>Oxygène</td><td><span class="nuc"><span class="nuc-az"><span>16</span><span>8</span></span>O</span></td><td class="n">8</td><td class="n">8</td><td class="n">16 − 8 = 8</td></tr><tr><td>Fluor</td><td><span class="nuc"><span class="nuc-az"><span>19</span><span>9</span></span>F</span></td><td class="n">9</td><td class="n">9</td><td class="n">19 − 9 = 10</td></tr><tr><td>Néon</td><td><span class="nuc"><span class="nuc-az"><span>20</span><span>10</span></span>Ne</span></td><td class="n">10</td><td class="n">10</td><td class="n">20 − 10 = 10</td></tr></tbody>
+    </table></div>
+    <p>Pour un <strong>ion</strong>, on ajoute la charge en haut à droite : seuls les électrons changent. <span class="nuc"><span class="nuc-az"><span>16</span><span>8</span></span>O<sup class="nuc-c">2−</sup></span> a gagné 2 électrons : 8 protons, 8 neutrons, <strong>10 électrons</strong>. <span class="nuc"><span class="nuc-az"><span>23</span><span>11</span></span>Na<sup class="nuc-c">+</sup></span> a perdu 1 électron : 11 protons, 12 neutrons, <strong>10 électrons</strong>.</p>
+    <div class="box piege"><b>Deux pièges</b>
+      <ul>
+        <li>Ne pas inverser A et Z : A est toujours le plus grand, en haut.</li>
+        <li>A n'est pas le nombre de neutrons : il faut soustraire Z.</li>
+      </ul>
+    </div>
+
 
     <h2 id="x-mol">Molécules et formules</h2>
     <div class="box base"><b>Retour aux bases</b>
