@@ -79,7 +79,7 @@ a.ch:hover,a.ch:focus-visible{border-color:var(--c);transform:translateY(-2px);o
       <p>Un cours par chapitre, une fiche récap à imprimer et toutes les questions du concours de 2022 à 2026, corrigées.</p>
     </div>
     <div class="prog" aria-live="polite">
-      <div class="n"><span id="nLus">0</span> / 5</div>
+      <div class="n"><span id="nLus">0</span> / 6</div>
       <div class="bar"><i id="barLus" style="width:0%"></i></div>
       <small>cours lus</small>
     </div>
@@ -95,7 +95,7 @@ a.ch:hover,a.ch:focus-visible{border-color:var(--c);transform:translateY(-2px);o
         <a class="ch" href="#energie" data-id="energie"><h3>2. L'énergie : sources, formes, conversions</h3><p>Renouvelable ou non, chaîne d'énergie, kWh, électricité en France.</p><div class="tag"><span class="ok">Cours en ligne</span><span>11 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
         <a class="ch" href="#circuits" data-id="circuits"><h3>3. Circuits électriques</h3><p>Boucle fermée, symboles, série et dérivation, conducteurs, sécurité.</p><div class="tag"><span class="ok">Cours en ligne</span><span>3 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
         <a class="ch" href="#chaleur" data-id="chaleur"><h3>4. Chaleur et isolation thermique</h3><p>Conduction, convection, rayonnement, isolants, effet de serre.</p><div class="tag"><span class="ok">Cours en ligne</span><span>au moins 4 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
-        <div class="ch off"><h3>5. Atomes, molécules, transformations chimiques</h3><p>Réactifs, produits, équation ajustée, conservation de la masse.</p><div class="tag"><span>Bientôt</span><span>11 sujets sur 18</span></div></div>
+        <a class="ch" href="#chimie" data-id="chimie"><h3>5. Atomes, molécules, transformations chimiques</h3><p>Atomes, ions, formules, transformation chimique, équation ajustée.</p><div class="tag"><span class="ok">Cours en ligne</span><span>au moins 10 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
         <div class="ch off"><h3>6. Mouvements et forces</h3><p>Trajectoire, vitesse, poids, poussée d'Archimède.</p><div class="tag"><span>Bientôt</span><span>7 sujets sur 18</span></div></div>
         <div class="ch off"><h3>7. Lumière et signaux</h3><p>Sources, propagation, ombres, signal et information.</p><div class="tag"><span>Bientôt</span><span>2 sujets sur 18</span></div></div>
         <div class="ch off"><h3>8. La Terre dans le système solaire</h3><p>Rotation, révolution, saisons, phases de la Lune.</p><div class="tag"><span>Bientôt</span><span>3 sujets sur 18</span></div></div>
@@ -1043,7 +1043,151 @@ a.ch:focus-visible{outline:2px solid var(--c);outline-offset:2px}
     </div>
 
     <div class="lire"><button type="button" data-lire="chaleur" aria-pressed="false">Marquer ce cours comme lu</button></div>
-    <div class="suite"><a href="#circuits">← Chapitre 3 : circuits électriques</a><a href="#protocoles">Chapitre 18 : protocoles →</a></div>
+    <div class="suite"><a href="#circuits">← Chapitre 3 : circuits électriques</a><a href="#chimie">Chapitre 5 : chimie →</a></div>
+  </div>
+  </div>
+</article>
+<article class="cours-page" id="p-chimie" style="--c:var(--blue)">
+  <header class="chead"><div class="cgrid"><div></div><div class="ctitle"><p class="dom-l">Chapitre 5 <span>La matière, les mouvements et les signaux</span></p><h1>Atomes, molécules, transformations chimiques</h1></div></div></header>
+  <div class="cgrid">
+    <aside class="side"><div class="side-in"><p class="side-t">Dans ce cours</p><nav class="toc" data-toc aria-label="Sections du cours">
+      <a href="#x-jury">Le concours</a><a href="#x-atome">Atomes et ions</a><a href="#x-mol">Molécules et formules</a><a href="#x-transfo">Transformation chimique</a><a href="#x-eq">L'équation de réaction</a><a href="#x-classe">Côté classe</a><a href="#x-exo">Exercice</a><a href="#x-quiz">Quiz</a>
+    </nav><div class="docs"><a href="pdf/recap_chimie.pdf" target="_blank" rel="noopener">Fiche récap <small>PDF, 1 page</small></a><a href="pdf/annales_chimie.pdf" target="_blank" rel="noopener">Annales corrigées <small>PDF, 24 pages</small></a></div></div></aside>
+  <div class="cbody">
+
+    <h2 id="x-jury">Ce que le concours attend</h2>
+    <div class="box jury"><b>Les questions qui reviennent</b>
+      <ul>
+        <li>Donner la <strong>composition atomique</strong> d'une molécule (CO₂, C₆H₁₂O₆).</li>
+        <li><strong>Justifier</strong> qu'une transformation est chimique.</li>
+        <li><strong>Vérifier ou ajuster</strong> une équation en comptant les atomes.</li>
+      </ul>
+      Les erreurs qui coûtent des points : appeler la dissolution une transformation chimique, et changer un indice pour ajuster une équation.
+    </div>
+
+    <h2 id="x-atome">Atomes et ions</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Toute la matière est faite d'<strong>atomes</strong>, minuscules briques dont il existe environ 118 sortes, les <strong>éléments chimiques</strong>. Chacun a un symbole : H (hydrogène), C (carbone), N (azote), O (oxygène), Na (sodium)…
+    </div>
+    <figure class="fig"><svg viewBox="0 0 560 200" role="img" aria-label="Schéma d'un atome : un noyau de protons et de neutrons, des électrons autour">
+<g fill="none" stroke="var(--line)" stroke-width="2"><circle cx="110" cy="100" r="48"/><circle cx="110" cy="100" r="82"/></g>
+<g><circle cx="104" cy="94" r="9" fill="var(--coral)"/><circle cx="118" cy="98" r="9" fill="var(--blue)"/><circle cx="106" cy="110" r="9" fill="var(--blue)"/><circle cx="120" cy="112" r="9" fill="var(--coral)"/><circle cx="96" cy="104" r="9" fill="var(--coral)"/><circle cx="112" cy="84" r="9" fill="var(--blue)"/></g>
+<g fill="var(--ochre)"><circle cx="158" cy="100" r="6"/><circle cx="62" cy="100" r="6"/><circle cx="110" cy="18" r="6"/><circle cx="110" cy="182" r="6"/><circle cx="168" cy="42" r="6"/><circle cx="52" cy="158" r="6"/></g>
+<g font-family="Inter,system-ui,sans-serif" font-size="15">
+<text x="230" y="70" fill="var(--coral)" font-weight="600">protons (+)</text><text x="330" y="70" fill="var(--ink)">dans le noyau</text>
+<text x="230" y="100" fill="var(--blue)" font-weight="600">neutrons</text><text x="330" y="100" fill="var(--ink)">dans le noyau, sans charge</text>
+<text x="230" y="130" fill="var(--ochre)" font-weight="600">électrons (−)</text><text x="330" y="130" fill="var(--ink)">autour du noyau</text>
+</g></svg><figcaption>Un atome (ici simplifié) : autant d'électrons que de protons, il est donc neutre.</figcaption></figure>
+    <div class="box def"><b>Petites définitions</b>
+      <ul>
+        <li><strong>Numéro atomique Z</strong> : le nombre de protons. Il identifie l'élément (oxygène : Z = 8).</li>
+        <li><strong>Nombre de masse A</strong> : protons + neutrons. Neutrons = A − Z.</li>
+        <li><strong>Ion</strong> : un atome qui a <strong>gagné</strong> des électrons (ion négatif, O²⁻) ou en a <strong>perdu</strong> (ion positif, Na⁺). Le noyau ne change pas.</li>
+      </ul>
+      Exemple du sujet 2025 : l'oxygène (A = 16, Z = 8) a 8 protons, 8 électrons et 8 neutrons ; l'ion O²⁻ a 10 électrons.
+    </div>
+
+    <h2 id="x-mol">Molécules et formules</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Une <strong>molécule</strong> est un groupe d'atomes liés entre eux. Sa formule dit quels atomes et combien : le <strong>chiffre en indice</strong>, en bas à droite, compte les atomes ; sans chiffre, il y en a un.
+    </div>
+    <div class="tb"><table>
+      <thead><tr><th>Formule</th><th>Nom</th><th>Composition</th></tr></thead>
+      <tbody>
+        <tr><td>H₂O</td><td>eau</td><td>2 hydrogène, 1 oxygène</td></tr>
+        <tr><td>O₂</td><td>dioxygène</td><td>2 oxygène</td></tr>
+        <tr><td>CO₂</td><td>dioxyde de carbone</td><td>1 carbone, 2 oxygène</td></tr>
+        <tr><td>CH₄</td><td>méthane</td><td>1 carbone, 4 hydrogène</td></tr>
+        <tr><td>C₆H₁₂O₆</td><td>glucose</td><td>6 carbone, 12 hydrogène, 6 oxygène</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box piege"><b>Piège : « oxygène » ou « dioxygène » ?</b>
+      L'<strong>oxygène</strong> (O) est l'atome ; le <strong>dioxygène</strong> (O₂) est la molécule que l'on respire. Au concours, écrivez « dioxygène » pour le gaz.
+    </div>
+
+    <div class="afaire"><b>À vous : 5 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2025, groupement 1 · questions 11 et 12</span> Protons, neutrons, électrons de l'atome d'oxygène, puis de l'ion O²⁻. <a href="pdf/annales_chimie.pdf#page=13" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=14" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(4 autres)</span></summary><ul><li><span class="ref">CRPE 2024, groupement 3 · question 4</span> Composition atomique du glucose C₆H₁₂O₆. <a href="pdf/annales_chimie.pdf#page=11" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=12" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 2 · question 8</span> Composition atomique du glucose, nom et nombre de chaque atome. <a href="pdf/annales_chimie.pdf#page=23" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=24" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2024, groupement 2 · question 9</span> Les trois éléments communs à l'aspartame et au saccharose. <a href="pdf/annales_chimie.pdf#page=9" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=10" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 3 · question 17</span> Composition atomique du dioxyde de carbone. <a href="pdf/annales_chimie.pdf#page=17" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=18" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="x-transfo">Transformation chimique</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Faire fondre du beurre, c'est toujours du beurre. Faire griller du pain, c'est autre chose : le pain noirci ne redevient pas du pain. Dans le premier cas, la transformation est <strong>physique</strong> ; dans le second, elle est <strong>chimique</strong>.
+    </div>
+    <div class="tb"><table>
+      <thead><tr><th></th><th>Ce qui se passe</th><th>Exemples</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Physique</strong></td><td>les espèces <strong>restent les mêmes</strong></td><td>changement d'état, dissolution, mélange</td></tr>
+        <tr><td><strong>Chimique</strong></td><td>des <strong>réactifs disparaissent</strong>, de <strong>nouveaux produits</strong> apparaissent</td><td>combustion, rouille, cuisson, respiration, photosynthèse</td></tr>
+      </tbody>
+    </table></div>
+    <p>On reconnaît une transformation chimique à un <strong>gaz</strong> qui se dégage, un changement de <strong>couleur</strong>, un dégagement de <strong>chaleur ou de lumière</strong>, ou un solide qui apparaît.</p>
+    <div class="box retenir"><b>La phrase de justification</b>
+      « C'est une transformation chimique car des espèces disparaissent (les réactifs : …) et de nouvelles espèces apparaissent (les produits : …). »
+    </div>
+
+    <div class="afaire"><b>À vous : 5 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2024, groupement 3 · question 3</span> Pourquoi la combustion du glucose est une transformation chimique. <a href="pdf/annales_chimie.pdf#page=11" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=12" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(4 autres)</span></summary><ul><li><span class="ref">CRPE 2026, groupement 2 · question 7</span> Pourquoi la photosynthèse est une transformation chimique. <a href="pdf/annales_chimie.pdf#page=23" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=24" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2023, groupement 1 · question 22</span> Un mélange produit du CO₂ : transformation physique ou chimique ? <a href="pdf/annales_chimie.pdf#page=6" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=8" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2022, groupement 2 · question 14</span> Différence entre transformation chimique et physique, un exemple de chaque. <a href="pdf/annales_chimie.pdf#page=2" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=3" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 1 · question 6</span> Gaz consommé et gaz rejeté par la respiration. <a href="pdf/annales_chimie.pdf#page=19" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=21" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="x-eq">L'équation de réaction</h2>
+    <p>Elle s'écrit <strong>réactifs → produits</strong>. Exemple, la respiration : C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O.</p>
+    <div class="box def"><b>Coefficient et indice</b>
+      <ul>
+        <li>L'<strong>indice</strong> (en bas) fait partie de la formule : on n'y touche jamais.</li>
+        <li>Le <strong>coefficient</strong> (devant) dit combien de molécules : 6 O₂, c'est 6 molécules, donc 12 atomes d'oxygène.</li>
+      </ul>
+    </div>
+    <div class="box retenir"><b>Rien ne se perd, rien ne se crée</b>
+      Les <strong>atomes se conservent</strong> : ils se réorganisent. Une équation est <strong>ajustée</strong> quand chaque sorte d'atome est en même nombre des deux côtés. Comme les atomes se conservent, la <strong>masse se conserve</strong> aussi.
+    </div>
+    <h3>Méthode : vérifier une équation</h3>
+    <div class="tb"><table>
+      <thead><tr><th>Atome</th><th>À gauche : C₆H₁₂O₆ + 6 O₂</th><th>À droite : 6 CO₂ + 6 H₂O</th></tr></thead>
+      <tbody>
+        <tr><td>C</td><td>6</td><td>6 × 1 = 6</td></tr>
+        <tr><td>H</td><td>12</td><td>6 × 2 = 12</td></tr>
+        <tr><td>O</td><td>6 + 6 × 2 = 18</td><td>6 × 2 + 6 × 1 = 18</td></tr>
+      </tbody>
+    </table></div>
+    <p>Pour <strong>ajuster</strong>, on change les coefficients un par un, en commençant par l'atome présent dans le moins de molécules. Exemple : C₆H₁₂O₆ → 2 C₂H₆O + 2 CO₂ (sujet 2023).</p>
+
+    <div class="afaire"><b>À vous : 6 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2024, groupement 3 · question 5</span> Montrer que l'équation de combustion du glucose est ajustée. <a href="pdf/annales_chimie.pdf#page=11" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=12" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(5 autres)</span></summary><ul><li><span class="ref">CRPE 2026, groupement 1 · question 7</span> Vérifier que l'équation de la respiration est ajustée. <a href="pdf/annales_chimie.pdf#page=20" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=21" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 2 · question 9</span> Justifier que l'équation de la photosynthèse est ajustée. <a href="pdf/annales_chimie.pdf#page=23" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=24" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2023, groupement 1 · question 21</span> Ajuster l'équation de la fermentation du sucre. <a href="pdf/annales_chimie.pdf#page=6" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=8" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2022, groupement 3 · question 18</span> Choisir la bonne équation pour la production de dioxygène sur Mars. <a href="pdf/annales_chimie.pdf#page=4" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=5" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 3 · question 18</span> Parmi trois équations, trouver celle qui respecte la conservation des atomes. <a href="pdf/annales_chimie.pdf#page=17" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=18" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="x-classe">Côté classe</h2>
+    <p>Au cycle 3, les élèves réalisent des mélanges où se produit une transformation chimique, repérée par un changement de couleur ou la production d'un gaz ; les équations viennent au collège.</p>
+    <ul>
+      <li><strong>Vinaigre et bicarbonate</strong> dans une bouteille coiffée d'un ballon : le ballon gonfle.</li>
+      <li><strong>Sucre, eau et levure</strong> : même résultat, plus lent.</li>
+      <li><strong>Vinaigre sur du calcaire</strong> (craie, coquille) : des bulles, la coquille s'abîme.</li>
+      <li>Toujours un <strong>témoin</strong> (sans levure, dans l'eau) ; des <strong>lunettes</strong> ; on ne goûte pas.</li>
+    </ul>
+
+    <div class="afaire"><b>À vous : 3 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2023, groupement 1 · questions 23 et 24</span> La bouteille et le ballon qui gonfle : décrire, expliquer, ajouter un témoin. <a href="pdf/annales_chimie.pdf#page=7" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=8" target="_blank" rel="noopener">Corrigé</a></li></ul><details><summary>Voir plus <span>(2 autres)</span></summary><ul><li><span class="ref">CRPE 2025, groupement 2 · question 17</span> Coquille dans le vinaigre et dans l'eau : pourquoi deux expériences en même temps ? <a href="pdf/annales_chimie.pdf#page=15" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=16" target="_blank" rel="noopener">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 2 · question 16</span> Deux consignes de protection pour une expérience avec du vinaigre. <a href="pdf/annales_chimie.pdf#page=15" target="_blank" rel="noopener">Sujet</a> · <a href="pdf/annales_chimie.pdf#page=16" target="_blank" rel="noopener">Corrigé</a></li></ul></details></div>
+
+    <h2 id="x-exo">Exercice facile</h2>
+    <div class="exo">
+      <h3>Répondez en justifiant</h3>
+      <ol>
+        <li>Combien d'atomes en tout dans une molécule de méthane CH₄ ?</li>
+        <li>Le beurre qui fond dans la poêle : transformation physique ou chimique ?</li>
+        <li>Ajustez : CH₄ + … O₂ → CO₂ + … H₂O</li>
+        <li>On fait brûler 16 g de méthane avec 64 g de dioxygène. Quelle est la masse totale des produits ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="rep">
+        <ol>
+          <li><strong>5 atomes</strong> : 1 carbone et 4 hydrogène.</li>
+          <li><strong>Physique</strong> : c'est un changement d'état, le beurre reste du beurre.</li>
+          <li><strong>CH₄ + 2 O₂ → CO₂ + 2 H₂O</strong> : C 1 = 1 ; H 4 = 2 × 2 ; O 2 × 2 = 2 + 2.</li>
+          <li><strong>80 g</strong> : la masse se conserve, 16 + 64 = 80 g.</li>
+        </ol>
+      </div></details>
+    </div>
+
+    <h2 id="x-quiz">Quiz : avez-vous compris ?</h2>
+    <p>Cliquez sur une réponse : la correction s'affiche aussitôt. Les six premières questions demandent si la transformation est physique ou chimique.</p>
+    <div class="quiz" data-quiz>
+      <ol class="qz-list"><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">1.</span> Le sucre se dissout dans le thé.</p><div class="qz-opts"><button type="button" data-i="0">Transformation physique</button><button type="button" data-i="1">Transformation chimique</button></div><p class="qz-exp" hidden></p><template>C&#x27;est toujours du sucre, seulement dispersé dans l&#x27;eau : on peut le récupérer en faisant évaporer l&#x27;eau. Aucune nouvelle espèce n&#x27;apparaît.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">2.</span> Un clou laissé dehors se couvre de rouille.</p><div class="qz-opts"><button type="button" data-i="0">Transformation physique</button><button type="button" data-i="1">Transformation chimique</button></div><p class="qz-exp" hidden></p><template>Le fer réagit avec le dioxygène et l&#x27;eau : une nouvelle espèce, la rouille, apparaît.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">3.</span> Un glaçon fond dans un verre.</p><div class="qz-opts"><button type="button" data-i="0">Transformation physique</button><button type="button" data-i="1">Transformation chimique</button></div><p class="qz-exp" hidden></p><template>C&#x27;est un changement d&#x27;état : l&#x27;eau passe de l&#x27;état solide à l&#x27;état liquide, mais reste de l&#x27;eau.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">4.</span> Une pâte à gâteau cuit au four.</p><div class="qz-opts"><button type="button" data-i="0">Transformation physique</button><button type="button" data-i="1">Transformation chimique</button></div><p class="qz-exp" hidden></p><template>La cuisson forme de nouvelles espèces (couleur, odeur, goût changent) et on ne peut pas revenir en arrière.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">5.</span> Du vinaigre versé sur du bicarbonate fait des bulles.</p><div class="qz-opts"><button type="button" data-i="0">Transformation physique</button><button type="button" data-i="1">Transformation chimique</button></div><p class="qz-exp" hidden></p><template>Les bulles sont un gaz nouveau, le dioxyde de carbone, qui n&#x27;existait pas dans les réactifs.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">6.</span> L&#x27;eau bout dans la casserole.</p><div class="qz-opts"><button type="button" data-i="0">Transformation physique</button><button type="button" data-i="1">Transformation chimique</button></div><p class="qz-exp" hidden></p><template>Les bulles sont de la vapeur d&#x27;eau : c&#x27;est toujours de l&#x27;eau, qui change d&#x27;état. Attention, toutes les bulles ne signalent pas une transformation chimique.</template></li><li class="qz" data-ok="2"><p class="qz-q"><span class="qz-n">7.</span> Combien d&#x27;atomes d&#x27;oxygène y a-t-il dans 3 CO₂ ?</p><div class="qz-opts"><button type="button" data-i="0">2</button><button type="button" data-i="1">3</button><button type="button" data-i="2">6</button></div><p class="qz-exp" hidden></p><template>Une molécule de CO₂ contient 2 atomes d&#x27;oxygène ; le coefficient 3 multiplie toute la molécule : 3 × 2 = 6.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">8.</span> Le carbone a pour numéro atomique Z = 6. Combien d&#x27;électrons a un atome de carbone ?</p><div class="qz-opts"><button type="button" data-i="0">6</button><button type="button" data-i="1">12</button><button type="button" data-i="2">3</button></div><p class="qz-exp" hidden></p><template>Z est le nombre de protons. L&#x27;atome est neutre : il a autant d&#x27;électrons que de protons, soit 6.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">9.</span> L&#x27;ion sodium s&#x27;écrit Na⁺. Par rapport à l&#x27;atome de sodium, il a…</p><div class="qz-opts"><button type="button" data-i="0">perdu un électron</button><button type="button" data-i="1">gagné un électron</button><button type="button" data-i="2">gagné un proton</button></div><p class="qz-exp" hidden></p><template>Le signe + indique une charge positive en plus : l&#x27;atome a perdu un électron. Le noyau, lui, ne change pas.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">10.</span> Quelle équation est ajustée ?</p><div class="qz-opts"><button type="button" data-i="0">H₂ + O₂ → H₂O</button><button type="button" data-i="1">2 H₂ + O₂ → 2 H₂O</button><button type="button" data-i="2">H₂ + O → H₂O</button></div><p class="qz-exp" hidden></p><template>À gauche : 4 H et 2 O ; à droite : 2 × 2 = 4 H et 2 O. La troisième proposition est ajustée, mais elle utilise un atome O isolé au lieu de la molécule de dioxygène O₂.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">11.</span> Pendant une transformation chimique, la masse totale…</p><div class="qz-opts"><button type="button" data-i="0">se conserve</button><button type="button" data-i="1">diminue</button><button type="button" data-i="2">augmente</button></div><p class="qz-exp" hidden></p><template>Les atomes ne disparaissent pas, ils se réorganisent : la masse des produits est égale à celle des réactifs. Si un gaz s&#x27;échappe, la balance semble indiquer une perte, d&#x27;où l&#x27;intérêt d&#x27;un récipient fermé.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">12.</span> Dans la photosynthèse, 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, quels sont les réactifs ?</p><div class="qz-opts"><button type="button" data-i="0">Le dioxyde de carbone et l&#x27;eau</button><button type="button" data-i="1">Le glucose et le dioxygène</button><button type="button" data-i="2">La lumière seulement</button></div><p class="qz-exp" hidden></p><template>Les réactifs sont à gauche de la flèche, les produits à droite. La lumière fournit l&#x27;énergie, mais ce n&#x27;est pas une espèce chimique.</template></li></ol>
+      <div class="qz-bilan" aria-live="polite"><span class="qz-score">0 / 12</span><span class="qz-msg">Répondez aux 12 questions.</span><button type="button" class="qz-reset">Recommencer</button></div>
+    </div>
+
+    <div class="lire"><button type="button" data-lire="chimie" aria-pressed="false">Marquer ce cours comme lu</button></div>
+    <div class="suite"><a href="#chaleur">← Chapitre 4 : chaleur</a><a href="#protocoles">Chapitre 18 : protocoles →</a></div>
   </div>
   </div>
 </article>
@@ -1213,14 +1357,14 @@ a.ch:focus-visible{outline:2px solid var(--c);outline-offset:2px}
     </div>
 
     <div class="lire"><button type="button" data-lire="protocoles" aria-pressed="false">Marquer ce cours comme lu</button></div>
-    <div class="suite"><a href="#chaleur">← Chapitre 4 : chaleur</a><a href="#">Tous les chapitres →</a></div>
+    <div class="suite"><a href="#chimie">← Chapitre 5 : chimie</a><a href="#">Tous les chapitres →</a></div>
   </div>
   </div>
 </article>
 
 <script>
 {
-  const pages = ['matiere','energie','circuits','chaleur','protocoles'];
+  const pages = ['matiere','energie','circuits','chaleur','chimie','protocoles'];
   const accueil = document.getElementById('accueil');
   const KEY = 'crpe-sciences-lus';
   let lus = {};
@@ -1286,7 +1430,7 @@ a.ch:focus-visible{outline:2px solid var(--c);outline-offset:2px}
       if (faits < total) { msg.textContent = (total - faits) + ' question' + (total - faits > 1 ? 's' : '') + ' restante' + (total - faits > 1 ? 's' : '') + '.'; return; }
       msg.textContent = bons === total ? 'Parfait : le cours est acquis.' :
         bons >= total * 0.7 ? 'Bien : relisez les corrections des questions ratées.' :
-        'Relisez la partie « Les trois modes de transfert », puis recommencez.';
+        'Relisez le cours, puis recommencez.';
     }
     items.forEach(li => {
       const ok = +li.dataset.ok, exp = li.querySelector('.qz-exp'), txt = li.querySelector('template').innerHTML;
