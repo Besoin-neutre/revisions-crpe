@@ -79,7 +79,7 @@ a.ch:hover,a.ch:focus-visible{border-color:var(--c);transform:translateY(-2px);o
       <p>Un cours par chapitre, une fiche récap à imprimer et toutes les questions du concours de 2022 à 2026, corrigées.</p>
     </div>
     <div class="prog" aria-live="polite">
-      <div class="n"><span id="nLus">0</span> / 8</div>
+      <div class="n"><span id="nLus">0</span> / 9</div>
       <div class="bar"><i id="barLus" style="width:0%"></i></div>
       <small>cours lus</small>
     </div>
@@ -103,7 +103,7 @@ a.ch:hover,a.ch:focus-visible{border-color:var(--c);transform:translateY(-2px);o
       <div class="dom" style="--c:var(--green)">
         <h2>Les êtres vivants dans leur environnement</h2>
         <a class="ch" href="#vivant" data-id="vivant"><h3>9. Classer le vivant, biodiversité, évolution</h3><p>Groupes emboîtés, attributs, clés de détermination, sélection.</p><div class="tag"><span class="ok">Cours en ligne</span><span>au moins 8 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
-        <div class="ch off"><h3>10. Reproduction et développement</h3><p>Plantes à fleurs, animaux, cycles de vie.</p><div class="tag"><span>Bientôt</span></div></div>
+        <a class="ch" href="#repro" data-id="repro"><h3>10. Reproduction et développement</h3><p>Fécondation, œuf, métamorphose, cycles de vie, pollinisation.</p><div class="tag"><span class="ok">Cours en ligne</span><span>au moins 4 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
         <div class="ch off"><h3>11. Les écosystèmes</h3><p>Réseaux alimentaires, milieux, impact humain.</p><div class="tag"><span>Bientôt</span></div></div>
         <a class="ch" href="#terre" data-id="terre"><h3>12. La Terre, une planète active</h3><p>Volcans, magma et lave, éruptions, séismes, risques.</p><div class="tag"><span class="ok">Cours en ligne</span><span>1 sujet sur 18</span><span class="lu">✓ lu</span></div></a>
       </div>
@@ -1414,7 +1414,178 @@ body.lecture .top .back{visibility:visible}
     </div>
 
     <div class="lire"><button type="button" data-lire="vivant" aria-pressed="false">Marquer ce cours comme lu</button></div>
-    <div class="suite"><a href="#chimie">← Chapitre 5 : chimie</a><a href="#terre">Chapitre 12 : la Terre, planète active →</a></div>
+    <div class="suite"><a href="#chimie">← Chapitre 5 : chimie</a><a href="#repro">Chapitre 10 : reproduction →</a></div>
+  </div>
+  </div>
+</article>
+<article class="cours-page" id="p-repro" style="--c:var(--green)">
+  <header class="chead"><div class="cgrid"><div></div><div class="ctitle"><p class="dom-l">Chapitre 10 <span>Les êtres vivants dans leur environnement</span></p><h1>Reproduction et développement</h1></div></div></header>
+  <div class="cgrid">
+    <aside class="side"><div class="side-in"><p class="side-t">Dans ce cours</p><nav class="toc" data-toc aria-label="Sections du cours">
+      <a href="#r-jury">Le concours</a><a href="#r-vie">Naître, grandir</a><a href="#r-sexuee">Reproduction sexuée</a><a href="#r-dev">Cycles de vie</a><a href="#r-plantes">Plantes à fleurs</a><a href="#r-classe">Côté classe</a><a href="#r-exo">Exercice</a><a href="#r-quiz">Quiz</a>
+    </nav><div class="docs"><a href="#lire-recap-repro">Fiche récap <small>PDF, 1 page</small></a><a href="#lire-annales-repro">Annales corrigées <small>PDF, 12 pages</small></a></div></div></aside>
+  <div class="cbody">
+
+    <h2 id="r-jury">Ce que le concours attend</h2>
+    <div class="box jury"><b>Surtout des questions de classe</b>
+      Quatre sujets en parlent, souvent avec des productions d'élèves (dessins d'un œuf, cycle de vie). Les questions qui reviennent :
+      <ul>
+        <li><strong>Légender</strong> un schéma (accouplement, œuf) avec le vocabulaire exact.</li>
+        <li>Expliquer la <strong>métamorphose</strong> et <strong>représenter un cycle de vie</strong>.</li>
+        <li>Analyser des <strong>conceptions d'élèves</strong> et proposer une activité (pollinisation, élevage).</li>
+      </ul>
+      Les erreurs qui coûtent des points : confondre accouplement et fécondation, et croire que tout œuf contient un poussin.
+    </div>
+
+    <h2 id="r-vie">Naître, grandir, se reproduire</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Tout être vivant passe par les mêmes étapes : <strong>naissance</strong>, <strong>croissance</strong>, <strong>capacité à se reproduire</strong>, <strong>vieillissement</strong>, <strong>mort</strong>. La reproduction permet à l'espèce de continuer alors que chaque individu meurt.
+    </div>
+    <div class="box def"><b>Petites définitions</b>
+      <ul>
+        <li><strong>Croissance</strong> : on devient plus grand et plus lourd.</li>
+        <li><strong>Développement</strong> : on change de forme et d'organisation, de l'œuf à l'adulte.</li>
+        <li><strong>Puberté</strong> : vers 10–14 ans, le corps change (poils, seins et règles, voix, production de spermatozoïdes) et devient capable de se reproduire. C'est au programme du cycle 3.</li>
+      </ul>
+    </div>
+
+    <h2 id="r-sexuee">La reproduction sexuée</h2>
+    <p>Il faut deux parents. Le mâle produit des <strong>spermatozoïdes</strong> dans ses <strong>testicules</strong>, la femelle des <strong>ovules</strong> dans ses <strong>ovaires</strong>.</p>
+    <div class="box retenir"><b>Accouplement ≠ fécondation</b>
+      L'<strong>accouplement</strong> rapproche le mâle et la femelle. La <strong>fécondation</strong>, c'est l'union d'un spermatozoïde et d'un ovule : elle forme une <strong>cellule-œuf</strong>, qui se divise et devient un embryon.
+    </div>
+    <div class="tb"><table>
+      <thead><tr><th></th><th>Ce qui se passe</th><th>Exemples</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fécondation interne</strong></td><td>dans le corps de la femelle</td><td>poule, humain, escargot</td></tr>
+        <tr><td><strong>Fécondation externe</strong></td><td>dans l'eau, hors du corps</td><td>grenouille, la plupart des poissons</td></tr>
+        <tr><td><strong>Ovipare</strong></td><td>pond des œufs ; l'embryon vit sur les réserves de l'œuf</td><td>poule, grenouille, insectes</td></tr>
+        <tr><td><strong>Vivipare</strong></td><td>l'embryon se développe dans la mère, nourri par le placenta</td><td>chat, humain, baleine</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box vie"><b>L'œuf de poule</b>
+      Coquille, membranes, <strong>blanc</strong> (eau et protéines), <strong>jaune</strong> (les réserves de l'embryon), chalazes qui maintiennent le jaune, chambre à air, et sur le jaune une petite tache : le <strong>disque germinatif</strong>. Si l'œuf est fécondé et couvé 21 jours, l'embryon s'y développe en poussin.
+    </div>
+    <div class="box piege"><b>Piège : l'œuf du commerce</b>
+      Il ne contient pas de poussin et n'en donnera jamais : les poules pondeuses vivent sans coq, leurs œufs ne sont <strong>pas fécondés</strong>. Et il n'y a pas de « cordon » entre la poule et son œuf : c'est une idée venue des mammifères.
+    </div>
+
+    <div class="afaire"><b>À vous : 2 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2025, groupement 3 · question 10</span> Légender l'accouplement d'une poule et d'un coq : testicules, ovaire, fécondation, cellule-œuf. <a href="#lire-annales-repro-8">Sujet</a> · <a href="#lire-annales-repro-9">Corrigé</a></li></ul><details><summary>Voir plus <span>(1 autre)</span></summary><ul><li><span class="ref">CRPE 2025, groupement 3 · question 9</span> Identifier le disque germinatif d'un œuf fécondé. <a href="#lire-annales-repro-7">Sujet</a> · <a href="#lire-annales-repro-9">Corrigé</a></li></ul></details></div>
+
+    <h2 id="r-dev">Développement et cycles de vie</h2>
+    <div class="tb"><table>
+      <thead><tr><th>Type</th><th>Étapes</th><th>Exemples</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Direct</strong></td><td>le petit ressemble à l'adulte et grandit</td><td>poule, chat, humain, escargot</td></tr>
+        <tr><td><strong>Métamorphose complète</strong></td><td>œuf → <strong>larve</strong> → <strong>nymphe</strong> → adulte</td><td>papillon (chenille, chrysalide), moustique, chironome, coccinelle</td></tr>
+        <tr><td><strong>Métamorphose incomplète</strong></td><td>des larves qui ressemblent déjà à l'adulte, par mues successives</td><td>criquet, libellule</td></tr>
+        <tr><td><strong>Amphibiens</strong></td><td>œuf → têtard (branchies, nageoire) → adulte (poumons, 4 pattes)</td><td>grenouille</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box def"><b>Petites définitions</b>
+      <ul>
+        <li><strong>Métamorphose</strong> : changement important de forme et de mode de vie entre la larve et l'adulte (la larve de moustique vit dans l'eau, l'adulte vole).</li>
+        <li><strong>Nymphe</strong> : le stade immobile pendant lequel se fait la transformation (la chrysalide du papillon).</li>
+        <li><strong>Mue</strong> : l'animal quitte son enveloppe rigide pour pouvoir grandir. L'enveloppe vide s'appelle l'<strong>exuvie</strong>.</li>
+      </ul>
+    </div>
+    <h3>Représenter un cycle de vie</h3>
+    <p>Le cycle dessiné en <strong>cercle fermé</strong> est pratique mais trompeur : l'élève peut croire que le papillon redevient un œuf. Il n'y montre ni le mâle et la femelle, ni la ponte, ni la mort de l'adulte.</p>
+    <figure class="fig"><svg viewBox="0 0 680 165" role="img" aria-label="Cycle de vie du moustique sur deux générations, en frise">
+<g font-family="Inter,system-ui,sans-serif" font-size="14" fill="var(--ink)">
+<g fill="none" stroke="var(--line)" stroke-width="2"><path d="M70 50 H96 M172 50 H198 M284 50 H310 M424 40 L454 28 M424 60 L454 72 M540 28 C580 28 580 50 600 50 M540 72 C580 72 580 50 600 50"/></g>
+<text x="20" y="55">œufs</text><text x="104" y="55">larve</text><text x="206" y="55">nymphe</text>
+<text x="318" y="55" font-weight="600">adultes</text>
+<text x="460" y="32">mâle</text><text x="460" y="78">femelle</text>
+<text x="606" y="55" font-weight="600" fill="var(--blue)">ponte</text>
+<text x="104" y="78" fill="var(--mute)" font-size="13">dans l'eau</text><text x="206" y="78" fill="var(--mute)" font-size="13">métamorphose</text>
+<text x="318" y="96" fill="var(--mute)" font-size="13">accouplement, puis mort des adultes</text>
+<path d="M630 64 C640 152 60 152 40 70" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="236" y="158" fill="var(--blue)">de nouveaux œufs : une nouvelle génération</text>
+</g></svg><figcaption>Une frise sur deux générations évite l'idée que « le même moustique redevient un œuf ».</figcaption></figure>
+
+    <div class="afaire"><b>À vous : 3 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2023, groupement 1 · question 7</span> Quelle étape du cycle du moustique tigre est la métamorphose ? <a href="#lire-annales-repro-4">Sujet</a> · <a href="#lire-annales-repro-5">Corrigé</a></li></ul><details><summary>Voir plus <span>(2 autres)</span></summary><ul><li><span class="ref">CRPE 2023, groupement 1 · question 8</span> Pourquoi un cycle en cercle fermé gêne les élèves ; proposer une autre représentation. <a href="#lire-annales-repro-4">Sujet</a> · <a href="#lire-annales-repro-5">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 1 · question 9</span> Une mise en situation et une question pour étudier le cycle du chironome. <a href="#lire-annales-repro-11">Sujet</a> · <a href="#lire-annales-repro-12">Corrigé</a></li></ul></details></div>
+
+    <h2 id="r-plantes">Les plantes à fleurs</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Une plante à fleurs suit elle aussi un cycle : <strong>graine → germination → plante → fleur → fruit</strong> qui contient de nouvelles graines. La fleur est l'organe de la reproduction sexuée.
+    </div>
+    <figure class="fig"><svg viewBox="0 0 620 260" role="img" aria-label="Coupe d'une fleur : pétales, sépales, étamines qui portent le pollen, pistil qui contient les ovules">
+<g fill="none" stroke-width="2">
+<path d="M200 240 V170" stroke="var(--green)"/>
+<path d="M200 172 C150 170 120 120 130 70 C160 90 180 120 196 160" fill="var(--coral)" fill-opacity=".18" stroke="var(--coral)"/>
+<path d="M200 172 C250 170 280 120 270 70 C240 90 220 120 204 160" fill="var(--coral)" fill-opacity=".18" stroke="var(--coral)"/>
+<path d="M196 176 C170 190 150 188 140 178 M204 176 C230 190 250 188 260 178" stroke="var(--green)"/>
+<path d="M200 168 C184 160 184 130 194 112 L194 96 L206 96 L206 112 C216 130 216 160 200 168 Z" fill="var(--blue)" fill-opacity=".12" stroke="var(--blue)"/>
+<path d="M176 160 L160 100 M224 160 L240 100" stroke="var(--ochre)"/>
+</g>
+<g fill="var(--ochre)"><ellipse cx="160" cy="96" rx="7" ry="11"/><ellipse cx="240" cy="96" rx="7" ry="11"/></g>
+<g fill="var(--blue)"><circle cx="196" cy="150" r="4"/><circle cx="204" cy="142" r="4"/><circle cx="198" cy="133" r="4"/></g>
+<g stroke="var(--mute)" stroke-width="1"><path d="M272 72 H360 M247 96 H360 M210 146 H360 M252 184 H360"/></g>
+<g font-family="Inter,system-ui,sans-serif" font-size="14" fill="var(--ink)">
+<text x="368" y="77"><tspan font-weight="600" fill="var(--coral)">pétale</tspan> : attire les insectes</text>
+<text x="368" y="101"><tspan font-weight="600" fill="var(--ochre)">anthère</tspan> : produit le pollen</text>
+<text x="368" y="119" fill="var(--mute)" font-size="13">étamine = anthère + filet (organe mâle)</text>
+<text x="368" y="151"><tspan font-weight="600" fill="var(--blue)">pistil</tspan> : contient les ovules</text>
+<text x="368" y="169" fill="var(--mute)" font-size="13">(organe femelle)</text>
+<text x="368" y="189">sépale</text>
+</g>
+</svg><figcaption>Après la pollinisation et la fécondation, les ovules deviennent les <strong>graines</strong> et le pistil devient le <strong>fruit</strong>.</figcaption></figure>
+    <ul>
+      <li><strong>Pollinisation</strong> : le pollen est transporté des étamines jusqu'au pistil, par les <strong>insectes</strong> (attirés par le nectar, ils repartent couverts de pollen) ou par le <strong>vent</strong>.</li>
+      <li><strong>Fécondation</strong> : le pollen féconde les ovules. Ensuite l'<strong>ovule devient la graine</strong> et le <strong>pistil devient le fruit</strong>.</li>
+      <li><strong>Germination</strong> : la graine a besoin d'<strong>eau</strong>, de <strong>chaleur</strong> et d'<strong>air</strong>. Ni lumière ni terre au départ : elle vit sur ses réserves.</li>
+    </ul>
+    <div class="box retenir"><b>Reproduction asexuée</b>
+      Beaucoup de plantes se reproduisent aussi <strong>sans fécondation</strong>, à partir d'un seul parent : bouture, tubercule (pomme de terre), stolon (fraisier), bulbe. Les nouvelles plantes sont identiques au parent.
+    </div>
+    <div class="box piege"><b>Piège : le fruit du botaniste</b>
+      Pour le botaniste, un fruit est ce qui vient du pistil et contient les graines : la tomate, la courgette, le haricot vert sont des fruits.
+    </div>
+
+    <div class="afaire"><b>À vous : 2 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2022, groupement 3 · question 23</span> Une activité pour étudier le rôle des insectes dans la pollinisation. <a href="#lire-annales-repro-2">Sujet</a> · <a href="#lire-annales-repro-3">Corrigé</a></li></ul><details><summary>Voir plus <span>(1 autre)</span></summary><ul><li><span class="ref">CRPE 2022, groupement 3 · question 22</span> À quelle étape de la démarche correspondent les propositions des élèves ? <a href="#lire-annales-repro-2">Sujet</a> · <a href="#lire-annales-repro-3">Corrigé</a></li></ul></details></div>
+
+    <h2 id="r-classe">Côté classe</h2>
+    <ul>
+      <li><strong>Élevages</strong> : phasmes, escargots, papillons, têtards (en respectant la réglementation), larves de chironome ou de moustique. Observer et dessiner chaque jour, noter les dates.</li>
+      <li><strong>Semis et germination</strong> : des haricots sur du coton, en changeant <strong>un seul facteur</strong> (eau, chaleur, lumière) avec un <strong>témoin</strong>.</li>
+      <li><strong>Pollinisation</strong> : fleurs sous voile et fleurs libres sur un même arbre, puis compter les fruits.</li>
+      <li><strong>Conceptions initiales</strong> : « Dessine un œuf et son intérieur tel que tu l'imagines ». Les réponses fréquentes (un poussin déjà formé, un cordon) servent à lancer la question suivante.</li>
+    </ul>
+    <div class="box jury"><b>Levier, obstacle : comment répondre</b>
+      Un <strong>levier</strong> est une connaissance juste sur laquelle s'appuyer (« il y a du jaune et du blanc »). Un <strong>obstacle</strong> est une idée fausse et solide qui gêne l'apprentissage (« tous les œufs contiennent un poussin »). Citez la production d'élève précise à chaque fois.
+    </div>
+
+    <div class="afaire"><b>À vous : 2 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2025, groupement 3 · questions 6 et 7</span> « Dessine un œuf et son intérieur » : l'objectif, un levier et un obstacle. <a href="#lire-annales-repro-6">Sujet</a> · <a href="#lire-annales-repro-9">Corrigé</a></li></ul><details><summary>Voir plus <span>(1 autre)</span></summary><ul><li><span class="ref">CRPE 2025, groupement 3 · question 8</span> La question qui fait avancer la séquence après l'observation d'un œuf du commerce. <a href="#lire-annales-repro-7">Sujet</a> · <a href="#lire-annales-repro-9">Corrigé</a></li></ul></details></div>
+
+    <h2 id="r-exo">Exercice facile</h2>
+    <div class="exo">
+      <h3>Répondez en une phrase</h3>
+      <ol>
+        <li>Remettez dans l'ordre : fruit, germination, fleur, graine, pollinisation.</li>
+        <li>Chez le moustique, à quel stade a lieu la métamorphose ?</li>
+        <li>Un élève dit : « La coccinelle pond un œuf, qui redevient une coccinelle. Elle recommence toute sa vie. » Qu'est-ce qui est faux ?</li>
+        <li>On veut prouver qu'une graine de haricot n'a pas besoin de lumière pour germer. Quelle expérience ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="rep">
+        <ol>
+          <li><strong>Graine → germination → fleur → pollinisation → fruit</strong> (qui contient de nouvelles graines).</li>
+          <li>Au stade <strong>nymphe</strong>, entre la larve aquatique et l'adulte ailé.</li>
+          <li>Ce n'est pas la même coccinelle : il faut un mâle et une femelle, la femelle pond de nombreux œufs, chacun donne une <strong>nouvelle</strong> coccinelle, et les parents meurent.</li>
+          <li>Des haricots sur du coton humide, les uns à la lumière, les autres dans un placard, à la même température : les deux lots germent.</li>
+        </ol>
+      </div></details>
+    </div>
+
+    <h2 id="r-quiz">Quiz : avez-vous compris ?</h2>
+    <p>Cliquez sur une réponse : la correction s'affiche aussitôt. Les quatre premières questions demandent si l'animal est ovipare ou vivipare.</p>
+    <div class="quiz" data-quiz>
+      <ol class="qz-list"><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">1.</span> La poule</p><div class="qz-opts"><button type="button" data-i="0">Ovipare</button><button type="button" data-i="1">Vivipare</button></div><p class="qz-exp" hidden></p><template>Elle pond des œufs ; le poussin se développe hors de la mère, grâce aux réserves du jaune.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">2.</span> Le chat</p><div class="qz-opts"><button type="button" data-i="0">Ovipare</button><button type="button" data-i="1">Vivipare</button></div><p class="qz-exp" hidden></p><template>Les petits se développent dans le ventre de la mère, nourris par le placenta.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">3.</span> La grenouille</p><div class="qz-opts"><button type="button" data-i="0">Ovipare</button><button type="button" data-i="1">Vivipare</button></div><p class="qz-exp" hidden></p><template>Elle pond des œufs dans l&#x27;eau, et la fécondation est externe : le mâle dépose ses spermatozoïdes sur les œufs.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">4.</span> La baleine</p><div class="qz-opts"><button type="button" data-i="0">Ovipare</button><button type="button" data-i="1">Vivipare</button></div><p class="qz-exp" hidden></p><template>C&#x27;est un mammifère : elle porte son petit puis l&#x27;allaite, même si elle vit dans l&#x27;eau.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">5.</span> Un œuf acheté au supermarché peut-il donner un poussin ?</p><div class="qz-opts"><button type="button" data-i="0">Oui, si on le couve</button><button type="button" data-i="1">Non, il n&#x27;est pas fécondé</button><button type="button" data-i="2">Oui, s&#x27;il est bio</button></div><p class="qz-exp" hidden></p><template>Les poules pondeuses vivent sans coq : leurs œufs ne sont pas fécondés. Pas de fécondation, pas d&#x27;embryon.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">6.</span> La fécondation, c&#x27;est…</p><div class="qz-opts"><button type="button" data-i="0">l&#x27;accouplement</button><button type="button" data-i="1">l&#x27;union d&#x27;un spermatozoïde et d&#x27;un ovule</button><button type="button" data-i="2">la ponte</button></div><p class="qz-exp" hidden></p><template>L&#x27;accouplement rapproche les parents ; la fécondation est la rencontre des deux cellules reproductrices, qui forme la cellule-œuf.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">7.</span> Chez le papillon, la chenille est…</p><div class="qz-opts"><button type="button" data-i="0">un bébé papillon qui grandit</button><button type="button" data-i="1">la larve</button><button type="button" data-i="2">la nymphe</button></div><p class="qz-exp" hidden></p><template>La chenille est la larve ; elle devient chrysalide (la nymphe), puis papillon : c&#x27;est une métamorphose complète.</template></li><li class="qz" data-ok="2"><p class="qz-q"><span class="qz-n">8.</span> Quel animal ne fait pas de métamorphose ?</p><div class="qz-opts"><button type="button" data-i="0">La grenouille</button><button type="button" data-i="1">Le moustique</button><button type="button" data-i="2">L&#x27;escargot</button></div><p class="qz-exp" hidden></p><template>Le petit escargot ressemble déjà à l&#x27;adulte : il grandit. Le têtard et la larve de moustique, eux, changent complètement de forme.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">9.</span> Dans une fleur, le pollen est produit par…</p><div class="qz-opts"><button type="button" data-i="0">le pistil</button><button type="button" data-i="1">les étamines</button><button type="button" data-i="2">les pétales</button></div><p class="qz-exp" hidden></p><template>Les étamines sont les organes mâles. Le pistil, organe femelle, contient les ovules.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">10.</span> Après la fécondation, le pistil devient…</p><div class="qz-opts"><button type="button" data-i="0">la graine</button><button type="button" data-i="1">le fruit</button><button type="button" data-i="2">la racine</button></div><p class="qz-exp" hidden></p><template>Le pistil devient le fruit, et les ovules qu&#x27;il contient deviennent les graines.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">11.</span> Pour germer, une graine a besoin…</p><div class="qz-opts"><button type="button" data-i="0">de lumière</button><button type="button" data-i="1">d&#x27;eau</button><button type="button" data-i="2">de terre</button></div><p class="qz-exp" hidden></p><template>Eau, chaleur et air suffisent : la graine a ses propres réserves. Des haricots germent sur du coton humide, même dans le noir.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">12.</span> Une bouture de géranium donne…</p><div class="qz-opts"><button type="button" data-i="0">une plante identique</button><button type="button" data-i="1">une plante différente</button><button type="button" data-i="2">des graines</button></div><p class="qz-exp" hidden></p><template>C&#x27;est une reproduction asexuée : un seul parent, pas de fécondation, donc une copie du parent.</template></li></ol>
+      <div class="qz-bilan" aria-live="polite"><span class="qz-score">0 / 12</span><span class="qz-msg">Répondez aux 12 questions.</span><button type="button" class="qz-reset">Recommencer</button></div>
+    </div>
+
+    <div class="lire"><button type="button" data-lire="repro" aria-pressed="false">Marquer ce cours comme lu</button></div>
+    <div class="suite"><a href="#vivant">← Chapitre 9 : classer le vivant</a><a href="#terre">Chapitre 12 : la Terre, planète active →</a></div>
   </div>
   </div>
 </article>
@@ -1569,7 +1740,7 @@ body.lecture .top .back{visibility:visible}
     </div>
 
     <div class="lire"><button type="button" data-lire="terre" aria-pressed="false">Marquer ce cours comme lu</button></div>
-    <div class="suite"><a href="#vivant">← Chapitre 9 : classer le vivant</a><a href="#protocoles">Chapitre 18 : protocoles →</a></div>
+    <div class="suite"><a href="#repro">← Chapitre 10 : reproduction</a><a href="#protocoles">Chapitre 18 : protocoles →</a></div>
   </div>
   </div>
 </article>
@@ -1746,7 +1917,7 @@ body.lecture .top .back{visibility:visible}
 
 <script>
 {
-  const pages = ['matiere','energie','circuits','chaleur','chimie','vivant','terre','protocoles'];
+  const pages = ['matiere','energie','circuits','chaleur','chimie','vivant','repro','terre','protocoles'];
   const accueil = document.getElementById('accueil');
   const KEY = 'crpe-sciences-lus';
   let lus = {};
@@ -1845,7 +2016,7 @@ body.lecture .top .back{visibility:visible}
   });
 
   // ---------- bouton retour et lecteur de PDF ----------
-  const CHAPS = {"matiere": ["1", "la matière"], "energie": ["2", "l'énergie"], "circuits": ["3", "les circuits électriques"], "chaleur": ["4", "chaleur et isolation thermique"], "chimie": ["5", "atomes, molécules, transformations chimiques"], "vivant": ["9", "classer le vivant, biodiversité, évolution"], "terre": ["12", "la Terre, une planète active"]};
+  const CHAPS = {"matiere": ["1", "la matière"], "energie": ["2", "l'énergie"], "circuits": ["3", "les circuits électriques"], "chaleur": ["4", "chaleur et isolation thermique"], "chimie": ["5", "atomes, molécules, transformations chimiques"], "vivant": ["9", "classer le vivant, biodiversité, évolution"], "repro": ["10", "reproduction et développement"], "terre": ["12", "la Terre, une planète active"]};
   let navs = 0;
   window.addEventListener('hashchange', () => { navs++; });
   document.getElementById('retour').addEventListener('click', () => {
