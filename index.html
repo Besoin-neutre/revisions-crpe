@@ -79,7 +79,7 @@ a.ch:hover,a.ch:focus-visible{border-color:var(--c);transform:translateY(-2px);o
       <p>Un cours par chapitre, une fiche récap à imprimer et toutes les questions du concours de 2022 à 2026, corrigées.</p>
     </div>
     <div class="prog" aria-live="polite">
-      <div class="n"><span id="nLus">0</span> / 6</div>
+      <div class="n"><span id="nLus">0</span> / 8</div>
       <div class="bar"><i id="barLus" style="width:0%"></i></div>
       <small>cours lus</small>
     </div>
@@ -102,10 +102,10 @@ a.ch:hover,a.ch:focus-visible{border-color:var(--c);transform:translateY(-2px);o
       </div>
       <div class="dom" style="--c:var(--green)">
         <h2>Les êtres vivants dans leur environnement</h2>
-        <div class="ch off"><h3>9. Classer le vivant, biodiversité, évolution</h3><p>Groupes emboîtés, attributs, unité et diversité.</p><div class="tag"><span>Bientôt</span></div></div>
+        <a class="ch" href="#vivant" data-id="vivant"><h3>9. Classer le vivant, biodiversité, évolution</h3><p>Groupes emboîtés, attributs, clés de détermination, sélection.</p><div class="tag"><span class="ok">Cours en ligne</span><span>au moins 8 sujets sur 18</span><span class="lu">✓ lu</span></div></a>
         <div class="ch off"><h3>10. Reproduction et développement</h3><p>Plantes à fleurs, animaux, cycles de vie.</p><div class="tag"><span>Bientôt</span></div></div>
         <div class="ch off"><h3>11. Les écosystèmes</h3><p>Réseaux alimentaires, milieux, impact humain.</p><div class="tag"><span>Bientôt</span></div></div>
-        <div class="ch off"><h3>12. La Terre, une planète active</h3><p>Volcans, séismes, paysages.</p><div class="tag"><span>Bientôt</span></div></div>
+        <a class="ch" href="#terre" data-id="terre"><h3>12. La Terre, une planète active</h3><p>Volcans, magma et lave, éruptions, séismes, risques.</p><div class="tag"><span class="ok">Cours en ligne</span><span>1 sujet sur 18</span><span class="lu">✓ lu</span></div></a>
       </div>
       <div class="dom" style="--c:var(--coral)">
         <h2>Le corps humain et la santé</h2>
@@ -1261,7 +1261,315 @@ body.lecture .top .back{visibility:visible}
     </div>
 
     <div class="lire"><button type="button" data-lire="chimie" aria-pressed="false">Marquer ce cours comme lu</button></div>
-    <div class="suite"><a href="#chaleur">← Chapitre 4 : chaleur</a><a href="#protocoles">Chapitre 18 : protocoles →</a></div>
+    <div class="suite"><a href="#chaleur">← Chapitre 4 : chaleur</a><a href="#vivant">Chapitre 9 : classer le vivant →</a></div>
+  </div>
+  </div>
+</article>
+<article class="cours-page" id="p-vivant" style="--c:var(--green)">
+  <header class="chead"><div class="cgrid"><div></div><div class="ctitle"><p class="dom-l">Chapitre 9 <span>Les êtres vivants dans leur environnement</span></p><h1>Classer le vivant, biodiversité, évolution</h1></div></div></header>
+  <div class="cgrid">
+    <aside class="side"><div class="side-in"><p class="side-t">Dans ce cours</p><nav class="toc" data-toc aria-label="Sections du cours">
+      <a href="#v-jury">Le concours</a><a href="#v-vocab">Espèce, attribut, classer</a><a href="#v-groupes">Groupes emboîtés</a><a href="#v-cle">Clé de détermination</a><a href="#v-evol">Évolution et sélection</a><a href="#v-classe">Côté classe</a><a href="#v-exo">Exercice</a><a href="#v-quiz">Quiz</a>
+    </nav><div class="docs"><a href="#lire-recap-vivant">Fiche récap <small>PDF, 1 page</small></a><a href="#lire-annales-vivant">Annales corrigées <small>PDF, 30 pages</small></a></div></div></aside>
+  <div class="cbody">
+
+    <h2 id="v-jury">Ce que le concours attend</h2>
+    <div class="box jury"><b>Un des chapitres qui tombent le plus</b>
+      Huit sujets sur dix-huit ont une partie sur la classification. Les questions qui reviennent :
+      <ul>
+        <li><strong>Définir</strong> espèce, attribut, trier, ranger, classer.</li>
+        <li><strong>Construire un schéma en groupes emboîtés</strong> à partir d'un tableau d'attributs, et dire qui est le plus proche de qui.</li>
+        <li><strong>Utiliser une clé de détermination</strong> et analyser les erreurs d'un élève.</li>
+      </ul>
+      Les erreurs qui coûtent des points : classer sur ce que l'animal fait ou sur son milieu, et faire un groupe « sans ».
+    </div>
+
+    <h2 id="v-vocab">Espèce, attribut, classer</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      La <strong>biodiversité</strong>, c'est la diversité du vivant : des milieux, des espèces, et des individus dans une même espèce. Pour s'y retrouver parmi des millions d'espèces, il faut les <strong>nommer</strong> (clé de détermination) et les <strong>classer</strong> (groupes emboîtés).
+    </div>
+    <div class="box def"><b>Petites définitions</b>
+      <ul>
+        <li><strong>Espèce</strong> : des êtres vivants qui se ressemblent et peuvent se reproduire entre eux en donnant une <strong>descendance fertile</strong>.</li>
+        <li><strong>Attribut</strong> (ou caractère) : ce qu'un être vivant <strong>possède</strong> et qu'on peut observer : des plumes, un squelette interne, des antennes.</li>
+      </ul>
+    </div>
+    <div class="tb"><table>
+      <thead><tr><th>Verbe</th><th>Ce qu'on fait</th><th>Exemple</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Trier</strong></td><td>séparer en <strong>deux</strong> groupes : ceux qui ont, ceux qui n'ont pas</td><td>une clé de détermination</td></tr>
+        <tr><td><strong>Ranger</strong></td><td>mettre dans un <strong>ordre</strong></td><td>du plus petit au plus grand</td></tr>
+        <tr><td><strong>Classer</strong></td><td><strong>regrouper</strong> ceux qui partagent un caractère</td><td>ceux qui ont des poils</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box retenir"><b>Les trois règles pour classer</b>
+      <ol>
+        <li>On classe selon ce que l'être vivant <strong>possède</strong>.</li>
+        <li>Jamais selon ce qu'il <strong>fait</strong> (nager, voler, manger), son <strong>milieu</strong>, sa <strong>taille</strong>, ou s'il est « gentil » ou « utile ».</li>
+        <li>Jamais selon ce qu'il <strong>n'a pas</strong> : « sans pattes » n'est pas un groupe.</li>
+      </ol>
+    </div>
+    <div class="box piege"><b>Piège : l'araignée n'est pas un insecte</b>
+      Insecte : corps en <strong>3 parties</strong> (tête, thorax, abdomen), <strong>6 pattes</strong> fixées au thorax, <strong>2 antennes</strong>. L'araignée a 8 pattes et pas d'antennes.
+    </div>
+
+    <div class="afaire"><b>À vous : 7 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2026, groupement 3 · question 9</span> Définir le mot « attribut ». <a href="#lire-annales-vivant-27">Sujet</a> · <a href="#lire-annales-vivant-30">Corrigé</a></li></ul><details><summary>Voir plus <span>(6 autres)</span></summary><ul><li><span class="ref">CRPE 2025, groupement 3 · question 1</span> Définir une espèce. <a href="#lire-annales-vivant-19">Sujet</a> · <a href="#lire-annales-vivant-22">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 1 · question 10</span> Trois critères de la classification en groupes emboîtés. <a href="#lire-annales-vivant-23">Sujet</a> · <a href="#lire-annales-vivant-24">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 2 · question 1</span> Définir trier, ranger, classer, et l'intérêt de cette activité. <a href="#lire-annales-vivant-14">Sujet</a> · <a href="#lire-annales-vivant-17">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 2 · question 16</span> Quel verbe correspond à une clé de détermination ? <a href="#lire-annales-vivant-25">Sujet</a> · <a href="#lire-annales-vivant-26">Corrigé</a></li><li><span class="ref">CRPE 2023, groupement 2 · question 4</span> Pourquoi écarter « gentils, méchants, beaux, laids » ? <a href="#lire-annales-vivant-10">Sujet</a> · <a href="#lire-annales-vivant-12">Corrigé</a></li><li><span class="ref">CRPE 2023, groupement 1 · question 1</span> Trois attributs des insectes. <a href="#lire-annales-vivant-5">Sujet</a> · <a href="#lire-annales-vivant-8">Corrigé</a></li></ul></details></div>
+
+    <h2 id="v-groupes">Les groupes emboîtés</h2>
+    <p>On part d'un <strong>tableau d'attributs</strong> (les animaux en colonnes, les attributs en lignes, une croix quand l'animal possède l'attribut), et on dessine des boîtes.</p>
+    <figure class="fig"><svg viewBox="0 0 640 196" role="img" aria-label="Classification en groupes emboîtés de six animaux"><g font-family="Inter,system-ui,sans-serif" font-size="14"><rect x="6" y="6" width="628" height="184" rx="8" fill="none" stroke="var(--blue)" stroke-opacity=".55" stroke-width="1.5"/><text x="16" y="25" fill="var(--blue)" font-weight="600">Yeux et bouche</text><rect x="20" y="36" width="140" height="142" rx="8" fill="none" stroke="var(--blue)" stroke-opacity=".55" stroke-width="1.5"/><text x="30" y="55" fill="var(--blue)" font-weight="600">Squelette externe</text><text x="30" y="78" fill="var(--ink)">Fourmi</text><text x="30" y="98" fill="var(--ink)">Araignée</text><rect x="174" y="36" width="446" height="142" rx="8" fill="none" stroke="var(--blue)" stroke-opacity=".55" stroke-width="1.5"/><text x="184" y="55" fill="var(--blue)" font-weight="600">Squelette interne</text><text x="184" y="78" fill="var(--ink)">Requin</text><rect x="262" y="62" width="344" height="104" rx="8" fill="none" stroke="var(--blue)" stroke-opacity=".55" stroke-width="1.5"/><text x="272" y="81" fill="var(--blue)" font-weight="600">Quatre membres</text><text x="272" y="104" fill="var(--ink)">Caïman</text><rect x="356" y="90" width="104" height="66" rx="8" fill="none" stroke="var(--blue)" stroke-opacity=".55" stroke-width="1.5"/><text x="366" y="109" fill="var(--blue)" font-weight="600">Plumes</text><text x="366" y="132" fill="var(--ink)">Agami</text><rect x="470" y="90" width="126" height="66" rx="8" fill="none" stroke="var(--blue)" stroke-opacity=".55" stroke-width="1.5"/><text x="480" y="109" fill="var(--blue)" font-weight="600">Poils, mamelles</text><text x="480" y="132" fill="var(--ink)">Puma, Ours</text></g></svg><figcaption>Chaque boîte porte le caractère que possèdent <strong>tous</strong> ceux qu'elle contient. Le puma est plus proche du caïman (même boîte « quatre membres ») que du requin.</figcaption></figure>
+    <h3>Méthode en trois étapes</h3>
+    <ol>
+      <li>La <strong>plus grande boîte</strong> : l'attribut que <strong>tous</strong> les animaux possèdent.</li>
+      <li>Dedans, une boîte par attribut partagé par <strong>une partie</strong> d'entre eux ; on continue en emboîtant.</li>
+      <li>On vérifie : chaque animal est dans toutes les boîtes dont il a l'attribut, et dans aucune autre.</li>
+    </ol>
+    <div class="box retenir"><b>Qui est le plus proche ?</b>
+      Celui qui partage le <strong>plus d'attributs</strong>, c'est-à-dire qui est dans la <strong>plus petite boîte commune</strong>. Ces boîtes traduisent des <strong>liens de parenté</strong> : c'est la classification <strong>phylogénétique</strong>. Autre représentation : l'<strong>arbre phylogénétique</strong>.
+    </div>
+    <div class="box piege"><b>Deux pièges du concours</b>
+      <ul>
+        <li>Le <strong>béluga</strong> vit dans l'eau mais a des mamelles : c'est un mammifère. Dans le sujet 2022, il est plus proche des poissons osseux (squelette osseux) que des requins (squelette cartilagineux).</li>
+        <li>L'<strong>aile</strong> d'un oiseau est un <strong>membre</strong> : l'oiseau a quatre membres.</li>
+      </ul>
+    </div>
+
+    <div class="afaire"><b>À vous : 5 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2023, groupement 2 · questions 6 et 7</span> Groupes emboîtés de six animaux de Guyane, puis qui est le plus proche du puma. <a href="#lire-annales-vivant-11">Sujet</a> · <a href="#lire-annales-vivant-13">Corrigé</a></li></ul><details><summary>Voir plus <span>(4 autres)</span></summary><ul><li><span class="ref">CRPE 2022, groupement 2 · questions 1 et 2</span> Le plus proche parent du béluga, puis le schéma en groupes emboîtés. <a href="#lire-annales-vivant-3">Sujet</a> · <a href="#lire-annales-vivant-4">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 3 · questions 10 et 11</span> Groupes emboîtés d'animaux de l'Arctique, puis répondre à un élève. <a href="#lire-annales-vivant-28">Sujet</a> · <a href="#lire-annales-vivant-30">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 2 · questions 4 et 5</span> Nommer la classification étudiée, citer une autre représentation. <a href="#lire-annales-vivant-16">Sujet</a> · <a href="#lire-annales-vivant-17">Corrigé</a></li><li><span class="ref">CRPE 2023, groupement 2 · question 5</span> L'erreur d'un élève dans un tableau d'attributs (l'agami). <a href="#lire-annales-vivant-10">Sujet</a> · <a href="#lire-annales-vivant-13">Corrigé</a></li></ul></details></div>
+
+    <h2 id="v-cle">La clé de détermination</h2>
+    <p>Elle sert à <strong>identifier</strong> (trouver le nom), pas à classer. À chaque étape : une question, deux choix.</p>
+    <figure class="fig"><svg viewBox="0 0 700 190" role="img" aria-label="Une clé de détermination : une question, deux choix, à chaque étape">
+<g font-family="Inter,system-ui,sans-serif" font-size="14" fill="var(--ink)">
+<g fill="none" stroke="var(--line)" stroke-width="2">
+<path d="M136 95 L210 45 M136 95 L210 145 M340 145 L400 110 M340 145 L400 175"/></g>
+<rect x="6" y="78" width="130" height="34" rx="6" fill="none" stroke="var(--blue)"/><text x="16" y="100">Félin de Guyane</text>
+<text x="215" y="40">Pelage uniforme</text><text x="400" y="40" fill="var(--mute)">→ puma, jaguarondi…</text>
+<text x="215" y="150">Pelage à rosettes</text>
+<text x="405" y="114">rosettes anguleuses</text><text x="550" y="114" font-weight="600" fill="var(--blue)">Jaguar</text>
+<text x="405" y="180">rosettes allongées</text><text x="550" y="180" fill="var(--mute)">→ mesurer la queue</text>
+</g></svg><figcaption>Une clé <strong>trie</strong> : à chaque étape, une question et deux choix, jusqu'à un seul nom (d'après le sujet 2023, groupement 2).</figcaption></figure>
+    <div class="tb"><table>
+      <thead><tr><th>Erreur d'élève fréquente</th><th>Aide à proposer</th></tr></thead>
+      <tbody>
+        <tr><td>Comparer « à l'œil » avec le dessin, sans suivre la clé</td><td>surligner le chemin, une question à la fois</td></tr>
+        <tr><td>Sauter une étape</td><td>écrire à chaque embranchement le caractère observé</td></tr>
+        <tr><td>Ne pas mesurer (longueur de la queue, taille)</td><td>une règle, une bandelette de papier, l'échelle de la photo</td></tr>
+        <tr><td>Vocabulaire inconnu (tarse, tragus, oreillon)</td><td>un dessin légendé de chaque caractère</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="afaire"><b>À vous : 4 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2025, groupement 3 · question 4</span> Trouver la race d'une poule avec une clé de 1893. <a href="#lire-annales-vivant-21">Sujet</a> · <a href="#lire-annales-vivant-22">Corrigé</a></li></ul><details><summary>Voir plus <span>(3 autres)</span></summary><ul><li><span class="ref">CRPE 2023, groupement 2 · questions 1 et 2</span> Un élève trouve le chat margay : réussites, erreurs, aides. <a href="#lire-annales-vivant-9">Sujet</a> · <a href="#lire-annales-vivant-12">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 2 · question 17</span> Deux élèves et une clé des chauves-souris : réussites, erreurs, remédiation. <a href="#lire-annales-vivant-25">Sujet</a> · <a href="#lire-annales-vivant-26">Corrigé</a></li><li><span class="ref">CRPE 2025, groupement 3 · question 5</span> Trois simplifications pour rendre une clé accessible au cycle 3. <a href="#lire-annales-vivant-21">Sujet</a> · <a href="#lire-annales-vivant-22">Corrigé</a></li></ul></details></div>
+
+    <h2 id="v-evol">Évolution et sélection</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Dans une espèce, les individus ne sont pas identiques : ils portent des versions différentes de leurs gènes, les <strong>allèles</strong>. Les parents transmettent leurs allèles à leurs petits.
+    </div>
+    <ul>
+      <li>Les individus qui ont un caractère avantageux ont <strong>plus de descendants</strong>, qui en héritent : au fil des générations, ce caractère devient plus fréquent.</li>
+      <li>Quand c'est la nature qui « trie », c'est la <strong>sélection naturelle</strong> (Darwin). Quand c'est l'être humain qui choisit les reproducteurs, c'est la <strong>sélection artificielle</strong> : les races de poules, de chiens, de vaches.</li>
+      <li>Les groupes emboîtés s'expliquent ainsi : des espèces qui partagent des attributs les ont hérités d'un <strong>ancêtre commun</strong>.</li>
+    </ul>
+    <div class="box vie"><b>L'exemple du concours : la poule</b>
+      La poule domestique a une descendance fertile avec <em>Gallus gallus</em> : c'est la même espèce. Au Moyen Âge, on se met à manger beaucoup d'œufs ; les éleveurs font reproduire les poules qui pondent toute l'année, et l'allèle responsable devient presque le seul présent.
+    </div>
+
+    <div class="afaire"><b>À vous : 1 sujet du CRPE à traiter</b><ul><li><span class="ref">CRPE 2025, groupement 3 · questions 2 et 3</span> À quelle espèce appartient la poule ? Puis la sélection d'un allèle au Moyen Âge. <a href="#lire-annales-vivant-19">Sujet</a> · <a href="#lire-annales-vivant-22">Corrigé</a></li></ul></div>
+
+    <h2 id="v-classe">Côté classe</h2>
+    <ul>
+      <li><strong>Partir des conceptions</strong> : les élèves classent spontanément (ceux qui volent, les gentils). On compare, puis on écarte les critères non vérifiables.</li>
+      <li><strong>Trier, ranger, classer</strong> avant de classer le vivant, pour fixer le vocabulaire.</li>
+      <li><strong>Boîtes encastrables</strong> ou cerceaux emboîtés : les élèves placent des cartes d'animaux, avec une <strong>fiche de définition des caractères</strong> et un <strong>tableau d'attributs</strong>.</li>
+      <li><strong>Dessin d'observation</strong> : observer un vrai animal à la loupe, légender avec des mots scientifiques, sans décoration.</li>
+    </ul>
+    <div class="box jury"><b>Ce que le jury attend dans une consigne</b>
+      Une consigne complète, entre guillemets : ce que font les élèves, avec quel matériel, et ce qu'ils doivent produire. Exemple : « Avec la fiche des caractères, placez les animaux dans les boîtes. Mettez ensemble ceux qui ont des caractères communs et écrivez ce caractère sur chaque boîte. »
+    </div>
+
+    <div class="afaire"><b>À vous : 5 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2025, groupement 2 · questions 2 et 3</span> Les boîtes encastrables : la consigne suivante et un document d'aide. <a href="#lire-annales-vivant-16">Sujet</a> · <a href="#lire-annales-vivant-17">Corrigé</a></li></ul><details><summary>Voir plus <span>(4 autres)</span></summary><ul><li><span class="ref">CRPE 2023, groupement 1 · question 5</span> Dessins de moustiques de la GS au CM2 : ce qui évolue, ce qui manque. <a href="#lire-annales-vivant-7">Sujet</a> · <a href="#lire-annales-vivant-8">Corrigé</a></li><li><span class="ref">CRPE 2022, groupement 2 · question 3</span> Les informations à donner aux élèves pour lire un tableau d'attributs. <a href="#lire-annales-vivant-3">Sujet</a> · <a href="#lire-annales-vivant-4">Corrigé</a></li><li><span class="ref">CRPE 2026, groupement 3 · question 12</span> Pourquoi des images pas à l'échelle trompent un élève. <a href="#lire-annales-vivant-29">Sujet</a> · <a href="#lire-annales-vivant-30">Corrigé</a></li><li><span class="ref">CRPE 2023, groupement 2 · questions 3 et 8</span> Intérêt des conceptions initiales ; connaître pour préserver. <a href="#lire-annales-vivant-10">Sujet</a> · <a href="#lire-annales-vivant-12">Corrigé</a></li></ul></details></div>
+
+    <h2 id="v-exo">Exercice facile</h2>
+    <div class="exo">
+      <h3>Moineau, chat, lézard, escargot</h3>
+      <p>Le moineau a des plumes et quatre membres ; le chat a des poils, des mamelles et quatre membres ; le lézard a des écailles et quatre membres ; l'escargot a une coquille. Tous ont une bouche et des yeux ; les trois premiers ont un squelette interne.</p>
+      <ol>
+        <li>Dessinez les groupes emboîtés.</li>
+        <li>Le chat est-il plus proche du lézard ou de l'escargot ? Justifiez.</li>
+        <li>Un élève propose le groupe « ceux qui n'ont pas de pattes » pour l'escargot. Que lui répondez-vous ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="rep">
+        <ol>
+          <li>[Yeux et bouche : escargot (dans « coquille »), [Squelette interne : [Quatre membres : lézard (« écailles »), moineau (« plumes »), chat (« poils, mamelles »)]]].</li>
+          <li>Du <strong>lézard</strong> : ils partagent yeux et bouche, squelette interne et quatre membres ; avec l'escargot, seulement yeux et bouche.</li>
+          <li>On ne fait pas de groupe sur une absence. On classe l'escargot avec ce qu'il <strong>a</strong> : une coquille.</li>
+        </ol>
+      </div></details>
+    </div>
+
+    <h2 id="v-quiz">Quiz : avez-vous compris ?</h2>
+    <p>Cliquez sur une réponse : la correction s'affiche aussitôt. Les cinq premières questions demandent si la phrase décrit un attribut.</p>
+    <div class="quiz" data-quiz>
+      <ol class="qz-list"><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">1.</span> « Il a des plumes. »</p><div class="qz-opts"><button type="button" data-i="0">Oui, c&#x27;est un attribut</button><button type="button" data-i="1">Non, ce n&#x27;est pas un attribut</button></div><p class="qz-exp" hidden></p><template>C&#x27;est un caractère que l&#x27;animal possède et que l&#x27;on voit : on peut s&#x27;en servir pour classer.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">2.</span> « Il vole. »</p><div class="qz-opts"><button type="button" data-i="0">Oui, c&#x27;est un attribut</button><button type="button" data-i="1">Non, ce n&#x27;est pas un attribut</button></div><p class="qz-exp" hidden></p><template>Voler, c&#x27;est ce que fait l&#x27;animal, pas ce qu&#x27;il possède. La chauve-souris vole et c&#x27;est un mammifère ; l&#x27;autruche ne vole pas et c&#x27;est un oiseau.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">3.</span> « Il vit dans la mer. »</p><div class="qz-opts"><button type="button" data-i="0">Oui, c&#x27;est un attribut</button><button type="button" data-i="1">Non, ce n&#x27;est pas un attribut</button></div><p class="qz-exp" hidden></p><template>Le milieu de vie ne sert pas à classer : la baleine et le requin vivent dans la mer, mais l&#x27;une a des mamelles et l&#x27;autre non.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">4.</span> « Il n&#x27;a pas de pattes. »</p><div class="qz-opts"><button type="button" data-i="0">Oui, c&#x27;est un attribut</button><button type="button" data-i="1">Non, ce n&#x27;est pas un attribut</button></div><p class="qz-exp" hidden></p><template>On ne classe jamais sur une absence : « sans pattes » regrouperait le serpent, le ver de terre et l&#x27;escargot, qui ne sont pas proches.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">5.</span> « Il a un squelette interne. »</p><div class="qz-opts"><button type="button" data-i="0">Oui, c&#x27;est un attribut</button><button type="button" data-i="1">Non, ce n&#x27;est pas un attribut</button></div><p class="qz-exp" hidden></p><template>C&#x27;est un caractère observable (sur une radio, un squelette) : il définit le groupe des vertébrés.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">6.</span> Une espèce, c&#x27;est un ensemble d&#x27;êtres vivants…</p><div class="qz-opts"><button type="button" data-i="0">qui vivent au même endroit</button><button type="button" data-i="1">qui peuvent se reproduire entre eux avec une descendance fertile</button><button type="button" data-i="2">qui ont la même couleur</button></div><p class="qz-exp" hidden></p><template>Le critère est la reproduction : les petits doivent eux-mêmes pouvoir se reproduire. Le cheval et l&#x27;âne ont des petits (les mulets), mais ils sont stériles : ce sont deux espèces.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">7.</span> Une clé de détermination sert à…</p><div class="qz-opts"><button type="button" data-i="0">trier</button><button type="button" data-i="1">ranger</button><button type="button" data-i="2">classer</button></div><p class="qz-exp" hidden></p><template>À chaque étape, on sépare en deux groupes (ceux qui ont, ceux qui n&#x27;ont pas). Le but est d&#x27;identifier, c&#x27;est-à-dire de trouver un nom.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">8.</span> Ranger des animaux du plus léger au plus lourd, c&#x27;est…</p><div class="qz-opts"><button type="button" data-i="0">trier</button><button type="button" data-i="1">ranger</button><button type="button" data-i="2">classer</button></div><p class="qz-exp" hidden></p><template>Ranger, c&#x27;est mettre dans un ordre selon une grandeur.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">9.</span> L&#x27;araignée est-elle un insecte ?</p><div class="qz-opts"><button type="button" data-i="0">Oui, elle a un squelette externe</button><button type="button" data-i="1">Non, elle a 8 pattes et pas d&#x27;antennes</button><button type="button" data-i="2">Oui, elle a des pattes articulées</button></div><p class="qz-exp" hidden></p><template>Un insecte a 6 pattes, 2 antennes et un corps en 3 parties. L&#x27;araignée a 8 pattes, pas d&#x27;antennes et un corps en 2 parties.</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">10.</span> Le puma est plus proche parent…</p><div class="qz-opts"><button type="button" data-i="0">du caïman</button><button type="button" data-i="1">de l&#x27;araignée</button><button type="button" data-i="2">des deux autant</button></div><p class="qz-exp" hidden></p><template>Le puma partage avec le caïman les yeux et la bouche, le squelette interne et les quatre membres ; avec l&#x27;araignée, seulement les yeux et la bouche.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">11.</span> Un oiseau a-t-il quatre membres ?</p><div class="qz-opts"><button type="button" data-i="0">Non, seulement deux pattes</button><button type="button" data-i="1">Oui, deux pattes et deux ailes</button><button type="button" data-i="2">Non, il n&#x27;a pas de bras</button></div><p class="qz-exp" hidden></p><template>L&#x27;aile est un membre : elle a les mêmes os que notre bras. C&#x27;est l&#x27;erreur d&#x27;élève du sujet 2023.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">12.</span> Pourquoi les poules pondent-elles aujourd&#x27;hui toute l&#x27;année ?</p><div class="qz-opts"><button type="button" data-i="0">Parce qu&#x27;elles mangent mieux</button><button type="button" data-i="1">Parce que les éleveurs ont fait reproduire pendant des siècles celles qui pondaient le plus</button><button type="button" data-i="2">Parce qu&#x27;elles ont appris</button></div><p class="qz-exp" hidden></p><template>C&#x27;est une sélection artificielle : les poules qui portent l&#x27;allèle favorable ont eu plus de descendants, et l&#x27;allèle est devenu très fréquent.</template></li></ol>
+      <div class="qz-bilan" aria-live="polite"><span class="qz-score">0 / 12</span><span class="qz-msg">Répondez aux 12 questions.</span><button type="button" class="qz-reset">Recommencer</button></div>
+    </div>
+
+    <div class="lire"><button type="button" data-lire="vivant" aria-pressed="false">Marquer ce cours comme lu</button></div>
+    <div class="suite"><a href="#chimie">← Chapitre 5 : chimie</a><a href="#terre">Chapitre 12 : la Terre, planète active →</a></div>
+  </div>
+  </div>
+</article>
+<article class="cours-page" id="p-terre" style="--c:var(--green)">
+  <header class="chead"><div class="cgrid"><div></div><div class="ctitle"><p class="dom-l">Chapitre 12 <span>Les êtres vivants dans leur environnement</span></p><h1>La Terre, une planète active</h1></div></div></header>
+  <div class="cgrid">
+    <aside class="side"><div class="side-in"><p class="side-t">Dans ce cours</p><nav class="toc" data-toc aria-label="Sections du cours">
+      <a href="#t-jury">Le concours</a><a href="#t-volcan">Magma et lave</a><a href="#t-erupt">Deux types d'éruptions</a><a href="#t-plaques">Séismes et plaques</a><a href="#t-risques">Risques</a><a href="#t-classe">Côté classe</a><a href="#t-exo">Exercice</a><a href="#t-quiz">Quiz</a>
+    </nav><div class="docs"><a href="#lire-recap-terre">Fiche récap <small>PDF, 1 page</small></a><a href="#lire-annales-terre">Annales corrigées <small>PDF, 14 pages</small></a></div></div></aside>
+  <div class="cbody">
+
+    <h2 id="t-jury">Ce que le concours attend</h2>
+    <div class="box jury"><b>Un sujet entier en 2023</b>
+      Le sujet 2023 (groupement 3) était consacré aux volcans. Les questions qui reviennent :
+      <ul>
+        <li><strong>Légender</strong> un volcan en coupe et <strong>distinguer magma et lave</strong>.</li>
+        <li><strong>Reconnaître</strong> une éruption effusive ou explosive, et l'expliquer.</li>
+        <li><strong>Analyser une modélisation</strong> et des dessins d'élèves.</li>
+      </ul>
+      L'erreur qui coûte des points : écrire « magma » pour ce qui coule en surface.
+    </div>
+
+    <h2 id="t-volcan">Le volcan, le magma, la lave</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      Sous la croûte, le <strong>manteau</strong> est solide mais très chaud. Par endroits, vers 100 km de profondeur, une petite partie fond : c'est le <strong>magma</strong>. Plus léger que les roches autour, il monte et s'accumule dans une <strong>chambre magmatique</strong>, puis sort par la <strong>cheminée</strong>.
+    </div>
+    <figure class="fig"><svg viewBox="0 0 640 300" role="img" aria-label="Coupe d'un volcan : chambre magmatique, cheminée, cratère, cône, coulée de lave, panache">
+<rect x="70" y="170" width="390" height="122" fill="var(--line)" fill-opacity=".3"/>
+<path d="M110 170 L250 50 L290 50 L430 170 Z" fill="var(--line)" fill-opacity=".85" stroke="var(--mute)" stroke-width="1"/>
+<rect x="263" y="50" width="14" height="200" fill="var(--coral)"/>
+<ellipse cx="270" cy="258" rx="80" ry="22" fill="var(--coral)"/>
+<path d="M286 54 C312 80 335 110 368 136" fill="none" stroke="var(--coral)" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="272" cy="22" rx="62" ry="16" fill="var(--mute)" fill-opacity=".45"/>
+<g stroke="var(--mute)" stroke-width="1" fill="none"><path d="M336 22 H478 M282 50 L300 66 H478 M366 136 H478 M277 200 H478 M352 258 H478 M160 128 H58"/></g>
+<g font-family="Inter,system-ui,sans-serif" font-size="14" fill="var(--ink)">
+<text x="486" y="27">panache de cendres</text><text x="486" y="43">et de gaz</text>
+<text x="486" y="141">coulée de lave</text>
+<text x="486" y="205">cheminée</text>
+<text x="486" y="263">chambre magmatique</text>
+<text x="10" y="133">cône</text>
+<text x="80" y="286" fill="var(--mute)">croûte terrestre</text>
+</g>
+<text x="486" y="71" font-family="Inter,system-ui,sans-serif" font-size="14" fill="var(--ink)">cratère</text>
+</svg><figcaption>Le trajet du magma, de bas en haut : chambre magmatique, cheminée, cratère. Une fois sorti, c'est de la lave.</figcaption></figure>
+    <div class="tb"><table>
+      <thead><tr><th></th><th>Magma</th><th>Lave</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Origine</strong></td><td colspan="2">la même : roche fondue du manteau</td></tr>
+        <tr><td><strong>Où ?</strong></td><td>en profondeur</td><td><strong>en surface</strong></td></tr>
+        <tr><td><strong>État</strong></td><td>liquide chaud, avec des cristaux et des gaz dissous</td><td>liquide qui refroidit et devient roche</td></tr>
+        <tr><td><strong>Gaz</strong></td><td>beaucoup, dissous</td><td>presque tous partis</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box retenir"><b>En une phrase</b>
+      La lave est du magma arrivé en surface, qui a perdu ses gaz.
+    </div>
+    <div class="box piege"><b>Piège : la lave n'est pas du feu</b>
+      Elle brille parce qu'elle est à environ 1000 °C, comme un métal chauffé au rouge. Dans les dessins d'élèves, la lave est souvent dessinée en flammes.
+    </div>
+
+    <div class="afaire"><b>À vous : 2 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2023, groupement 3 · question 1</span> Légender le schéma d'un volcan. <a href="#lire-annales-terre-2">Sujet</a> · <a href="#lire-annales-terre-11">Corrigé</a></li></ul><details><summary>Voir plus <span>(1 autre)</span></summary><ul><li><span class="ref">CRPE 2023, groupement 3 · question 2</span> Magma et lave : origine, localisation, état, composition ; un article de journal à corriger. <a href="#lire-annales-terre-3">Sujet</a> · <a href="#lire-annales-terre-11">Corrigé</a></li></ul></details></div>
+
+    <h2 id="t-erupt">Éruptions effusives et explosives</h2>
+    <div class="tb"><table>
+      <thead><tr><th></th><th>Effusive</th><th>Explosive</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Lave</strong></td><td>fluide (comme du sirop)</td><td>visqueuse (comme du miel froid)</td></tr>
+        <tr><td><strong>Gaz</strong></td><td>s'échappent facilement</td><td>restent piégés, la pression monte</td></tr>
+        <tr><td><strong>On voit</strong></td><td>fontaines, longues coulées</td><td>explosion, cendres, bombes, nuée ardente</td></tr>
+        <tr><td><strong>Forme du volcan</strong></td><td>pentes douces</td><td>cône aux pentes raides</td></tr>
+        <tr><td><strong>Exemples</strong></td><td>Kilauea (Hawaï), piton de la Fournaise</td><td>montagne Pelée (1902), mont Saint Helens</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box def"><b>Petites définitions</b>
+      <ul>
+        <li><strong>Visqueux</strong> : qui coule difficilement, épais.</li>
+        <li><strong>Nuée ardente</strong> : avalanche de gaz brûlants, de cendres et de blocs, qui descend la pente à plusieurs centaines de km/h.</li>
+        <li><strong>Bombe volcanique</strong> : morceau de lave projeté, qui se solidifie en l'air.</li>
+      </ul>
+    </div>
+
+    <div class="afaire"><b>À vous : 1 sujet du CRPE à traiter</b><ul><li><span class="ref">CRPE 2023, groupement 3 · questions 5 et 6</span> Décrire une éruption effusive et une éruption explosive, puis associer deux photos. <a href="#lire-annales-terre-5">Sujet</a> · <a href="#lire-annales-terre-12">Corrigé</a></li></ul></div>
+
+    <h2 id="t-plaques">Séismes et plaques</h2>
+    <div class="box base"><b>Retour aux bases</b>
+      La surface de la Terre est découpée en une douzaine de grandes <strong>plaques</strong> qui bougent lentement, de quelques centimètres par an (la vitesse de pousse des ongles). Volcans et séismes se trouvent surtout <strong>à leurs frontières</strong> : la « ceinture de feu » du Pacifique, les Antilles, l'Italie.
+    </div>
+    <ul>
+      <li><strong>Séisme</strong> : en profondeur, des roches soumises à des forces cassent brutalement ; les vibrations se propagent jusqu'en surface.</li>
+      <li><strong>Magnitude</strong> : l'énergie libérée, mesurée avec un <strong>sismomètre</strong>. Un degré de plus, c'est environ 30 fois plus d'énergie.</li>
+      <li>On ne sait pas <strong>prévoir</strong> un séisme ; on sait <strong>prévenir</strong> : constructions adaptées, consignes de sécurité.</li>
+    </ul>
+
+    <h2 id="t-risques">Risques et protection</h2>
+    <div class="box def"><b>Risque = aléa + enjeux</b>
+      L'<strong>aléa</strong> est le phénomène (éruption, séisme) ; les <strong>enjeux</strong> sont les personnes et les biens exposés. Un volcan actif dans un désert est un aléa, pas un risque majeur.
+    </div>
+    <ul>
+      <li>Dangers d'un volcan : <strong>coulées de lave</strong>, <strong>nuées ardentes</strong>, <strong>cendres</strong> et bombes, <strong>gaz</strong> toxiques, séismes, coulées de boue.</li>
+      <li>Se protéger : <strong>surveiller</strong> (observatoires, sismomètres), <strong>alerter</strong>, <strong>évacuer</strong>, ne pas construire dans les zones dangereuses.</li>
+    </ul>
+    <div class="box vie"><b>Dans le sujet : La Palma, 2021</b>
+      6 000 habitants évacués à cause des coulées de lave, des cendres et des gaz. Des maisons détruites, mais pas de victimes : la surveillance a permis d'évacuer à temps.
+    </div>
+
+    <div class="afaire"><b>À vous : 1 sujet du CRPE à traiter</b><ul><li><span class="ref">CRPE 2023, groupement 3 · questions 15 et 16</span> Les risques volcaniques ; à quoi sert un sismomètre. <a href="#lire-annales-terre-10">Sujet</a> · <a href="#lire-annales-terre-14">Corrigé</a></li></ul></div>
+
+    <h2 id="t-classe">Côté classe</h2>
+    <p>Au cycle 3, les élèves relient certains phénomènes naturels (éruptions, séismes) à des risques pour les populations. On ne voit pas les volcans : on passe par des <strong>documents</strong> et des <strong>modèles</strong>.</p>
+    <div class="tb"><table>
+      <thead><tr><th>Modèle</th><th>Ce qu'il montre</th><th>Ses limites</th></tr></thead>
+      <tbody>
+        <tr><td>Miel, ketchup, sirop sur un plan incliné</td><td>plus un liquide est épais, moins il coule loin</td><td>pas de chaleur, pas de gaz</td></tr>
+        <tr><td>Bicarbonate + vinaigre coloré sous un cône</td><td>un gaz pousse le liquide vers le haut</td><td>réaction chimique, pas de roche fondue</td></tr>
+        <tr><td>Purée ou compote chauffée</td><td>une bouillie épaisse « explose » en bulles</td><td>à faire par l'enseignant (brûlures)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box retenir"><b>Tester une hypothèse</b>
+      On ne change <strong>qu'une seule chose</strong> (le liquide) ; tout le reste est identique (quantité, pente, durée). Et on dit toujours aux élèves en quoi le modèle <strong>diffère de la réalité</strong>.
+    </div>
+    <div class="box jury"><b>Les dessins d'élèves</b>
+      Représentations fréquentes : le volcan est une montagne « pleine de lave », sans lien avec la profondeur ; la lave est du feu ; la « fumée ». À travailler : la <strong>vue en coupe</strong>, des <strong>légendes</strong> à la règle avec les mots justes, un titre, les proportions.
+    </div>
+
+    <div class="afaire"><b>À vous : 2 sujets du CRPE à traiter</b><ul><li><span class="ref">CRPE 2023, groupement 3 · questions 7 et 8</span> Miel, ketchup, sirop : quelle hypothèse est testée ? Puis la trace écrite. <a href="#lire-annales-terre-6">Sujet</a> · <a href="#lire-annales-terre-12">Corrigé</a></li></ul><details><summary>Voir plus <span>(1 autre)</span></summary><ul><li><span class="ref">CRPE 2023, groupement 3 · questions 12 et 13</span> Bicarbonate et vinaigre : légender le montage, puis toute une séance en CM1. <a href="#lire-annales-terre-9">Sujet</a> · <a href="#lire-annales-terre-13">Corrigé</a></li></ul></details></div>
+    <div class="afaire"><b>À vous : 1 sujet du CRPE à traiter</b><ul><li><span class="ref">CRPE 2023, groupement 3 · questions 3 et 4</span> Trois dessins de volcans en CM1 : leviers, obstacles, schématisation à travailler. <a href="#lire-annales-terre-4">Sujet</a> · <a href="#lire-annales-terre-11">Corrigé</a></li></ul></div>
+
+    <h2 id="t-exo">Exercice facile</h2>
+    <div class="exo">
+      <h3>Vrai ou faux ? Corrigez ce qui est faux.</h3>
+      <ol>
+        <li>« Les habitants ont fui devant la coulée de magma. »</li>
+        <li>« Au piton de la Fournaise, la lave est très fluide : les éruptions sont surtout effusives. »</li>
+        <li>« Un élève fait couler du miel et du sirop sur deux pentes différentes pour comparer leurs écoulements. »</li>
+        <li>« Les volcans se trouvent au hasard à la surface du globe. »</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="rep">
+        <ol>
+          <li><strong>Faux</strong> : en surface, c'est une coulée de <strong>lave</strong>.</li>
+          <li><strong>Vrai</strong>.</li>
+          <li><strong>Mal conçu</strong> : deux choses changent (le liquide et la pente). Il faut la même pente pour les deux.</li>
+          <li><strong>Faux</strong> : ils sont surtout aux <strong>frontières des plaques</strong>.</li>
+        </ol>
+      </div></details>
+    </div>
+
+    <h2 id="t-quiz">Quiz : avez-vous compris ?</h2>
+    <p>Cliquez sur une réponse : la correction s'affiche aussitôt. Les quatre premières questions demandent si l'éruption est effusive ou explosive.</p>
+    <div class="quiz" data-quiz>
+      <ol class="qz-list"><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">1.</span> De longues coulées de lave très liquide descendent les pentes.</p><div class="qz-opts"><button type="button" data-i="0">Effusive</button><button type="button" data-i="1">Explosive</button></div><p class="qz-exp" hidden></p><template>Lave fluide, les gaz s&#x27;échappent facilement : la lave coule. C&#x27;est le cas à Hawaï ou au piton de la Fournaise.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">2.</span> Un énorme nuage de cendres monte à plusieurs kilomètres.</p><div class="qz-opts"><button type="button" data-i="0">Effusive</button><button type="button" data-i="1">Explosive</button></div><p class="qz-exp" hidden></p><template>La lave épaisse retient les gaz, qui finissent par la faire exploser en fines particules : les cendres.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">3.</span> Une nuée ardente dévale la pente à plus de 500 km/h.</p><div class="qz-opts"><button type="button" data-i="0">Effusive</button><button type="button" data-i="1">Explosive</button></div><p class="qz-exp" hidden></p><template>Mélange de gaz brûlants, de cendres et de blocs : c&#x27;est le phénomène le plus meurtrier (montagne Pelée, 1902).</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">4.</span> Des fontaines de lave jaillissent de fissures.</p><div class="qz-opts"><button type="button" data-i="0">Effusive</button><button type="button" data-i="1">Explosive</button></div><p class="qz-exp" hidden></p><template>Les fontaines de lave fluide sont typiques des éruptions effusives (Kilauea).</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">5.</span> Où se trouve le magma ?</p><div class="qz-opts"><button type="button" data-i="0">En profondeur, dans la chambre magmatique et la cheminée</button><button type="button" data-i="1">En surface, sur les pentes</button><button type="button" data-i="2">Dans le noyau de la Terre</button></div><p class="qz-exp" hidden></p><template>Le magma est en profondeur. Quand il sort, on l&#x27;appelle lave. Il vient de la fusion partielle du manteau, pas du noyau.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">6.</span> La lave, c&#x27;est…</p><div class="qz-opts"><button type="button" data-i="0">du feu</button><button type="button" data-i="1">de la roche fondue arrivée en surface</button><button type="button" data-i="2">de la terre chauffée</button></div><p class="qz-exp" hidden></p><template>Environ 1000 °C : elle brille, mais ce n&#x27;est pas une flamme. En refroidissant, elle devient une roche (le basalte, par exemple).</template></li><li class="qz" data-ok="0"><p class="qz-q"><span class="qz-n">7.</span> Pourquoi certaines éruptions sont-elles explosives ?</p><div class="qz-opts"><button type="button" data-i="0">La lave est visqueuse et retient les gaz</button><button type="button" data-i="1">Le volcan est plus haut</button><button type="button" data-i="2">Il pleut dans le cratère</button></div><p class="qz-exp" hidden></p><template>Les gaz ne peuvent pas s&#x27;échapper d&#x27;une lave épaisse : la pression monte jusqu&#x27;à l&#x27;explosion.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">8.</span> Dans l&#x27;expérience miel / ketchup / sirop, quelle est la seule chose qui change ?</p><div class="qz-opts"><button type="button" data-i="0">La pente</button><button type="button" data-i="1">Le liquide</button><button type="button" data-i="2">La durée</button></div><p class="qz-exp" hidden></p><template>Même quantité, même pente, même durée : seule la nature du liquide change. On teste si la nature de la lave modifie son écoulement.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">9.</span> Dans le modèle bicarbonate + vinaigre, que représente l&#x27;éprouvette ?</p><div class="qz-opts"><button type="button" data-i="0">Les pentes du volcan</button><button type="button" data-i="1">La chambre magmatique</button><button type="button" data-i="2">La lave</button></div><p class="qz-exp" hidden></p><template>Le cône d&#x27;aluminium représente les pentes, le liquide coloré qui mousse représente la lave.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">10.</span> Où se produisent la plupart des séismes et des volcans ?</p><div class="qz-opts"><button type="button" data-i="0">Au hasard</button><button type="button" data-i="1">Aux frontières des plaques</button><button type="button" data-i="2">Au centre des continents</button></div><p class="qz-exp" hidden></p><template>La surface de la Terre est découpée en plaques qui bougent de quelques centimètres par an ; c&#x27;est à leurs frontières que la Terre est la plus active.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">11.</span> Un sismomètre sert à…</p><div class="qz-opts"><button type="button" data-i="0">prévoir la météo</button><button type="button" data-i="1">mesurer les vibrations du sol</button><button type="button" data-i="2">mesurer la température de la lave</button></div><p class="qz-exp" hidden></p><template>Il détecte les vibrations du sol : il sert à surveiller les volcans et les failles, et à alerter la population.</template></li><li class="qz" data-ok="1"><p class="qz-q"><span class="qz-n">12.</span> Quel est le danger le plus meurtrier d&#x27;un volcan explosif ?</p><div class="qz-opts"><button type="button" data-i="0">La coulée de lave</button><button type="button" data-i="1">La nuée ardente</button><button type="button" data-i="2">Le bruit</button></div><p class="qz-exp" hidden></p><template>Une coulée de lave avance souvent assez lentement pour qu&#x27;on s&#x27;écarte ; une nuée ardente, non.</template></li></ol>
+      <div class="qz-bilan" aria-live="polite"><span class="qz-score">0 / 12</span><span class="qz-msg">Répondez aux 12 questions.</span><button type="button" class="qz-reset">Recommencer</button></div>
+    </div>
+
+    <div class="lire"><button type="button" data-lire="terre" aria-pressed="false">Marquer ce cours comme lu</button></div>
+    <div class="suite"><a href="#vivant">← Chapitre 9 : classer le vivant</a><a href="#protocoles">Chapitre 18 : protocoles →</a></div>
   </div>
   </div>
 </article>
@@ -1431,14 +1739,14 @@ body.lecture .top .back{visibility:visible}
     </div>
 
     <div class="lire"><button type="button" data-lire="protocoles" aria-pressed="false">Marquer ce cours comme lu</button></div>
-    <div class="suite"><a href="#chimie">← Chapitre 5 : chimie</a><a href="#">Tous les chapitres →</a></div>
+    <div class="suite"><a href="#terre">← Chapitre 12 : la Terre, planète active</a><a href="#">Tous les chapitres →</a></div>
   </div>
   </div>
 </article>
 
 <script>
 {
-  const pages = ['matiere','energie','circuits','chaleur','chimie','protocoles'];
+  const pages = ['matiere','energie','circuits','chaleur','chimie','vivant','terre','protocoles'];
   const accueil = document.getElementById('accueil');
   const KEY = 'crpe-sciences-lus';
   let lus = {};
@@ -1537,7 +1845,7 @@ body.lecture .top .back{visibility:visible}
   });
 
   // ---------- bouton retour et lecteur de PDF ----------
-  const CHAPS = {"matiere": ["1", "la matière"], "energie": ["2", "l'énergie"], "circuits": ["3", "les circuits électriques"], "chaleur": ["4", "chaleur et isolation thermique"], "chimie": ["5", "atomes, molécules, transformations chimiques"]};
+  const CHAPS = {"matiere": ["1", "la matière"], "energie": ["2", "l'énergie"], "circuits": ["3", "les circuits électriques"], "chaleur": ["4", "chaleur et isolation thermique"], "chimie": ["5", "atomes, molécules, transformations chimiques"], "vivant": ["9", "classer le vivant, biodiversité, évolution"], "terre": ["12", "la Terre, une planète active"]};
   let navs = 0;
   window.addEventListener('hashchange', () => { navs++; });
   document.getElementById('retour').addEventListener('click', () => {
